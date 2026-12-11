@@ -12,7 +12,9 @@ window.MYA = {
     nombre: 'M&A Eléctricos e Ingeniería S.A.S.',
     whatsapp: '573018704924',
     whatsappVisible: '(301) 870 4924',
-    correo: 'electricoseingenierias@hotmail.com'
+    correo: 'electricoseingenierias@hotmail.com',
+    /* Aviso que acompaña los precios. Confirmar con el contador si los precios incluyen IVA. */
+    avisoPrecio: 'Precios en pesos colombianos con IVA incluido. Pueden cambiar sin previo aviso: confirme precio y disponibilidad por WhatsApp.'
   },
 
   lineas: [

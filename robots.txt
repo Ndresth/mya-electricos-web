@@ -1,0 +1,7 @@
+# Los buscadores solo leen robots.txt en la raíz del dominio:
+# este archivo surte efecto cuando el sitio esté en un dominio propio.
+# Mientras tanto, admin.html ya lleva <meta name="robots" content="noindex">.
+User-agent: *
+Disallow: /admin.html
+
+Sitemap: https://ndresth.github.io/mya-electricos-web/sitemap.xml

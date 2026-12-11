@@ -413,3 +413,50 @@ button { font: inherit; cursor: pointer; }
   html, .pista { scroll-behavior: auto; }
   * { transition: none !important; }
 }
+
+/* ---------- Página 404 ---------- */
+.no-encontrada { max-width: 760px; padding-top: 56px; padding-bottom: 72px; display: grid; gap: 16px; }
+.no-encontrada .error-cod { font-weight: 700; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: var(--cian-osc); }
+.no-encontrada h1 { font-size: clamp(28px, 4.5vw, 42px); color: var(--navy); }
+.no-encontrada > p { color: var(--texto-suave); font-size: 17px; max-width: 60ch; }
+.no-encontrada .buscador { margin-top: 8px; }
+.acciones-404 { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 8px; }
+.ir-inicio { font-weight: 600; }
+
+/* ---------- Ficha de producto ---------- */
+.prod a.img { color: inherit; }
+.prod h3 a { color: inherit; }
+.prod h3 a:hover { color: var(--azul); text-decoration: underline; }
+.prod .precio small, .ficha .precio small { font-size: 14px; font-weight: 600; color: var(--texto-suave); }
+.aviso-precio { font-size: 13px; color: var(--texto-suave); margin: 2px 0 6px; }
+.ficha { border: 0; padding: 0; width: min(880px, calc(100vw - 24px)); max-height: calc(100vh - 24px); overflow: auto; border-radius: 10px; box-shadow: 0 24px 70px rgba(10, 10, 40, .45); }
+.ficha::backdrop { background: rgba(15, 14, 45, .6); }
+.ficha-cerrar { position: absolute; right: 10px; top: 8px; z-index: 2; width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--gris-claro); font-size: 28px; line-height: 1; color: var(--texto); }
+.ficha-cerrar:hover { background: var(--gris); }
+.ficha-cont { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+.ficha-img { position: relative; background: #fff; display: grid; place-items: center; padding: 30px; min-height: 320px; border-right: 1px solid var(--borde); }
+.ficha-img img { max-width: 100%; max-height: 380px; width: auto; object-fit: contain; }
+.ficha.es-agotado .ficha-img img { opacity: .45; filter: grayscale(1); }
+.ficha-img .agotado { left: 16px; top: 16px; }
+.ficha-datos { padding: 28px 28px 24px; display: flex; flex-direction: column; gap: 10px; }
+.ficha-cat { font-size: 13.5px; color: var(--texto-suave); padding-right: 40px; }
+.ficha-datos h2 { font-size: clamp(22px, 3vw, 28px); color: var(--navy); line-height: 1.2; }
+.ficha-tabla { margin: 4px 0; border-top: 1px solid var(--borde); }
+.ficha-tabla div { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--borde); font-size: 15px; }
+.ficha-tabla dt { color: var(--texto-suave); }
+.ficha-tabla dd { margin: 0; font-weight: 600; }
+.ficha .precio { font-size: 28px; font-weight: 700; margin: 4px 0 0; }
+.ficha .precio.sin { font-size: 17px; color: var(--azul); }
+.ficha.es-agotado .precio { color: var(--texto-suave); text-decoration: line-through; }
+.ficha-desc { font-size: 15px; white-space: pre-line; }
+.ficha-acc { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+.ficha-sec { background: #fff; border: 1.5px solid var(--borde); color: var(--texto); }
+.ficha-copiado { font-size: 13.5px; color: #1b8a3d; font-weight: 600; min-height: 1.2em; word-break: break-all; }
+@media (max-width: 700px) {
+  .ficha { width: 100vw; max-width: 100vw; max-height: 100%; height: 100%; margin: 0; border-radius: 0; }
+  .ficha-cont { grid-template-columns: 1fr; }
+  .ficha-img { border-right: 0; border-bottom: 1px solid var(--borde); min-height: 0; padding: 48px 20px 20px; }
+  .ficha-img img { max-height: 240px; }
+  .ficha-datos { padding: 20px 16px 28px; }
+  .ficha-acc .btn { flex: 1 1 100%; }
+}

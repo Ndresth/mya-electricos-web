@@ -46,7 +46,7 @@
       if (e === 'sinprecio' && p.precio !== null) return false;
       if (e === 'agotado' && !p.agotado) return false;
       if (e === 'oculto' && !p.oculto) return false;
-      return !t || norm(p.nombre + ' ' + p.grupo).indexOf(t) !== -1;
+      return !t || norm(p.nombre + ' ' + p.grupo + ' ' + p.marca + ' ' + p.referencia).indexOf(t) !== -1;
     });
   }
   function pintar() {
@@ -57,7 +57,8 @@
       var l = linea(p.linea), src = D.fotoSync(p);
       return '<div class="adm-fila' + (p.oculto ? ' es-oculto' : '') + '" data-id="' + esc(p.id) + '">' +
         '<span class="c-foto"><img src="' + esc(src || SIN_FOTO) + '" alt=""' + (src ? '' : ' data-pend="1"') + ' loading="lazy"></span>' +
-        '<span class="c-nombre"><b>' + esc(p.nombre) + '</b><small>' + esc((l ? l.nombre : p.linea) + ' › ' + p.grupo) + '</small></span>' +
+        '<span class="c-nombre"><b>' + esc(p.nombre) + '</b><small>' + esc((l ? l.nombre : p.linea) + ' › ' + p.grupo) + '</small>' +
+        ((p.marca || p.referencia || p.unidad) ? '<small class="c-extra">' + esc([p.marca, p.referencia && 'Ref. ' + p.referencia, p.unidad].filter(Boolean).join(' · ')) + '</small>' : '') + '</span>' +
         '<label class="c-precio"><span>Precio</span><input type="number" min="0" step="1" inputmode="numeric" value="' + (p.precio === null ? '' : p.precio) +
         '" placeholder="Por cotización" data-campo="precio" aria-label="Precio de ' + esc(p.nombre) + '"></label>' +
         '<label class="c-check"><input type="checkbox" data-campo="agotado"' + (p.agotado ? ' checked' : '') + '><span>Agotado</span></label>' +
@@ -119,6 +120,11 @@
     selL.value = p ? p.linea : ($('#a-linea').value || MYA.lineas[0].id);
     cargarGrupos(p && p.grupo);
     $('#e-precio').value = p && p.precio !== null ? p.precio : '';
+    $('#e-marca').value = p ? p.marca : '';
+    $('#e-ref').value = p ? p.referencia : '';
+    $('#e-unidad').value = p ? p.unidad : '';
+    $('#e-desc').value = p ? p.descripcion : '';
+    $('#marcas-sug').innerHTML = marcasConocidas().map(function (m) { return '<option value="' + esc(m) + '">'; }).join('');
     $('#e-agotado').checked = !!(p && p.agotado);
     $('#e-oculto').checked = !!(p && p.oculto);
     $('#e-foto').value = '';
@@ -129,6 +135,64 @@
     dlg.showModal();
   }
   $('#nuevo').addEventListener('click', function () { abrirEditor(null); });
+  /* Marcas sugeridas: las del brochure y las ya usadas en productos */
+  function marcasConocidas() {
+    var vistas = {};
+    MYA.lineas.forEach(function (l) { l.grupos.forEach(function (g) { g.marcas.forEach(function (m) { vistas[m] = 1; }); }); });
+    productos.forEach(function (p) { if (p.marca) vistas[p.marca] = 1; });
+    delete vistas.Importados;
+    return Object.keys(vistas).sort(function (a, b) { return a.localeCompare(b, 'es'); });
+  }
+
+  /* ---------- Respaldo ---------- */
+  function descargar(nombre, objeto) {
+    var blob = new Blob([JSON.stringify(objeto)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = nombre;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+  function hoyTxt() {
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function avisar(texto, clase) { guardado.textContent = texto; guardado.className = clase || ''; }
+  $('#respaldo').addEventListener('click', function () {
+    var btn = this;
+    btn.disabled = true;
+    avisar('Preparando respaldo…');
+    D.respaldo(productos).then(function (r) {
+      descargar('respaldo-catalogo-mya-' + hoyTxt() + '.json', r);
+      avisar('Respaldo descargado: ' + r.productos.length + ' productos y ' + Object.keys(r.fotos).length + ' fotos subidas.', 'ok');
+    }).catch(function (e) { avisar('No se pudo crear el respaldo: ' + mensajeError(e), 'mal'); })
+      .then(function () { btn.disabled = false; });
+  });
+  $('#restaurar').addEventListener('click', function () { $('#restaurar-archivo').click(); });
+  $('#restaurar-archivo').addEventListener('change', function (e) {
+    var archivo = e.target.files[0];
+    e.target.value = '';
+    if (!archivo) return;
+    archivo.text().then(function (texto) {
+      var r = D.leerRespaldo(texto);
+      var fecha = r.fecha ? new Date(r.fecha).toLocaleString('es-CO') : 'fecha desconocida';
+      var ok = window.confirm('Se reemplazará el catálogo actual (' + productos.length + ' productos) por el respaldo del ' + fecha +
+        ' (' + r.productos.length + ' productos).\n\nAntes se descargará automáticamente un respaldo del catálogo actual. ¿Continuar?');
+      if (!ok) return;
+      avisar('Guardando copia del catálogo actual…');
+      return D.respaldo(productos).then(function (actual) {
+        descargar('respaldo-antes-de-restaurar-' + hoyTxt() + '.json', actual);
+        avisar('Restaurando fotos…');
+        var refs = Object.keys(r.fotos).filter(function (ref) { return r.productos.some(function (p) { return p.foto === ref; }); });
+        return refs.reduce(function (cad, ref) { return cad.then(function () { return D.guardarFoto(ref, r.fotos[ref]); }); }, Promise.resolve());
+      }).then(function () {
+        productos = r.productos;
+        pintar();
+        return guardar();
+      }).then(function () { avisar('Respaldo restaurado: ' + productos.length + ' productos.', 'ok'); });
+    }).catch(function (err) { avisar('No se pudo restaurar: ' + (err.message || mensajeError(err)), 'mal'); });
+  });
   $('#ed-cancelar').addEventListener('click', function () { dlg.close(); });
 
   /* Reduce la imagen a 600 px y la deja en JPEG sobre fondo blanco */
@@ -176,6 +240,10 @@
       p.precio = $('#e-precio').value === '' ? null : Math.max(0, Math.round(Number($('#e-precio').value)));
       p.agotado = $('#e-agotado').checked;
       p.oculto = $('#e-oculto').checked;
+      p.marca = $('#e-marca').value.trim();
+      p.referencia = $('#e-ref').value.trim();
+      p.unidad = $('#e-unidad').value.trim();
+      p.descripcion = $('#e-desc').value.trim();
       if (ref) { p.foto = ref; if (fotoVieja && fotoVieja !== ref) D.borrarFoto(fotoVieja); }
       if (!enEdicion) productos.push(p);
       dlg.close();
@@ -212,4 +280,22 @@
     });
   });
   $('#salir').addEventListener('click', function () { D.salir(); });
+  $('#olvido').hidden = D.modo === 'demo';
+  $('#olvido').addEventListener('click', function () {
+    var correo = $('#l-correo').value.trim(), err = $('#login-error'), ok = $('#login-ok');
+    err.hidden = true; ok.hidden = true;
+    if (!correo || !$('#l-correo').checkValidity()) {
+      err.textContent = 'Escriba arriba el correo de la cuenta y vuelva a hacer clic en «¿Olvidó su contraseña?».';
+      err.hidden = false;
+      $('#l-correo').focus();
+      return;
+    }
+    D.recuperarClave(correo).then(function () {
+      ok.textContent = 'Si ' + correo + ' es la cuenta de administración, le llegará un correo para crear una contraseña nueva. Revise también la carpeta de spam.';
+      ok.hidden = false;
+    }).catch(function (ex) {
+      err.textContent = 'No se pudo enviar el correo: ' + mensajeError(ex);
+      err.hidden = false;
+    });
+  });
 })();

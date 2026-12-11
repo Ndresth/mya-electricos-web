@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- GitHub Pages sirve esta página en cualquier ruta inexistente, incluso anidada (/mya-electricos-web/a/b).
+       La base fija hace que css/, img/ y js/ carguen bien. AL PASAR A DOMINIO PROPIO cambiar a <base href="/">. -->
+  <base href="/mya-electricos-web/">
+  <script>
+    // Respaldo por si se olvida el cambio anterior en un dominio propio.
+    if (location.pathname.indexOf('/mya-electricos-web/') !== 0) document.querySelector('base').href = '/';
+  </script>
+  <title>Página no encontrada | M&amp;A Eléctricos e Ingeniería</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#25215f">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="img/iconos/icono-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="img/iconos/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="cab">
+  <div class="cont cab-top">
+    <a class="logo" href="index.html" aria-label="M&amp;A Eléctricos e Ingeniería, inicio"><img src="img/logo.png" alt="M&amp;A Eléctricos e Ingeniería S.A.S." width="640" height="166"></a>
+    <form class="buscador" action="productos.html" role="search">
+      <label class="sr-only" for="q">Buscar productos</label>
+      <input id="q" name="q" type="search" placeholder="Buscar productos, categorías…" autocomplete="off">
+      <button type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg>Buscar</button>
+    </form>
+    <p class="llamar">Cotiza ahora: <a data-wa="Hola, quiero solicitar una cotización." href="index.html#contacto">(301) 870 4924</a></p>
+  </div>
+  <div class="menu-barra">
+    <div class="cont">
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-panel"><span class="rayas"></span>Menú principal<span class="flecha"></span></button>
+      <nav class="menu-links" aria-label="Principal">
+        <a href="index.html">Inicio</a>
+        <a href="productos.html">Productos</a>
+        <a href="index.html#nosotros">Nosotros</a>
+        <a href="index.html#marcas">Marcas</a>
+        <a href="index.html#contacto">Contacto</a>
+      </nav>
+      <nav class="menu-panel" id="menu-panel" aria-label="Líneas de productos" hidden></nav>
+    </div>
+  </div>
+</header>
+
+<p class="franja-promo">Productos certificados <b>RETIE</b> · precios según cantidad <a data-wa="Hola, quiero solicitar una cotización." href="index.html#contacto">Cotizar ahora</a></p>
+
+<main class="cont no-encontrada">
+  <p class="error-cod">Error 404</p>
+  <h1>No encontramos esta página</h1>
+  <p>Puede que el enlace esté mal escrito o que la página ya no exista. Busque el producto en el catálogo o escríbanos y se lo conseguimos.</p>
+  <form class="buscador" action="productos.html" role="search">
+    <label class="sr-only" for="q404">Buscar productos</label>
+    <input id="q404" name="q" type="search" placeholder="¿Qué producto busca?" autocomplete="off">
+    <button type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg>Buscar</button>
+  </form>
+  <div class="acciones-404">
+    <a class="btn btn-cian" href="productos.html">Ver catálogo</a>
+    <a class="btn btn-wa ico-wa" data-wa="Hola, entré a un enlace de su página que no funciona. Estoy buscando: " href="index.html#contacto">Escribir por WhatsApp</a>
+    <a class="ir-inicio" href="index.html">Ir al inicio</a>
+  </div>
+</main>
+
+<footer class="pie">
+  <div class="cont pie-cols">
+    <div class="marca">
+      <img src="img/logo-blanco.png" alt="M&amp;A Eléctricos e Ingeniería S.A.S." width="640" height="166">
+      <p>Materiales eléctricos, iluminación y servicios de ingeniería con productos certificados RETIE.</p>
+    </div>
+    <details open>
+      <summary>M&amp;A Eléctricos</summary>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="index.html#nosotros">Nosotros</a></li>
+        <li><a href="index.html#marcas">Marcas</a></li>
+        <li><a href="index.html#contacto">Contacto</a></li>
+      </ul>
+    </details>
+    <details open>
+      <summary>Líneas de productos</summary>
+      <ul id="pie-lineas"></ul>
+    </details>
+  </div>
+  <div class="pie-contacto">
+    <h4>CONTÁCTANOS</h4>
+    <h5>Cotizaciones y atención al cliente</h5>
+    <p>WhatsApp: <a data-wa="Hola, quiero solicitar una cotización." href="index.html#contacto">(301) 870 4924</a></p>
+  </div>
+  <p class="pie-legal">© <span id="anio">2026</span> M&amp;A Eléctricos e Ingeniería S.A.S. Todos los derechos reservados. · <a href="admin.html" rel="nofollow">Administración</a></p>
+</footer>
+
+<button class="flot-compartir" type="button" aria-label="Compartir esta página"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2"/><circle cx="6" cy="12" r="2"/><circle cx="18" cy="19" r="2"/><path d="M8 11l8-5M8 13l8 5"/></svg></button>
+<a class="flot-wa ico-wa" data-wa="Hola, quiero más información sobre sus productos." href="index.html#contacto" aria-label="Escribir por WhatsApp"><span>¡Hola! ¿En qué podemos ayudarle?</span></a>
+<button class="flot-arriba" type="button" aria-label="Volver arriba" hidden></button>
+
+<script src="js/catalogo.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

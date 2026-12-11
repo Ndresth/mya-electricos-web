@@ -29,18 +29,18 @@ Prioridad: **A** = necesario para lanzar, **B** = muy recomendable, **C** = mejo
 
 | # | Mejora | Prioridad | Por qué | Semana |
 |---|---|---|---|---|
-| 1 | Imagen y textos al compartir el enlace (Open Graph) | A | Casi todo el tráfico llegará por WhatsApp; hoy el enlace se comparte sin vista previa. | S1 |
-| 2 | `robots.txt`, `sitemap.xml`, URL canónica, página 404, favicon para celular | A | Base técnica para Google y para enlaces rotos. | S1 |
-| 3 | Respaldo descargable del catálogo y "¿Olvidó su contraseña?" en el panel | A | Hoy no hay forma de recuperar datos borrados por error ni la clave. | S1 |
-| 4 | Ficha de producto con marca, referencia, unidad de venta y descripción | A | "Cable #12" sin unidad (metro/rollo) y sin marca genera cotizaciones confusas. | S2 |
-| 5 | Enlace propio por producto (para compartir) | B | El vendedor puede mandar el link exacto de un producto por WhatsApp. | S2 |
+| 1 | ✅ Imagen y textos al compartir el enlace (Open Graph) | A | Casi todo el tráfico llegará por WhatsApp; hoy el enlace se comparte sin vista previa. | S1 |
+| 2 | ✅ `robots.txt`, `sitemap.xml`, URL canónica, página 404, favicon para celular | A | Base técnica para Google y para enlaces rotos. | S1 |
+| 3 | ✅ Respaldo descargable del catálogo y "¿Olvidó su contraseña?" en el panel | A | Hoy no hay forma de recuperar datos borrados por error ni la clave. | S1 |
+| 4 | ✅ Ficha de producto con marca, referencia, unidad de venta y descripción | A | "Cable #12" sin unidad (metro/rollo) y sin marca genera cotizaciones confusas. | S2 |
+| 5 | ✅ Enlace propio por producto (para compartir) | B | El vendedor puede mandar el link exacto de un producto por WhatsApp. | S2 |
 | 6 | Carga y descarga de precios en Excel | A | Cargar 175 precios uno a uno no ha funcionado (0 cargados). Con Excel se hace en una sentada. | S3 |
 | 7 | Editar categorías y subcategorías desde el panel | B | Hoy solo se cambian tocando código. | S3 |
 | 8 | Sección de servicios de ingeniería | A | Es la mitad del nombre de la empresa y no tiene presencia en el sitio. | S4 |
 | 9 | Preguntas frecuentes: pagos, envíos, tiempos, facturación electrónica, mayoristas | B | Reduce preguntas repetidas por WhatsApp. | S4 |
 | 10 | Horario, redes sociales y NIT en el pie | B | Da confianza; Inter Eléctricas lo muestra. | S4 |
 | 11 | Política de tratamiento de datos (Ley 1581 de 2012) y términos | A | El formulario recoge nombre y ciudad; los precios necesitan condiciones claras. | S4 |
-| 12 | Aviso "Precios con IVA incluido" | A | El Estatuto del Consumidor (Ley 1480 de 2011) pide informar el precio total con impuestos. Confirmar con el contador de la empresa. | S2 |
+| 12 | ✅ Aviso "Precios con IVA incluido" (pendiente confirmación del contador) | A | El Estatuto del Consumidor (Ley 1480 de 2011) pide informar el precio total con impuestos. Confirmar con el contador de la empresa. | S2 |
 | 13 | Imágenes en WebP y catálogo por páginas ("Ver más") | B | 175 productos en una sola página pesan en celulares de gama baja. | S5 |
 | 14 | Cambiar dónde se guardan las fotos subidas | A | Hoy cada foto subida es 1 lectura de Firestore por visita; con todas las fotos nuevas el plan gratuito (50.000 lecturas/día) alcanzaría para unas 280 visitas diarias al catálogo completo. | S5 |
 | 15 | Fotos reales de producto | A | Las actuales no sirven para vender a precio publicado. | S6 |
@@ -65,21 +65,21 @@ Horas = estimado de desarrollo; no incluye esperas por información del cliente.
 **Listo cuando:** la empresa recibe la lista de insumos con fechas.
 
 ### S1 · 30 nov – 4 dic · Base técnica y difusión (≈ 8 h)
-- [ ] Imagen de vista previa 1200×630 y metadatos Open Graph en todas las páginas.
-- [ ] Favicon PNG, `apple-touch-icon`, `manifest.webmanifest`.
-- [ ] `robots.txt` (bloquea `admin.html`), `sitemap.xml`, URL canónica.
-- [ ] Página `404.html` con buscador y botón de WhatsApp.
-- [ ] Panel: botón "Descargar respaldo" (archivo JSON) y "¿Olvidó su contraseña?".
+- [x] Imagen de vista previa 1200×630 y metadatos Open Graph en todas las páginas. _(11 dic)_
+- [x] Favicon PNG, `apple-touch-icon`, `manifest.webmanifest`. _(11 dic)_
+- [x] `robots.txt` (bloquea `admin.html`), `sitemap.xml`, URL canónica. _(11 dic)_
+- [x] Página `404.html` con buscador y botón de WhatsApp. _(11 dic)_
+- [x] Panel: "Descargar respaldo", "Restaurar respaldo" y "¿Olvidó su contraseña?". _(11 dic)_
 - [ ] Decidir dominio con la empresa (comprarlo a nombre de la empresa).
 
 **Cliente entrega (vence 4 dic):** horario, redes, NIT, formas de pago, envíos, texto de servicios, decisión de dominio.
 **Listo cuando:** al pegar el enlace en WhatsApp aparece imagen, título y descripción.
 
 ### S2 · 7–11 dic (4 días) · Ficha de producto (≈ 10 h)
-- [ ] Campos nuevos por producto: marca, referencia, unidad de venta (unidad, metro, rollo, caja), descripción corta.
-- [ ] Editor del panel con esos campos.
-- [ ] Ventana de detalle del producto con enlace propio (`productos.html#p-<id>`) y botón de WhatsApp que incluye el enlace.
-- [ ] Texto "Precios con IVA incluido" (según confirme el contador) y condiciones bajo el precio.
+- [x] Campos nuevos por producto: marca, referencia, unidad de venta (unidad, metro, rollo, caja), descripción corta. _(11 dic)_
+- [x] Editor del panel con esos campos. _(11 dic)_
+- [x] Ficha del producto con enlace propio (`productos.html?p=<id>`) y botón de WhatsApp que incluye el enlace. _(11 dic)_
+- [x] Texto "Precios con IVA incluido" y condiciones bajo el precio. _(11 dic; falta que el contador confirme el IVA)_
 
 **Cliente entrega (vence 11 dic):** revisión de nombres de los 175 productos (se envía una lista para marcar correcciones).
 **Listo cuando:** un producto muestra marca, unidad y precio, y su enlace abre directo ese producto.

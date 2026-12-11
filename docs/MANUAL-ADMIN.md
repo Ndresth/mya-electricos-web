@@ -38,8 +38,25 @@ Active **Oculto**. El producto deja de verse en el sitio pero no se borra. Úsel
 3. En **Foto**, elija la imagen desde el computador o el celular. Se ajusta sola de tamaño.
 4. Clic en **Guardar**.
 
-### Cambiar la foto o el nombre
-Clic en **Editar** en la fila del producto, haga el cambio y **Guardar**.
+### Cambiar la foto, el nombre o los datos del producto
+Clic en **Editar** en la fila del producto, haga el cambio y **Guardar**. En el editor están:
+
+| Campo | Ejemplo | Dónde se ve |
+|---|---|---|
+| Marca | Schneider Electric | Tarjeta y ficha del producto |
+| Referencia o código | A9F74120 | Tarjeta y ficha; el cliente la recibe en el mensaje de WhatsApp |
+| Precio en pesos, con IVA | 18500 | Tarjeta y ficha |
+| Unidad de venta | Metro, Rollo x 100 m, Unidad | Junto al precio: «$ 3.200 por metro» |
+| Descripción corta | Breaker monopolar de 20 A para riel DIN, curva C | Solo en la ficha |
+
+Siempre que el precio dependa de la unidad (cables, cintas, tubería), llene **Unidad de venta** para que el cliente no confunda metro con rollo.
+
+### Compartir un producto con un cliente
+En el sitio, haga clic en el nombre o la foto del producto: se abre su ficha. Con **Copiar enlace** (en celular, **Compartir**) obtiene una dirección que abre directamente ese producto. Pégela en el chat del cliente.
+
+### Descargar y restaurar un respaldo
+- **Descargar respaldo**: guarda en su computador un archivo con todo el catálogo y las fotos subidas. Hágalo **cada semana** y antes de cambios grandes. Guárdelo en una carpeta de Drive o del computador.
+- **Restaurar respaldo…**: elija un archivo de respaldo y confirme. El catálogo vuelve a como estaba en esa fecha. Antes de restaurar, el panel descarga solo una copia del estado actual, por si se arrepiente.
 
 ### Eliminar un producto
 Clic en **Eliminar** y confirme. **No se puede deshacer.** Si tiene dudas, mejor márquelo como **Oculto**.
@@ -56,7 +73,7 @@ Clic en **Eliminar** y confirme. **No se puede deshacer.** Si tiene dudas, mejor
 
 | Mensaje | Qué hacer |
 |---|---|
-| "Correo o contraseña incorrectos" | Revise mayúsculas y espacios. Si no la recuerda, pida restablecerla al encargado técnico. |
+| "Correo o contraseña incorrectos" | Revise mayúsculas y espacios. Si no la recuerda, escriba el correo y haga clic en **¿Olvidó su contraseña?**: llegará un correo para crear una nueva (revise spam). |
 | "La cuenta … no tiene permiso de edición" | La cuenta no es la de administración. Avise al encargado técnico. |
 | "Sin conexión a internet" | Revise la conexión y vuelva a hacer el cambio. |
 | "Demasiados intentos" | Espere unos minutos antes de intentar entrar otra vez. |

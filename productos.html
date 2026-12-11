@@ -5,11 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Productos | M&amp;A Eléctricos e Ingeniería S.A.S.</title>
   <meta name="description" content="Catálogo de materiales eléctricos e iluminación LED certificados RETIE: cables, breakers, tableros, tubería, transformadores, medidores y más. Cotice por WhatsApp.">
-  <meta property="og:title" content="M&amp;A Eléctricos e Ingeniería S.A.S.">
-  <meta property="og:description" content="Materiales eléctricos e iluminación LED certificados RETIE. Cotice por WhatsApp.">
+  <link rel="canonical" href="https://ndresth.github.io/mya-electricos-web/productos.html">
+  <meta property="og:site_name" content="M&amp;A Eléctricos e Ingeniería">
+  <meta property="og:url" content="https://ndresth.github.io/mya-electricos-web/productos.html">
+  <meta property="og:title" content="Catálogo de productos | M&amp;A Eléctricos e Ingeniería">
+  <meta property="og:description" content="Cables, breakers, tableros, tubería, transformadores, medidores e iluminación LED. Cotice por WhatsApp.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_CO">
+  <meta property="og:image" content="https://ndresth.github.io/mya-electricos-web/img/og-imagen.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="M&amp;A Eléctricos e Ingeniería: materiales eléctricos e iluminación. Cotice por WhatsApp.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#25215f">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="img/iconos/icono-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="img/iconos/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -74,12 +86,33 @@
           <button type="button" data-v="grid" aria-pressed="true" aria-label="Ver en cuadrícula"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zM4 11h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zM4 17h4v2H4zm6 0h4v2h-4zm6 0h4v2h-4z"/></svg></button>
         </div>
       </div>
+      <p class="aviso-precio" id="aviso-precio"></p>
       <div class="prods" id="prods"></div>
       <p class="sin-resultados" id="sin-resultados" hidden>No encontramos productos con esa búsqueda. <a data-wa="Hola, estoy buscando un producto que no encontré en la página: " href="index.html#contacto">Escríbanos por WhatsApp</a> y se lo conseguimos.</p>
       <div id="refs"></div>
     </section>
   </div>
 </main>
+
+<dialog class="ficha" id="ficha" aria-labelledby="ficha-nombre">
+  <button class="ficha-cerrar" id="ficha-cerrar" type="button" aria-label="Cerrar">&times;</button>
+  <div class="ficha-cont">
+    <div class="ficha-img"><span class="agotado" id="ficha-agotado" hidden>Agotado</span><img id="ficha-img" alt=""></div>
+    <div class="ficha-datos">
+      <p class="ficha-cat" id="ficha-cat"></p>
+      <h2 id="ficha-nombre"></h2>
+      <dl class="ficha-tabla" id="ficha-tabla"></dl>
+      <p id="ficha-precio" class="precio"></p>
+      <p class="aviso-precio" id="ficha-aviso"></p>
+      <p class="ficha-desc" id="ficha-desc" hidden></p>
+      <div class="ficha-acc">
+        <a class="btn btn-wa ico-wa" id="ficha-wa" target="_blank" rel="noopener" href="#"><span>Cotizar por WhatsApp</span></a>
+        <button class="btn ficha-sec" id="ficha-compartir" type="button">Copiar enlace</button>
+      </div>
+      <p class="ficha-copiado" id="ficha-copiado" role="status"></p>
+    </div>
+  </div>
+</dialog>
 
 <footer class="pie">
   <div class="cont pie-cols">

@@ -218,7 +218,7 @@
         if (!inf || p.oculto) return;
         if (!t && est.linea && p.linea !== est.linea) return;
         if (!t && est.grupo !== null && inf.k !== est.grupo) return;
-        if (t && inf.base.indexOf(t) === -1 && norm(p.nombre).indexOf(t) === -1) return;
+        if (t && inf.base.indexOf(t) === -1 && norm(p.nombre + ' ' + p.marca + ' ' + p.referencia).indexOf(t) === -1) return;
         items.push({ p: p, inf: inf, n: n });
         if (bloques.indexOf(inf.g) === -1) bloques.push(inf.g);
       });
@@ -242,15 +242,13 @@
 
       grid.className = 'prods' + (est.vista === 'lista' ? ' en-lista' : '');
       grid.innerHTML = items.map(function (it) {
-        var p = it.p, src = MYA.datos.fotoSync(p);
-        var msg = p.agotado ? 'Hola, quiero saber cuándo vuelve a estar disponible: ' + p.nombre + ' (' + p.grupo + ').'
-          : 'Hola, quiero cotizar: ' + p.nombre + ' (' + p.grupo + ')' + (p.precio !== null ? ', precio publicado ' + MYA.datos.precio(p.precio) : '') + '.';
-        return '<article class="prod' + (p.agotado ? ' es-agotado' : '') + '"><div class="img">' +
+        var p = it.p, src = MYA.datos.fotoSync(p), ver = 'productos.html?p=' + encodeURIComponent(p.id);
+        var sub = [p.marca, p.referencia && 'Ref. ' + p.referencia].filter(Boolean).join(' · ') || p.grupo;
+        return '<article class="prod' + (p.agotado ? ' es-agotado' : '') + '"><a class="img prod-ver" href="' + ver + '" data-id="' + esc(p.id) + '" tabindex="-1" aria-hidden="true">' +
           (p.agotado ? '<span class="agotado">Agotado</span>' : '') +
-          '<img src="' + esc(src || SIN_FOTO) + '"' + (src ? '' : ' data-n="' + it.n + '"') + ' alt="' + esc(p.nombre) + '" loading="lazy"></div>' +
-          '<div class="datos"><h3>' + esc(p.nombre) + '</h3><p class="disp">' + esc(p.grupo) + '</p>' +
-          (p.precio !== null ? '<p class="precio">' + MYA.datos.precio(p.precio) + '</p>' : '<p class="precio sin">Precio por cotización</p>') +
-          linkWa(msg, 'btn btn-wa', ICONO_WA + (p.agotado ? 'Consultar' : 'WhatsApp')) + '</div></article>';
+          '<img src="' + esc(src || SIN_FOTO) + '"' + (src ? '' : ' data-n="' + it.n + '"') + ' alt="" loading="lazy"></a>' +
+          '<div class="datos"><h3><a class="prod-ver" href="' + ver + '" data-id="' + esc(p.id) + '">' + esc(p.nombre) + '</a></h3><p class="disp">' + esc(sub) + '</p>' +
+          precioHtml(p) + linkWa(mensajeWa(p), 'btn btn-wa', ICONO_WA + (p.agotado ? 'Consultar' : 'WhatsApp')) + '</div></article>';
       }).join('');
       $$('img[data-n]', grid).forEach(function (img) {
         MYA.datos.foto(productos[Number(img.getAttribute('data-n'))]).then(function (src) { if (src) img.src = src; });
@@ -276,6 +274,104 @@
       for (var k in info) if (info[k].g === g) return info[k].pos;
       return 0;
     }
+
+    /* ---------- Ficha de producto con enlace propio (productos.html?p=<id>) ---------- */
+    var ficha = $('#ficha');
+    function urlProducto(p) { return location.origin + location.pathname + '?p=' + encodeURIComponent(p.id); }
+    function porId(id) { return productos.filter(function (p) { return p.id === id && !p.oculto && info[p.linea + '|' + p.grupo]; })[0]; }
+    function precioHtml(p) {
+      if (p.precio === null) return '<p class="precio sin">Precio por cotización</p>';
+      var u = MYA.datos.porUnidad(p);
+      return '<p class="precio">' + MYA.datos.precio(p.precio) + (u ? ' <small>' + esc(u) + '</small>' : '') + '</p>';
+    }
+    function mensajeWa(p) {
+      var desc = p.nombre + (p.marca ? ', marca ' + p.marca : '') + (p.referencia ? ', ref. ' + p.referencia : '');
+      if (p.agotado) return 'Hola, quiero saber cuándo vuelve a estar disponible: ' + desc + '.\n' + urlProducto(p);
+      var u = MYA.datos.porUnidad(p);
+      return 'Hola, quiero cotizar: ' + desc + '.' +
+        (p.precio !== null ? ' Precio publicado: ' + MYA.datos.precio(p.precio) + (u ? ' ' + u : '') + '.' : '') + '\n' + urlProducto(p);
+    }
+    function fichaUrlSinP() {
+      var q = new URLSearchParams(location.search); q.delete('p');
+      var s = q.toString();
+      return location.pathname + (s ? '?' + s : '') + location.hash;
+    }
+    function llenarFicha(p) {
+      var l = linea(p.linea), inf = info[p.linea + '|' + p.grupo];
+      ficha.setAttribute('data-id', p.id);
+      ficha.classList.toggle('es-agotado', p.agotado);
+      $('#ficha-agotado').hidden = !p.agotado;
+      var img = $('#ficha-img'), src = MYA.datos.fotoSync(p);
+      img.src = src || SIN_FOTO;
+      img.alt = p.nombre;
+      if (!src) MYA.datos.foto(p).then(function (s) { if (s && ficha.getAttribute('data-id') === p.id) img.src = s; });
+      $('#ficha-cat').innerHTML = '<a href="#' + l.id + '">' + esc(l.nombre) + '</a>' +
+        (l.grupos.length > 1 ? ' › <a href="#' + l.id + '/' + inf.k + '">' + esc(p.grupo) + '</a>' : '');
+      $('#ficha-nombre').textContent = p.nombre;
+      var filas = [['Marca', p.marca], ['Referencia', p.referencia], ['Unidad de venta', p.unidad]].filter(function (f) { return f[1]; });
+      $('#ficha-tabla').innerHTML = filas.map(function (f) { return '<div><dt>' + f[0] + '</dt><dd>' + esc(f[1]) + '</dd></div>'; }).join('');
+      $('#ficha-tabla').hidden = !filas.length;
+      $('#ficha-precio').outerHTML = precioHtml(p).replace('<p class="precio', '<p id="ficha-precio" class="precio');
+      $('#ficha-aviso').hidden = p.precio === null;
+      $('#ficha-desc').textContent = p.descripcion;
+      $('#ficha-desc').hidden = !p.descripcion;
+      var wa = $('#ficha-wa');
+      wa.href = 'https://wa.me/' + E.whatsapp + '?text=' + encodeURIComponent(mensajeWa(p));
+      wa.lastChild.textContent = p.agotado ? 'Consultar disponibilidad' : 'Cotizar por WhatsApp';
+      $('#ficha-copiado').textContent = '';
+    }
+    function abrirFicha(p, empujar) {
+      llenarFicha(p);
+      if (empujar) history.pushState({ ficha: p.id }, '', '?p=' + encodeURIComponent(p.id) + location.hash);
+      if (!ficha.open) ficha.showModal();
+    }
+    ficha.addEventListener('close', function () {
+      if (!new URLSearchParams(location.search).get('p')) return;
+      if (history.state && history.state.ficha) history.back();
+      else history.replaceState(null, '', fichaUrlSinP());
+    });
+    ficha.addEventListener('click', function (e) {
+      if (e.target === ficha) { ficha.close(); return; }
+      var a = e.target.closest('#ficha-cat a');
+      if (!a) return;
+      e.preventDefault();
+      history.replaceState(null, '', fichaUrlSinP());
+      ficha.close();
+      est.q = ''; campo.value = '';
+      location.hash = a.getAttribute('href');
+    });
+    $('#ficha-cerrar').addEventListener('click', function () { ficha.close(); });
+    $('#ficha-compartir').textContent = navigator.share ? 'Compartir' : 'Copiar enlace';
+    $('#ficha-compartir').addEventListener('click', function () {
+      var p = porId(ficha.getAttribute('data-id')), url = urlProducto(p), aviso = $('#ficha-copiado');
+      if (navigator.share) { navigator.share({ title: p.nombre, url: url }).catch(function () {}); return; }
+      var listo = function () { aviso.textContent = 'Enlace copiado.'; };
+      if (navigator.clipboard) navigator.clipboard.writeText(url).then(listo, function () { aviso.textContent = url; });
+      else aviso.textContent = url;
+    });
+    grid.addEventListener('click', function (e) {
+      var a = e.target.closest('a.prod-ver');
+      if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+      var p = porId(a.getAttribute('data-id'));
+      if (!p) return;
+      e.preventDefault();
+      abrirFicha(p, true);
+    });
+    window.addEventListener('popstate', function () {
+      var id = new URLSearchParams(location.search).get('p'), p = id && porId(id);
+      if (p) abrirFicha(p, false);
+      else if (ficha.open) ficha.close();
+    });
+    function fichaDesdeUrl() {
+      var id = new URLSearchParams(location.search).get('p');
+      if (!id) return;
+      var p = porId(id);
+      if (p) abrirFicha(p, false);
+      else if (ficha.open) ficha.close();
+    }
+    var aviso = $('#aviso-precio');
+    if (aviso) aviso.textContent = E.avisoPrecio || '';
+    $('#ficha-aviso').textContent = E.avisoPrecio || '';
 
     lista.addEventListener('click', function (e) {
       if (e.target.tagName !== 'A') return;
@@ -303,6 +399,15 @@
 
     leerHash();
     pintar();
-    MYA.datos.cargar().then(function (lista) { productos = lista; pintar(); });
+    fichaDesdeUrl();
+    MYA.datos.cargar().then(function (lista) {
+      productos = lista;
+      pintar();
+      var id = new URLSearchParams(location.search).get('p');
+      if (id && !porId(id)) {
+        if (ficha.open) ficha.close();
+        else history.replaceState(null, '', fichaUrlSinP());
+      } else fichaDesdeUrl();
+    });
   }
 })();

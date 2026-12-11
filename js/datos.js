@@ -30,8 +30,11 @@
   }
   function limpiar(p) {
     var precio = p.precio === '' || p.precio === null || p.precio === undefined || isNaN(Number(p.precio)) ? null : Math.max(0, Math.round(Number(p.precio)));
-    return { id: String(p.id), nombre: String(p.nombre || '').trim(), linea: String(p.linea || ''), grupo: String(p.grupo || ''),
-      foto: String(p.foto || ''), precio: precio, agotado: !!p.agotado, oculto: !!p.oculto };
+    var txt = function (v, max) { return String(v || '').replace(/\s+/g, ' ').trim().slice(0, max); };
+    return { id: String(p.id), nombre: txt(p.nombre, 120), linea: String(p.linea || ''), grupo: String(p.grupo || ''),
+      foto: String(p.foto || ''), precio: precio, agotado: !!p.agotado, oculto: !!p.oculto,
+      marca: txt(p.marca, 60), referencia: txt(p.referencia, 60), unidad: txt(p.unidad, 30),
+      descripcion: String(p.descripcion || '').trim().slice(0, 600) };
   }
 
   function conectar(conAuth) {
@@ -45,7 +48,7 @@
     if (!conAuth) return conexion;
     return conexion.then(function (c) {
       if (c.auth) return c;
-      return import(BASE + 'firebase-auth.js').then(function (a) { c.A = a; c.auth = a.getAuth(c.app); return c; });
+      return import(BASE + 'firebase-auth.js').then(function (a) { c.A = a; c.auth = a.getAuth(c.app); c.auth.languageCode = 'es'; return c; });
     });
   }
 
@@ -109,6 +112,36 @@
         : (escribir(K_FOTO + id, dataUrl) ? Promise.resolve() : Promise.reject(new Error('Sin espacio en este navegador.')));
       return pr.then(function () { memoFotos[ref] = dataUrl; return ref; });
     },
+    /* Guarda una foto con una referencia ya conocida (para restaurar respaldos) */
+    guardarFoto: function (ref, dataUrl) {
+      if (!ref || ref.indexOf('fs:') !== 0) return Promise.resolve();
+      var id = ref.slice(3);
+      var pr = CFG
+        ? conectar(true).then(function (c) { return c.fs.setDoc(c.fs.doc(c.db, 'fotos', id), { data: dataUrl }); })
+        : (escribir(K_FOTO + id, dataUrl) ? Promise.resolve() : Promise.reject(new Error('Sin espacio en este navegador.')));
+      return pr.then(function () { memoFotos[ref] = dataUrl; });
+    },
+
+    /* Respaldo completo: productos + fotos subidas */
+    respaldo: function (productos) {
+      var refs = productos.filter(datos.esSubida);
+      return Promise.all(refs.map(function (p) { return datos.foto(p).then(function (src) { return [p.foto, src]; }); }))
+        .then(function (pares) {
+          var fotos = {};
+          pares.forEach(function (x) { if (x[1]) fotos[x[0]] = x[1]; });
+          return { tipo: 'respaldo-catalogo-mya', version: 2, fecha: new Date().toISOString(),
+            productos: productos.map(limpiar), fotos: fotos };
+        });
+    },
+    leerRespaldo: function (texto) {
+      var r;
+      try { r = JSON.parse(texto); } catch (e) { throw new Error('El archivo no es un respaldo válido.'); }
+      if (!r || r.tipo !== 'respaldo-catalogo-mya' || !Array.isArray(r.productos)) throw new Error('El archivo no es un respaldo del catálogo de M&A.');
+      var lista = r.productos.filter(function (p) { return p && p.id && p.nombre; }).map(limpiar);
+      if (!lista.length) throw new Error('El respaldo no tiene productos.');
+      return { fecha: r.fecha || '', productos: lista, fotos: r.fotos && typeof r.fotos === 'object' ? r.fotos : {} };
+    },
+
     borrarFoto: function (ref) {
       if (!ref || ref.indexOf('fs:') !== 0) return Promise.resolve();
       var id = ref.slice(3);
@@ -125,6 +158,11 @@
     entrar: function (correo, clave) {
       return conectar(true).then(function (c) { return c.A.signInWithEmailAndPassword(c.auth, correo, clave); });
     },
+    /* Envía el correo de Firebase para crear una contraseña nueva */
+    recuperarClave: function (correo) {
+      if (!CFG) return Promise.reject(new Error('No disponible en modo demostración.'));
+      return conectar(true).then(function (c) { return c.A.sendPasswordResetEmail(c.auth, correo); });
+    },
     salir: function () {
       if (!CFG) return Promise.resolve();
       return conectar(true).then(function (c) { return c.A.signOut(c.auth); });
@@ -133,6 +171,8 @@
     precio: function (n) {
       return n === null || n === undefined ? '' : '$ ' + new Intl.NumberFormat('es-CO').format(n);
     },
+    /* "por metro", "por rollo"… para mostrar junto al precio */
+    porUnidad: function (p) { return p.unidad ? 'por ' + p.unidad.toLowerCase() : ''; },
     limpiar: limpiar
   };
 

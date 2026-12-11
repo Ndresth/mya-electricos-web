@@ -66,3 +66,12 @@
   .adm-dos { grid-template-columns: 1fr; }
 }
 #quien { font-size: 13.5px; color: #cfd3ee; }
+.adm-ok { color: #1b8a3d; font-size: 14.5px; font-weight: 600; margin-bottom: 12px; }
+.adm-login-acc { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.adm-enlace { background: none; border: 0; padding: 6px 0; color: var(--azul); font-weight: 600; font-size: 14.5px; text-decoration: underline; }
+.adm-herr { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+.adm-herr .btn { padding: 9px 14px; font-size: 13.5px; }
+.adm-herr .btn:disabled { opacity: .6; }
+.c-nombre .c-extra { display: block; color: var(--azul); }
+.adm-editor { max-height: calc(100vh - 24px); overflow: auto; }
+.adm-editor textarea { font: inherit; font-size: 15px; padding: 10px 12px; border: 1.5px solid #c8cfdd; border-radius: 6px; width: 100%; resize: vertical; }

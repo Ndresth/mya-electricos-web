@@ -31,7 +31,8 @@ Se revisa completo en la semana S9 (25–29 ene 2027). Ningún punto se marca si
 ## Técnica
 - [ ] Dominio propio con HTTPS forzado.
 - [ ] Dominio agregado en Firebase → Dominios autorizados.
-- [ ] URL canónica y `sitemap.xml` con el dominio definitivo.
+- [ ] URL canónica, `og:url`, `og:image`, `sitemap.xml` y `robots.txt` con el dominio definitivo.
+- [ ] `404.html` con `<base href="/">`.
 - [ ] `robots.txt` bloquea `admin.html`.
 - [ ] Vista previa correcta al pegar el enlace en WhatsApp.
 - [ ] Lighthouse ≥ 90 en las cuatro categorías (inicio y productos, celular).

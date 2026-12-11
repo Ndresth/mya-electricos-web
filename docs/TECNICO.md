@@ -23,7 +23,13 @@ Botones "WhatsApp" ──► wa.me/573018704924 con el mensaje del producto
 |---|---|
 | `index.html` | Inicio: categorías, carruseles, tarjetas, líneas, marcas, nosotros, contacto. |
 | `productos.html` | Catálogo con panel de categorías. Rutas: `#linea`, `#linea/<n.º subcategoría>`, `?q=búsqueda`. |
+| `productos.html?p=<id>` | Abre la ficha de un producto (enlace para compartir). |
 | `admin.html` | Panel de administración (`noindex`). |
+| `404.html` | Página de error. Lleva `<base href="/mya-electricos-web/">` para cargar bien en rutas anidadas. |
+| `robots.txt`, `sitemap.xml` | Buscadores. `robots.txt` solo surte efecto en la raíz de un dominio propio. |
+| `manifest.webmanifest`, `img/iconos/` | Icono al agregar el sitio a la pantalla de inicio del celular. |
+| `img/og-imagen.jpg` | Imagen 1200×630 que aparece al compartir el enlace por WhatsApp o redes. |
+| `img/marca.svg`, `favicon.svg` | Símbolo del logo en vector (calcado del logo) y favicon. |
 | `js/catalogo.js` | Datos fijos: empresa y WhatsApp, líneas y subcategorías (con marcas y referencias del brochure), productos iniciales, destacados, marcas por línea y logos. |
 | `js/firebase-config.js` | Configuración web del proyecto `myaelectricos`. Si se pone en `null`, todo pasa a modo demostración (localStorage). |
 | `js/datos.js` | Capa de datos: lectura/escritura en Firestore, fotos, sesión y formato de precio. |
@@ -50,7 +56,11 @@ Documento `catalogo/principal`:
     foto: "133",                       // código de img/prod/, o "fs:<id>" si es una foto subida
     precio: 10250,                     // entero en pesos, o null = "Precio por cotización"
     agotado: false,
-    oculto: false
+    oculto: false,
+    marca: "Schneider Electric",       // texto libre, puede ir vacío
+    referencia: "A9F74120",
+    unidad: "Unidad",                  // "Metro", "Rollo x 100 m"…; el precio se muestra "por unidad"
+    descripcion: "Breaker monopolar…"  // hasta 600 caracteres
   }]
 }
 ```
@@ -58,6 +68,10 @@ Documento `catalogo/principal`:
 Documento `fotos/<id>`: `{ data: "data:image/jpeg;base64,…" }`, foto reducida a 600 px.
 
 Claves en el navegador: `mya-cache-catalogo` (copia del catálogo), y en modo demostración `mya-demo-catalogo` y `mya-demo-foto-<id>`.
+
+Los campos `marca`, `referencia`, `unidad` y `descripcion` se agregaron el 11 dic 2026; los productos guardados antes los reciben vacíos al leerse (`limpiar()` en `js/datos.js`).
+
+El aviso que acompaña los precios ("con IVA incluido…") está en `js/catalogo.js` → `empresa.avisoPrecio`.
 
 Un producto cuya `linea|grupo` no exista en `js/catalogo.js` no se muestra. Por eso renombrar una subcategoría en código exige actualizar los productos (hasta que S3 lleve las categorías a Firestore).
 
@@ -96,6 +110,13 @@ Con muchas fotos subidas, abrir "Todos los productos" puede costar más de 100 l
 
 GitHub Pages desde la rama `master`, carpeta raíz. Cada `git push` publica en 1–2 minutos.
 
+### Respaldo
+En el panel, **Descargar respaldo** genera `respaldo-catalogo-mya-AAAA-MM-DD.json` con todos los productos y las fotos subidas (en base64).
+**Restaurar respaldo…** reemplaza el catálogo por el del archivo; antes descarga automáticamente `respaldo-antes-de-restaurar-….json` con el estado actual.
+
+### Recuperar la contraseña
+"¿Olvidó su contraseña?" usa `sendPasswordResetEmail` de Firebase en español (`auth.languageCode = 'es'`). El correo sale de `noreply@myaelectricos.firebaseapp.com` y puede llegar a spam; el texto se edita en Firebase → Authentication → Plantillas.
+
 ### Conectar un dominio propio
 1. En el repositorio: **Settings → Pages → Custom domain**, escribir el dominio y guardar (crea el archivo `CNAME`).
 2. En el proveedor del dominio (DNS):
@@ -103,7 +124,9 @@ GitHub Pages desde la rama `master`, carpeta raíz. Cada `git push` publica en 1
    - Dominio raíz → registros **A** a las IP que indique GitHub en esa pantalla.
 3. Esperar la propagación y activar **Enforce HTTPS**.
 4. Agregar el dominio en Firebase → Authentication → Dominios autorizados.
-5. Actualizar URL canónica y `sitemap.xml`.
+5. Reemplazar `https://ndresth.github.io/mya-electricos-web/` por el dominio nuevo en: `index.html` y `productos.html` (canonical, `og:url`, `og:image`), `sitemap.xml` y `robots.txt`.
+6. En `404.html` cambiar `<base href="/mya-electricos-web/">` por `<base href="/">`.
+7. Volver a pegar el enlace en WhatsApp para comprobar la vista previa (WhatsApp guarda la vista previa en caché por un tiempo).
 
 ## Tareas comunes
 
@@ -130,4 +153,5 @@ Abrir `http://localhost:8000`. El panel funciona con Firebase real si `localhost
 - Categorías solo editables en código. Plan: S3.
 - El contenido del catálogo se genera con JavaScript; Google lo indexa, pero más lento que HTML estático.
 - Una sola cuenta de administración, sin doble factor (no disponible en el plan gratuito).
-- Sin respaldo automático. Plan: respaldo descargable en S1.
+- Sin respaldo automático: el respaldo se descarga a mano desde el panel (recomendado cada semana).
+- La vista previa al compartir es la misma para todo el sitio; un enlace de producto no muestra la foto del producto porque las páginas no se generan en el servidor.
