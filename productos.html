@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Productos | M&amp;A Eléctricos e Ingeniería S.A.S.</title>
-  <meta name="description" content="Catálogo de materiales eléctricos e iluminación LED certificados RETIE: cables, breakers, tableros, tubería, transformadores, medidores y más. Cotice por WhatsApp.">
+  <title>Productos | M&amp;A Eléctricos e Ingeniería</title>
+  <meta name="description" content="Catálogo de materiales eléctricos con precios: cables, breakers, tableros, tubería, transformadores, medidores e iluminación LED. Cotice por WhatsApp.">
   <link rel="canonical" href="https://ndresth.github.io/mya-electricos-web/productos.html">
   <meta property="og:site_name" content="M&amp;A Eléctricos e Ingeniería">
   <meta property="og:url" content="https://ndresth.github.io/mya-electricos-web/productos.html">
@@ -17,62 +17,66 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="M&amp;A Eléctricos e Ingeniería: materiales eléctricos e iluminación. Cotice por WhatsApp.">
   <meta name="twitter:card" content="summary_large_image">
+  <!-- parcial:cabeza -->
   <meta name="theme-color" content="#25215f">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="img/iconos/icono-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="img/iconos/apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" href="fuentes/open-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/styles.css">
+  <!-- /parcial:cabeza -->
 </head>
 <body>
 
+<!-- parcial:cabecera -->
+<a class="saltar" href="#contenido">Saltar al contenido</a>
 <header class="cab">
   <div class="cont cab-top">
     <a class="logo" href="index.html" aria-label="M&amp;A Eléctricos e Ingeniería, inicio"><img src="img/logo.png" alt="M&amp;A Eléctricos e Ingeniería S.A.S." width="640" height="166"></a>
     <form class="buscador" action="productos.html" role="search">
       <label class="sr-only" for="q">Buscar productos</label>
-      <input id="q" name="q" type="search" placeholder="Buscar productos, categorías…" autocomplete="off">
+      <input id="q" name="q" type="search" placeholder="Buscar productos, marcas o referencias…" autocomplete="off">
       <button type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg>Buscar</button>
     </form>
-    <p class="llamar">Cotiza ahora: <a data-wa="Hola, quiero solicitar una cotización." href="index.html#contacto">(301) 870 4924</a></p>
+    <p class="llamar">Cotice ahora: <a data-wa="Hola, quiero solicitar una cotización." href="index.html#contacto" data-zona="cabecera">(301) 870 4924</a></p>
   </div>
   <div class="menu-barra">
     <div class="cont">
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-panel"><span class="rayas"></span>Menú principal<span class="flecha"></span></button>
       <nav class="menu-links" aria-label="Principal">
-        <a href="index.html">Inicio</a>
-        <a href="productos.html" aria-current="page">Productos</a>
+        <a href="index.html" data-pagina="inicio">Inicio</a>
+        <a href="productos.html" data-pagina="productos" aria-current="page">Productos</a>
+        <a href="index.html#servicios">Servicios</a>
         <a href="index.html#nosotros">Nosotros</a>
-        <a href="index.html#marcas">Marcas</a>
+        <a href="index.html#preguntas">Preguntas</a>
         <a href="index.html#contacto">Contacto</a>
       </nav>
       <nav class="menu-panel" id="menu-panel" aria-label="Líneas de productos" hidden></nav>
     </div>
   </div>
 </header>
+<p class="franja-promo">Productos certificados <b>RETIE</b> · precios según cantidad <a data-wa="Hola, quiero solicitar una cotización." href="index.html#contacto" data-zona="franja">Cotizar ahora</a></p>
+<!-- /parcial:cabecera -->
 
-<p class="franja-promo">Productos certificados <b>RETIE</b> · precios según cantidad <a data-wa="Hola, quiero solicitar una cotización." href="index.html#contacto">Cotizar ahora</a></p>
-
-<main>
+<main id="contenido">
   <section class="pag-titulo">
     <div class="cont">
       <p class="migas"><a href="index.html">Inicio</a> / Productos</p>
       <h1>Catálogo de productos</h1>
-      <p>Elija el producto y pídalo por WhatsApp. Si no encuentra una referencia, escríbanos y se la conseguimos.</p>
+      <p>Elija el producto y cotícelo por WhatsApp. Si no encuentra una referencia, escríbanos y se la conseguimos.</p>
     </div>
   </section>
   <div class="cont catalogo" id="catalogo">
-    <aside class="categorias">
+    <aside class="categorias" aria-label="Categorías">
       <button class="cat-btn" type="button" aria-expanded="true" aria-controls="cat-lista"><span class="rayas"></span>Categorías<span class="flecha"></span></button>
       <ul id="cat-lista"></ul>
     </aside>
-    <section class="resultados" aria-live="polite">
+    <section class="resultados" aria-labelledby="cat-titulo">
       <h2 id="cat-titulo">Todos los productos</h2>
+      <p class="aviso-carga" id="aviso-carga" role="status" hidden></p>
       <div class="barra-res">
-        <p id="cuenta"></p>
+        <p id="cuenta" role="status"></p>
         <label class="sr-only" for="orden">Ordenar por</label>
         <select id="orden">
           <option value="def">Orden del catálogo</option>
@@ -86,18 +90,25 @@
           <button type="button" data-v="grid" aria-pressed="true" aria-label="Ver en cuadrícula"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zM4 11h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zM4 17h4v2H4zm6 0h4v2h-4zm6 0h4v2h-4z"/></svg></button>
         </div>
       </div>
-      <p class="aviso-precio" id="aviso-precio"></p>
+      <div class="filtros-res" role="group" aria-label="Filtros">
+        <label class="chip-f"><input type="checkbox" id="f-disp"> <span>Solo disponibles</span></label>
+        <label class="chip-f"><input type="checkbox" id="f-precio"> <span>Con precio publicado</span></label>
+        <span class="f-marca" hidden><label class="sr-only" for="f-marca">Marca</label><select id="f-marca"><option value="">Todas las marcas</option></select></span>
+      </div>
+      <p class="aviso-precio"><span id="aviso-precio"></span> <span id="actualizado" hidden></span></p>
+      <noscript><p class="sin-resultados">Para ver el catálogo active JavaScript en su navegador, o escríbanos por WhatsApp al (301) 870 4924.</p></noscript>
       <div class="prods" id="prods"></div>
-      <p class="sin-resultados" id="sin-resultados" hidden>No encontramos productos con esa búsqueda. <a data-wa="Hola, estoy buscando un producto que no encontré en la página: " href="index.html#contacto">Escríbanos por WhatsApp</a> y se lo conseguimos.</p>
+      <button class="btn ver-mas" id="ver-mas" type="button" hidden>Ver más productos</button>
+      <p class="sin-resultados" id="sin-resultados" hidden>No encontramos productos con esa búsqueda. <a data-wa="Hola, estoy buscando un producto que no encontré en la página: " data-zona="sin-resultados" href="index.html#contacto">Escríbanos por WhatsApp</a> y se lo conseguimos.</p>
       <div id="refs"></div>
     </section>
   </div>
 </main>
 
-<dialog class="ficha" id="ficha" aria-labelledby="ficha-nombre">
+<dialog class="ficha" id="ficha" aria-labelledby="ficha-nombre" data-zona="ficha">
   <button class="ficha-cerrar" id="ficha-cerrar" type="button" aria-label="Cerrar">&times;</button>
   <div class="ficha-cont">
-    <div class="ficha-img"><span class="agotado" id="ficha-agotado" hidden>Agotado</span><img id="ficha-img" alt=""></div>
+    <div class="ficha-img"><span class="agotado" id="ficha-agotado" hidden>Agotado</span><img id="ficha-img" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="></div>
     <div class="ficha-datos">
       <p class="ficha-cat" id="ficha-cat"></p>
       <h2 id="ficha-nombre"></h2>
@@ -112,20 +123,29 @@
       <p class="ficha-copiado" id="ficha-copiado" role="status"></p>
     </div>
   </div>
+  <section class="ficha-rel" id="ficha-rel" aria-labelledby="ficha-rel-t" hidden>
+    <h3 id="ficha-rel-t">Otros productos de esta categoría</h3>
+    <ul id="ficha-rel-lista"></ul>
+  </section>
 </dialog>
 
+<!-- parcial:pie -->
 <footer class="pie">
   <div class="cont pie-cols">
     <div class="marca">
-      <img src="img/logo-blanco.png" alt="M&amp;A Eléctricos e Ingeniería S.A.S." width="640" height="166">
+      <img src="img/logo-blanco.png" alt="M&amp;A Eléctricos e Ingeniería S.A.S." width="640" height="166" loading="lazy">
       <p>Materiales eléctricos, iluminación y servicios de ingeniería con productos certificados RETIE.</p>
+      <dl class="pie-empresa" id="pie-empresa" hidden></dl>
+      <ul class="pie-redes" id="pie-redes" hidden></ul>
     </div>
     <details open>
       <summary>M&amp;A Eléctricos</summary>
       <ul>
         <li><a href="index.html">Inicio</a></li>
+        <li><a href="productos.html">Productos</a></li>
+        <li><a href="index.html#servicios">Servicios de ingeniería</a></li>
         <li><a href="index.html#nosotros">Nosotros</a></li>
-        <li><a href="index.html#marcas">Marcas</a></li>
+        <li><a href="index.html#preguntas">Preguntas frecuentes</a></li>
         <li><a href="index.html#contacto">Contacto</a></li>
       </ul>
     </details>
@@ -133,22 +153,32 @@
       <summary>Líneas de productos</summary>
       <ul id="pie-lineas"></ul>
     </details>
+    <details open>
+      <summary>Información legal</summary>
+      <ul>
+        <li><a href="privacidad.html">Tratamiento de datos personales</a></li>
+        <li><a href="terminos.html">Términos y condiciones</a></li>
+        <li><button class="enlace-pie" type="button" data-cookies>Preferencias de cookies</button></li>
+        <li><a href="admin.html" rel="nofollow">Administración</a></li>
+      </ul>
+    </details>
   </div>
   <div class="pie-contacto">
-    <h4>CONTÁCTANOS</h4>
-    <h5>Cotizaciones y atención al cliente</h5>
-    <p>WhatsApp: <a data-wa="Hola, quiero solicitar una cotización." href="index.html#contacto">(301) 870 4924</a></p>
+    <h2>Contáctenos</h2>
+    <p class="pie-sub">Cotizaciones y atención al cliente</p>
+    <p>WhatsApp: <a data-wa="Hola, quiero solicitar una cotización." href="index.html#contacto" data-zona="pie">(301) 870 4924</a></p>
   </div>
-  <p class="pie-legal">© <span id="anio">2026</span> M&amp;A Eléctricos e Ingeniería S.A.S. Todos los derechos reservados. · <a href="admin.html" rel="nofollow">Administración</a></p>
+  <p class="pie-legal">© <span id="anio">2026</span> M&amp;A Eléctricos e Ingeniería S.A.S. Todos los derechos reservados.</p>
 </footer>
 
-<button class="flot-compartir" type="button" aria-label="Compartir esta página"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2"/><circle cx="6" cy="12" r="2"/><circle cx="18" cy="19" r="2"/><path d="M8 11l8-5M8 13l8 5"/></svg></button>
-<a class="flot-wa ico-wa" data-wa="Hola, quiero más información sobre sus productos." href="index.html#contacto" aria-label="Escribir por WhatsApp"><span>¡Hola! ¿En qué podemos ayudarle?</span></a>
+<a class="flot-wa ico-wa" data-wa="Hola, quiero más información sobre sus productos." href="index.html#contacto" aria-label="Escribir por WhatsApp" data-zona="flotante"><span>¡Hola! ¿En qué podemos ayudarle?</span></a>
 <button class="flot-arriba" type="button" aria-label="Volver arriba" hidden></button>
 
 <script src="js/catalogo.js"></script>
 <script src="js/firebase-config.js"></script>
 <script src="js/datos.js"></script>
+<script src="js/analitica.js"></script>
 <script src="js/app.js"></script>
+<!-- /parcial:pie -->
 </body>
 </html>

@@ -1,11 +1,13 @@
 /*
- * Catálogo de M&A Eléctricos e Ingeniería S.A.S.
- * Fuente: brochure de productos y servicios.
+ * Configuración y datos iniciales del sitio de M&A Eléctricos e Ingeniería S.A.S.
+ * Fuente de los datos iniciales: brochure de productos y servicios.
  *
- * Para agregar o cambiar productos solo hay que editar este archivo:
- *   - lineas[]            → cada línea (tarjeta en el inicio y bloque en productos.html)
- *   - lineas[].grupos[]   → subcategorías con marcas, referencias e imágenes
- *   - fotos               → [archivo en img/prod/ (sin extensión), nombre del producto]
+ * - empresa        → datos de contacto y textos legales. Los campos vacíos no se muestran en el sitio.
+ * - servicios      → lista de servicios de ingeniería (se muestra en el inicio cuando tiene elementos).
+ * - lineas         → categorías, subcategorías y productos INICIALES. Una vez se guarda desde el panel
+ *                    (admin.html), los productos, las categorías y los destacados salen de Firebase y
+ *                    estos datos solo se usan si Firebase no responde y no hay copia en el navegador.
+ * - destacados, marcasPorLinea, marcasLogos → bloques del inicio.
  */
 window.MYA = {
   empresa: {
@@ -14,8 +16,22 @@ window.MYA = {
     whatsappVisible: '(301) 870 4924',
     correo: 'electricoseingenierias@hotmail.com',
     /* Aviso que acompaña los precios. Confirmar con el contador si los precios incluyen IVA. */
-    avisoPrecio: 'Precios en pesos colombianos con IVA incluido. Pueden cambiar sin previo aviso: confirme precio y disponibilidad por WhatsApp.'
+    avisoPrecio: 'Precios en pesos colombianos con IVA incluido. Pueden cambiar sin previo aviso: confirme precio y disponibilidad por WhatsApp.',
+
+    /* Datos pendientes de la empresa: se muestran en el pie, en contacto y en las páginas legales solo cuando tienen valor. */
+    razonSocial: 'M&A Eléctricos e Ingeniería S.A.S.',   // confirmar la razón social exacta del RUT
+    nit: '',                                              // ej.: '900.123.456-7'
+    domicilio: '',                                        // ciudad del domicilio principal, para la política de datos
+    correoDatos: '',                                      // correo para solicitudes sobre datos personales (opcional)
+    horario: '',                                          // ej.: 'Lunes a viernes de 7:30 a. m. a 5:30 p. m. · Sábados de 8:00 a. m. a 12:00 m.'
+    redes: [
+      /* { nombre: 'Facebook', url: 'https://www.facebook.com/…' },
+         { nombre: 'Instagram', url: 'https://www.instagram.com/…' } */
+    ]
   },
+
+  /* Servicios de ingeniería concretos que ofrece la empresa (cuando los confirme). Ej.: 'Diseños eléctricos' */
+  servicios: [],
 
   lineas: [
     {

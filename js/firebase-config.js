@@ -25,3 +25,9 @@ window.MYA_FIREBASE = {
   messagingSenderId: '1071942768774',
   appId: '1:1071942768774:web:b45cb197cb566f8186d907'
 };
+
+/*
+ * Google Analytics 4 del mismo proyecto (measurementId de Firebase).
+ * Solo se activa si el visitante acepta las cookies (js/analitica.js). Déjelo en '' para desactivar la analítica.
+ */
+window.MYA_GA4 = 'G-V3SZSBFGVG';
