@@ -8,9 +8,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="img/iconos/icono-32.png" sizes="32x32" type="image/png">
   <meta name="theme-color" content="#25215f">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="fuentes/open-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/admin.css">
 </head>
@@ -21,15 +19,19 @@
     <a href="index.html"><img src="img/logo-blanco.png" alt="M&amp;A Eléctricos e Ingeniería" width="640" height="166"></a>
     <strong>Panel de administración</strong>
     <nav>
-      <a href="productos.html" target="_blank" rel="noopener">Ver catálogo</a>
       <span id="quien" hidden></span>
+      <a href="productos.html" target="_blank" rel="noopener">Ver catálogo</a>
       <button type="button" id="salir" hidden>Cerrar sesión</button>
     </nav>
   </div>
 </header>
 
 <main class="cont">
-  <p class="adm-aviso" id="aviso-demo" hidden><b>Modo demostración.</b> Firebase aún no está configurado: los cambios se guardan solo en este navegador y no se publican en el sitio.</p>
+  <p class="adm-aviso" id="aviso-demo" hidden><b>Modo demostración.</b> Firebase no está configurado: los cambios se guardan solo en este navegador y no se publican en el sitio.</p>
+  <div class="adm-conflicto" id="conflicto" role="alert" hidden>
+    <p><b>El catálogo se modificó desde otro equipo o pestaña.</b> Para no borrar esos cambios, este panel dejó de guardar. Recárguelo para ver la versión más reciente.</p>
+    <button class="btn btn-cian" type="button" id="recargar">Recargar el panel</button>
+  </div>
   <p class="adm-cargando" id="cargando">Cargando…</p>
 
   <form class="adm-login tarjeta" id="login" hidden>
@@ -45,35 +47,130 @@
   </form>
 
   <section id="panel" hidden>
-    <div class="adm-barra">
-      <input id="a-buscar" type="search" placeholder="Buscar producto…" aria-label="Buscar producto">
-      <select id="a-linea" aria-label="Filtrar por categoría"><option value="">Todas las categorías</option></select>
-      <select id="a-estado" aria-label="Filtrar por estado">
-        <option value="">Todos los estados</option>
-        <option value="sinprecio">Sin precio</option>
-        <option value="agotado">Agotados</option>
-        <option value="oculto">Ocultos</option>
-      </select>
-      <button class="btn btn-cian" type="button" id="nuevo">+ Nuevo producto</button>
-    </div>
-    <div class="adm-herr">
-      <button class="btn adm-btn-sec" type="button" id="respaldo">Descargar respaldo</button>
-      <button class="btn adm-btn-sec" type="button" id="restaurar">Restaurar respaldo…</button>
-      <input id="restaurar-archivo" type="file" accept=".json,application/json" hidden>
-    </div>
-    <p class="adm-estado"><span id="a-cuenta"></span><span id="guardado" role="status"></span></p>
-
-    <div class="adm-tabla">
-      <div class="adm-fila adm-encabezado" aria-hidden="true">
-        <span>Foto</span><span>Producto</span><span>Precio (COP)</span><span>Agotado</span><span>Oculto</span><span>Acciones</span>
+    <div class="adm-encabezado-panel">
+      <div class="adm-pestanas" role="tablist" aria-label="Secciones del panel">
+        <button type="button" role="tab" id="tab-productos" aria-controls="sec-productos" aria-selected="true">Productos</button>
+        <button type="button" role="tab" id="tab-categorias" aria-controls="sec-categorias" aria-selected="false" tabindex="-1">Categorías</button>
+        <button type="button" role="tab" id="tab-inicio" aria-controls="sec-inicio" aria-selected="false" tabindex="-1">Inicio</button>
+        <button type="button" role="tab" id="tab-herramientas" aria-controls="sec-herramientas" aria-selected="false" tabindex="-1">Excel y respaldo</button>
       </div>
-      <div id="filas"></div>
+      <p class="adm-estado"><span id="ultima"></span><span id="guardado" role="status"></span></p>
     </div>
-    <p class="sin-resultados" id="a-vacio" hidden>No hay productos con ese filtro.</p>
+
+    <!-- ===== Productos ===== -->
+    <section class="adm-sec" id="sec-productos" role="tabpanel" aria-labelledby="tab-productos">
+      <div class="adm-barra">
+        <input id="a-buscar" type="search" placeholder="Buscar por nombre, marca o referencia…" aria-label="Buscar producto">
+        <select id="a-linea" aria-label="Filtrar por categoría"><option value="">Todas las categorías</option></select>
+        <select id="a-estado" aria-label="Filtrar por estado">
+          <option value="">Todos los estados</option>
+          <option value="sinprecio">Sin precio</option>
+          <option value="conprecio">Con precio</option>
+          <option value="agotado">Agotados</option>
+          <option value="oculto">Ocultos</option>
+          <option value="brochure">Con foto del brochure</option>
+          <option value="sinmarca">Sin marca</option>
+          <option value="sincat">Sin categoría válida</option>
+        </select>
+        <select id="a-orden" aria-label="Ordenar">
+          <option value="cat">Orden del catálogo</option>
+          <option value="az">Nombre, A a Z</option>
+          <option value="pmin">Precio, menor a mayor</option>
+          <option value="pmax">Precio, mayor a menor</option>
+        </select>
+      </div>
+      <div class="adm-acciones-sup">
+        <button class="btn btn-cian" type="button" id="nuevo">+ Nuevo producto</button>
+        <button class="btn adm-btn-sec" type="button" id="fotos-lote">Subir varias fotos</button>
+        <span id="a-cuenta" class="adm-cuenta"></span>
+      </div>
+      <div class="adm-lote" id="lote" hidden>
+        <b id="lote-n">0 seleccionados</b>
+        <button type="button" data-lote="agotado">Marcar agotados</button>
+        <button type="button" data-lote="disponible">Marcar disponibles</button>
+        <button type="button" data-lote="ocultar">Ocultar</button>
+        <button type="button" data-lote="mostrar">Mostrar</button>
+        <label class="sr-only" for="lote-mover">Mover a</label>
+        <select id="lote-mover"><option value="">Mover a…</option></select>
+        <button type="button" class="peligro" data-lote="eliminar">Eliminar</button>
+        <button type="button" data-lote="limpiar">Quitar selección</button>
+      </div>
+      <div class="adm-tabla">
+        <div class="adm-fila adm-encabezado">
+          <label class="c-sel"><input type="checkbox" id="sel-todos" aria-label="Seleccionar todos los productos visibles"></label>
+          <span>Foto</span><span>Producto</span><span>Precio (COP)</span><span>Agotado</span><span>Oculto</span><span>Acciones</span>
+        </div>
+        <div id="filas"></div>
+      </div>
+      <button class="btn adm-btn-sec adm-mas" type="button" id="a-mas" hidden>Ver más</button>
+      <p class="sin-resultados" id="a-vacio" hidden>No hay productos con ese filtro.</p>
+    </section>
+
+    <!-- ===== Categorías ===== -->
+    <section class="adm-sec" id="sec-categorias" role="tabpanel" aria-labelledby="tab-categorias" hidden>
+      <div class="adm-intro">
+        <p>Las categorías («líneas») y subcategorías organizan el catálogo. Los cambios se guardan solos. Si renombra una subcategoría, sus productos la siguen. Para eliminar una subcategoría primero mueva o elimine sus productos.</p>
+        <button class="btn btn-cian" type="button" id="nueva-linea">+ Nueva categoría</button>
+      </div>
+      <div id="lineas-adm" class="adm-lineas"></div>
+    </section>
+
+    <!-- ===== Inicio ===== -->
+    <section class="adm-sec" id="sec-inicio" role="tabpanel" aria-labelledby="tab-inicio" hidden>
+      <div class="adm-intro">
+        <p>Productos del carrusel «Productos destacados» de la página de inicio, en este orden. Se muestran con su foto, su precio y el botón de WhatsApp. Máximo 12.</p>
+      </div>
+      <div class="adm-dest">
+        <ol id="dest-lista" class="adm-dest-lista"></ol>
+        <div class="adm-dest-agregar tarjeta">
+          <label for="dest-buscar"><b>Agregar producto</b></label>
+          <input id="dest-buscar" type="search" placeholder="Buscar producto…" autocomplete="off">
+          <ul id="dest-resultados" class="adm-dest-res"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Excel y respaldo ===== -->
+    <section class="adm-sec" id="sec-herramientas" role="tabpanel" aria-labelledby="tab-herramientas" hidden>
+      <div class="adm-herr-grid">
+        <article class="tarjeta">
+          <h2>Precios y productos en Excel</h2>
+          <p>Descargue el Excel, cambie precios, marcas, referencias, unidades o estados, y vuelva a subirlo. Antes de guardar verá cada cambio para confirmarlo.</p>
+          <ul class="adm-reglas">
+            <li>No modifique la columna <b>ID</b>.</li>
+            <li>Precio en pesos con IVA, sin puntos ni signo $ (o vacío = «Precio por cotización»).</li>
+            <li>Agotado y Oculto: <b>Sí</b> o <b>No</b>.</li>
+            <li>Para un producto nuevo deje el ID vacío y escriba la categoría y la subcategoría como aparecen en la hoja «Categorías».</li>
+            <li>Borrar una fila del Excel no elimina el producto.</li>
+          </ul>
+          <div class="adm-herr-acc">
+            <button class="btn btn-cian" type="button" id="excel-bajar">Descargar Excel</button>
+            <button class="btn adm-btn-sec" type="button" id="excel-subir">Subir Excel…</button>
+            <input id="excel-archivo" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
+          </div>
+          <p class="adm-nota" id="excel-estado" role="status"></p>
+        </article>
+        <article class="tarjeta">
+          <h2>Respaldo</h2>
+          <p>Archivo con todo el catálogo, las categorías, los destacados y las fotos subidas. Descárguelo cada semana y antes de cambios grandes.</p>
+          <div class="adm-herr-acc">
+            <button class="btn btn-cian" type="button" id="respaldo">Descargar respaldo</button>
+            <button class="btn adm-btn-sec" type="button" id="restaurar">Restaurar respaldo…</button>
+            <input id="restaurar-archivo" type="file" accept=".json,application/json" hidden>
+          </div>
+          <p class="adm-nota">Antes de restaurar, el panel descarga automáticamente una copia del estado actual.</p>
+        </article>
+        <article class="tarjeta adm-resumen">
+          <h2>Estado del catálogo</h2>
+          <dl id="resumen"></dl>
+        </article>
+      </div>
+    </section>
   </section>
 </main>
 
-<dialog id="editor" class="adm-editor">
+<!-- ===== Editor de producto ===== -->
+<dialog id="editor" class="adm-editor" aria-labelledby="ed-titulo">
   <form id="form-prod" method="dialog">
     <h2 id="ed-titulo">Nuevo producto</h2>
     <div class="campo"><label for="e-nombre">Nombre del producto</label><input id="e-nombre" required maxlength="120"></div>
@@ -86,15 +183,15 @@
       <div class="campo"><label for="e-ref">Referencia o código</label><input id="e-ref" maxlength="60" placeholder="Ej.: A9F74120"></div>
     </div>
     <div class="adm-dos">
-      <div class="campo"><label for="e-precio">Precio en pesos, con IVA</label><input id="e-precio" type="number" min="0" step="1" inputmode="numeric" placeholder="Vacío = «Precio por cotización»"></div>
-      <div class="campo"><label for="e-unidad">Unidad de venta</label><input id="e-unidad" maxlength="30" placeholder="Ej.: metro" list="unidades-sug"></div>
+      <div class="campo"><label for="e-precio">Precio en pesos, con IVA</label><input id="e-precio" type="number" min="0" step="1" inputmode="numeric" placeholder="Vacío = «Precio por cotización»"><small class="c-fmt" id="e-precio-fmt"></small></div>
+      <div class="campo"><label for="e-unidad">Unidad de venta</label><input id="e-unidad" maxlength="30" placeholder="Ej.: Metro" list="unidades-sug"></div>
     </div>
     <datalist id="unidades-sug"><option value="Unidad"><option value="Metro"><option value="Rollo x 100 m"><option value="Rollo"><option value="Caja"><option value="Paquete"><option value="Juego"><option value="Galón"><option value="Cuarto de galón"><option value="Kilo"></datalist>
     <datalist id="marcas-sug"></datalist>
     <div class="campo"><label for="e-desc">Descripción corta (opcional)</label><textarea id="e-desc" maxlength="600" rows="3" placeholder="Ej.: Breaker monopolar de 20 A para riel DIN, curva C, 6 kA."></textarea></div>
     <div class="campo">
       <label for="e-foto">Foto</label>
-      <div class="adm-foto"><img id="e-vista" alt="" hidden><div><input id="e-foto" type="file" accept="image/*"><small>Se ajusta automáticamente a 600 px.</small></div></div>
+      <div class="adm-foto"><img id="e-vista" alt="" hidden><div><input id="e-foto" type="file" accept="image/*"><small>Se recorta el fondo blanco sobrante y se ajusta sola a un cuadrado de 800 px.</small></div></div>
     </div>
     <label class="adm-check"><input id="e-agotado" type="checkbox"> Marcar como agotado</label>
     <label class="adm-check"><input id="e-oculto" type="checkbox"> Ocultar del catálogo</label>
@@ -106,9 +203,39 @@
   </form>
 </dialog>
 
+<!-- ===== Vista previa del Excel ===== -->
+<dialog id="excel-dlg" class="adm-editor adm-ancho" aria-labelledby="excel-titulo">
+  <div class="adm-dlg-cont">
+    <h2 id="excel-titulo">Revisar cambios del Excel</h2>
+    <p id="excel-resumen" class="adm-resumen-txt"></p>
+    <div id="excel-detalle" class="adm-excel-detalle"></div>
+    <div class="adm-acciones">
+      <button class="btn adm-btn-sec" type="button" id="excel-cancelar">Cancelar</button>
+      <button class="btn btn-cian" type="button" id="excel-aplicar">Aplicar cambios</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- ===== Fotos en lote ===== -->
+<dialog id="lote-dlg" class="adm-editor adm-ancho" aria-labelledby="lote-titulo">
+  <div class="adm-dlg-cont">
+    <h2 id="lote-titulo">Subir varias fotos</h2>
+    <p>Elija las fotos. El panel sugiere a qué producto corresponde cada una por el nombre del archivo (por ejemplo «Breaker de riel 1x20A.jpg» o la referencia «A9F74120.jpg»). Revise y corrija antes de guardar.</p>
+    <input id="lote-archivos" type="file" accept="image/*" multiple>
+    <p id="lote-progreso" class="adm-nota" role="status"></p>
+    <div id="lote-tabla" class="adm-lote-tabla"></div>
+    <div class="adm-acciones">
+      <button class="btn adm-btn-sec" type="button" id="lote-cancelar">Cancelar</button>
+      <button class="btn btn-cian" type="button" id="lote-aplicar" disabled>Guardar fotos</button>
+    </div>
+  </div>
+</dialog>
+
 <script src="js/catalogo.js"></script>
 <script src="js/firebase-config.js"></script>
 <script src="js/datos.js"></script>
+<script src="js/fotos.js"></script>
+<script src="js/excel.js"></script>
 <script src="js/admin.js"></script>
 </body>
 </html>
