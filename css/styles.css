@@ -568,7 +568,8 @@ button { font: inherit; cursor: pointer; }
 .chip-f:has(input:checked) { border-color: var(--azul); background: #e8f3fb; color: var(--navy); font-weight: 600; }
 .chip-f input { accent-color: var(--azul); width: 16px; height: 16px; margin: 0; }
 .f-marca select { font: inherit; font-size: 14px; padding: 7px 34px 7px 14px; border: 1px solid var(--borde); border-radius: 999px; background: #fff; color: var(--texto); }
-#cat-lista .n { font-weight: 400; font-size: 13px; color: var(--texto-suave); margin-left: 4px; }
+#cat-lista > li > a { display: flex; align-items: baseline; gap: 8px; }
+#cat-lista .n { margin-left: auto; font-weight: 400; font-size: 13px; color: var(--texto-suave); font-variant-numeric: tabular-nums; }
 .ver-mas { display: flex; margin: 22px auto 0; background: #fff; color: var(--navy); border: 2px solid var(--navy); text-transform: none; font-size: 16px; padding: 12px 26px; }
 .prod-cargando { gap: 10px; min-height: 400px; }
 .prod-cargando span { display: block; border-radius: 6px; background: linear-gradient(90deg, #f1f2f5 25%, #e7e9ee 50%, #f1f2f5 75%); background-size: 200% 100%; animation: brillo 1.2s infinite linear; }

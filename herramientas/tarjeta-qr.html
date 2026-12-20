@@ -1,0 +1,40 @@
+<!doctype html>
+<!-- Tarjeta imprimible de 10 x 15 cm con el QR del sitio.
+     1) python3 herramientas/qr.py [dirección]   2) abrir este archivo en Chrome   3) Imprimir → Guardar como PDF,
+     tamaño de papel personalizado 100 x 150 mm, márgenes: ninguno, con gráficos de fondo.
+     Si cambia la dirección del sitio, actualice también el texto de .url más abajo. -->
+<html lang="es"><head><meta charset="utf-8"><style>
+
+@font-face{font-family:'Open Sans';src:url(../fuentes/open-sans-latin.woff2) format('woff2');font-weight:300 800}
+@page{size:100mm 150mm;margin:0}
+*{box-sizing:border-box;margin:0}
+html,body{width:100mm;height:150mm}
+body{font-family:'Open Sans',sans-serif;color:#17143f;background:#fff;display:flex;flex-direction:column}
+.arriba{padding:7mm 8mm 0;display:flex;flex-direction:column;align-items:center;text-align:center;flex:1}
+.logo{width:54mm}
+h1{font-size:15.5pt;font-weight:800;margin-top:4mm;line-height:1.15}
+h1 span{color:#1c75bc}
+p.sub{font-size:9.5pt;color:#4a5070;margin-top:2mm}
+.qr{width:54mm;height:54mm;margin-top:4mm;border:1.2mm solid #00aeef;border-radius:4mm;padding:1.5mm}
+.esc{font-size:9pt;font-weight:700;margin-top:3mm;letter-spacing:.02em}
+.url{font-size:7.5pt;color:#4a5070;margin-top:1mm}
+.abajo{background:#25215f;color:#fff;text-align:center;padding:4mm 6mm 5mm;position:relative;overflow:hidden}
+.abajo::before{content:'';position:absolute;width:160mm;height:11mm;background:#00aeef;transform:rotate(-12deg);left:-20mm;top:-6mm;opacity:.9}
+.wa{position:relative;font-size:10pt;font-weight:600;margin-top:4mm}
+.wa b{display:block;font-size:17pt;font-weight:800;letter-spacing:.02em}
+.retie{position:relative;font-size:8.5pt;margin-top:2mm;color:#d8dcf2}
+.retie b{color:#00aeef}
+</style></head><body>
+<div class="arriba">
+  <img class="logo" src="../img/logo.png">
+  <h1>Catálogo de materiales<br>eléctricos <span>con precios</span></h1>
+  <p class="sub">Cables · breakers · tableros · tubería · iluminación LED</p>
+  <img class="qr" src="../docs/material/qr-sitio.png">
+  <p class="esc">Escanee con la cámara de su celular</p>
+  <p class="url">ndresth.github.io/mya-electricos-web</p>
+</div>
+<div class="abajo">
+  <p class="wa">Cotice por WhatsApp<b>(301) 870 4924</b></p>
+  <p class="retie">Productos certificados <b>RETIE</b></p>
+</div>
+</body></html>

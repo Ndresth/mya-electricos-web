@@ -1,82 +1,149 @@
 # Manual del panel de administración
 
-Guía para el personal de M&A Eléctricos e Ingeniería que actualiza el catálogo del sitio.
+Guía para el personal de M&A Eléctricos e Ingeniería que mantiene el catálogo del sitio.
+Todo lo que cambie en el panel se publica en el sitio en segundos; no hace falta llamar a nadie.
 
-## Entrar al panel
+## 1. Entrar
 
-1. Abra el sitio y, al final de la página, haga clic en **Administración** (o vaya directo a `…/admin.html`).
-2. Escriba el **correo** y la **contraseña** de la cuenta de administración.
+1. Abra el sitio y, al final de cualquier página, haga clic en **Administración** (o vaya directo a `…/admin.html`).
+2. Escriba el **correo** y la **contraseña** de la cuenta de administración y pulse **Entrar**.
 3. Arriba a la derecha verá el correo con el que entró y el botón **Cerrar sesión**.
 
-Use un computador para cambios grandes. Desde el celular también funciona para cambios rápidos.
+¿Olvidó la contraseña? Escriba el correo y pulse **¿Olvidó su contraseña?**. Le llegará un correo para crear una nueva (revise también la carpeta de spam).
 
-## Qué se ve en el panel
+Para cambios grandes use un computador. Desde el celular funciona bien para cambios rápidos, como un precio o un agotado.
 
-Cada fila es un producto: foto, nombre, categoría, precio, casillas **Agotado** y **Oculto**, y botones **Editar** y **Eliminar**.
-Arriba hay un buscador y dos filtros: por categoría y por estado (sin precio, agotados, ocultos).
+## 2. Cómo está organizado
 
-Los cambios se guardan solos. Espere a ver **"Cambios guardados ✓"** antes de cerrar la página.
+El panel tiene cuatro pestañas:
 
-## Tareas frecuentes
+| Pestaña | Para qué sirve |
+|---|---|
+| **Productos** | Precios, agotados, ocultos, productos nuevos, fotos y datos de cada producto. |
+| **Categorías** | Nombres, orden y visibilidad de las categorías y subcategorías. |
+| **Inicio** | Productos del carrusel «Productos destacados» de la página de inicio. |
+| **Excel y respaldo** | Cambiar muchos precios con un Excel, guardar copias de seguridad y ver el estado del catálogo. |
+
+Los cambios se guardan solos. Arriba a la derecha aparece **«Cambios guardados ✓»** y la fecha de la última actualización. No cierre la página mientras diga «Guardando…».
+
+![Pestaña Productos](img/panel-productos.png)
+
+## 3. Productos
 
 ### Cambiar un precio
-1. Busque el producto.
-2. Escriba el precio en pesos, **sin puntos ni signo $** (ejemplo: `10250`).
-3. Haga clic fuera de la casilla. En el sitio aparecerá como **$ 10.250**.
+1. Busque el producto por nombre, marca o referencia.
+2. Escriba el precio en pesos, **con IVA**, solo el número (ejemplo: `45900`). Debajo verá cómo quedará en el sitio: **$ 45.900**.
+3. Haga clic fuera de la casilla. Listo.
 
-Para quitar el precio y que salga "Precio por cotización", borre el número.
+Para que el producto salga como «Precio por cotización», borre el número.
 
-### Marcar un producto como agotado
-Active la casilla **Agotado**. En el sitio el producto sale en gris con la etiqueta "Agotado" y el botón cambia a **Consultar**. Desactívela cuando vuelva a haber existencias.
+### Agotado y oculto
+- **Agotado**: el producto se sigue viendo, en gris, con la etiqueta «Agotado» y el botón «Consultar». Desmárquelo cuando vuelva a haber existencias.
+- **Oculto**: el producto deja de verse en el sitio, pero no se borra. Úselo para productos que ya no venden o que están en revisión.
 
-### Ocultar un producto
-Active **Oculto**. El producto deja de verse en el sitio pero no se borra. Úselo para productos que ya no venden o que están en revisión.
+### Filtros útiles
+En **Todos los estados** puede ver solo los productos **sin precio**, **agotados**, **ocultos**, **con foto del brochure** (para saber cuáles faltan por fotografiar) o **sin marca**.
 
-### Agregar un producto nuevo
-1. Clic en **+ Nuevo producto**.
-2. Escriba el nombre, elija categoría y subcategoría, y el precio (opcional).
-3. En **Foto**, elija la imagen desde el computador o el celular. Se ajusta sola de tamaño.
-4. Clic en **Guardar**.
+### Editar un producto
+Haga clic en **Editar** (o en la foto). En el editor están todos los datos:
 
-### Cambiar la foto, el nombre o los datos del producto
-Clic en **Editar** en la fila del producto, haga el cambio y **Guardar**. En el editor están:
+![Editor de producto](img/panel-editor.png)
 
 | Campo | Ejemplo | Dónde se ve |
 |---|---|---|
-| Marca | Schneider Electric | Tarjeta y ficha del producto |
-| Referencia o código | A9F74120 | Tarjeta y ficha; el cliente la recibe en el mensaje de WhatsApp |
+| Nombre | Breaker de riel 1x20A | En todo el sitio |
+| Marca | Schneider Electric | Tarjeta y ficha |
+| Referencia o código | A9F74120 | Tarjeta y ficha; también llega en el mensaje de WhatsApp |
 | Precio en pesos, con IVA | 18500 | Tarjeta y ficha |
 | Unidad de venta | Metro, Rollo x 100 m, Unidad | Junto al precio: «$ 3.200 por metro» |
-| Descripción corta | Breaker monopolar de 20 A para riel DIN, curva C | Solo en la ficha |
+| Descripción corta | Breaker monopolar de 20 A para riel DIN | Solo en la ficha del producto |
 
 Siempre que el precio dependa de la unidad (cables, cintas, tubería), llene **Unidad de venta** para que el cliente no confunda metro con rollo.
 
-### Compartir un producto con un cliente
-En el sitio, haga clic en el nombre o la foto del producto: se abre su ficha. Con **Copiar enlace** (en celular, **Compartir**) obtiene una dirección que abre directamente ese producto. Pégela en el chat del cliente.
+### Agregar un producto
+Pulse **+ Nuevo producto**, llene los datos, elija la foto y pulse **Guardar**.
+Para crear varios parecidos (por ejemplo breakers de 20, 30 y 40 A) cree uno y use **Duplicar** en los demás: solo cambia el nombre y el precio.
 
-### Descargar y restaurar un respaldo
-- **Descargar respaldo**: guarda en su computador un archivo con todo el catálogo y las fotos subidas. Hágalo **cada semana** y antes de cambios grandes. Guárdelo en una carpeta de Drive o del computador.
+### Fotos
+Al elegir una foto, el panel quita el fondo blanco sobrante, centra el producto en un cuadrado blanco y la ajusta de tamaño. Para que se vea bien:
+- Fondo blanco o claro, producto completo y centrado, buena luz.
+- Sin textos ni marcas de agua de otras tiendas.
+- Una foto tomada con celular está bien.
+
+**Subir varias fotos a la vez:** pulse **Subir varias fotos** y elija todas las fotos. El panel sugiere a qué producto corresponde cada una si el archivo se llama como el producto (por ejemplo `Breaker de riel 1x20A.jpg`) o como su referencia (`A9F74120.jpg`). Revise la columna «Producto», corrija lo que haga falta y pulse **Guardar fotos**.
+
+### Varios productos a la vez
+Marque las casillas de la izquierda. Aparece una barra azul para **marcar agotados o disponibles**, **ocultar o mostrar**, **moverlos a otra subcategoría** o **eliminarlos**.
+
+![Acciones en lote](img/panel-lote.png)
+
+### Eliminar
+**Eliminar** borra el producto y su foto subida. **No se puede deshacer** (salvo restaurando un respaldo). Si tiene dudas, mejor márquelo como **Oculto**.
+
+## 4. Categorías
+
+![Pestaña Categorías](img/panel-categorias.png)
+
+- **Cambiar el nombre**: escriba sobre el nombre y haga clic fuera. Si renombra una subcategoría, sus productos la siguen.
+- **Cambiar el orden**: flechas ↑ ↓. Es el orden en el que aparecen en el sitio.
+- **Ocultar**: la categoría o subcategoría y todos sus productos dejan de verse en el sitio.
+- **Foto de portada**: la imagen de la categoría en el inicio. Se elige entre las fotos de sus productos.
+- **Marcas y referencias**: el texto informativo que aparece debajo de los productos de cada subcategoría.
+- **Mover productos…**: pasa todos los productos de una subcategoría a otra.
+- **Eliminar**: solo se puede si la categoría o subcategoría no tiene productos (muévalos o elimínelos antes).
+- **+ Nueva categoría**: se crea oculta, para que la llene antes de mostrarla. Desmarque «Oculta» cuando esté lista.
+
+## 5. Destacados del inicio
+
+![Pestaña Inicio](img/panel-inicio.png)
+
+Son los productos del carrusel «Productos destacados» de la página de inicio, con su foto, su precio y el botón de WhatsApp.
+Busque un producto a la derecha y pulse **Agregar**; ordénelos con ↑ ↓ y quítelos con **Quitar**. Máximo 12. Elija productos con buena foto y precio publicado.
+
+## 6. Excel y respaldo
+
+![Pestaña Excel y respaldo](img/panel-excel.png)
+
+### Cambiar muchos precios con Excel
+1. Pulse **Descargar Excel**. Se descarga un archivo con todos los productos.
+2. Ábralo en Excel (o Google Sheets) y cambie precios, marcas, referencias, unidades, agotados u ocultos. Las reglas están en la hoja **Instrucciones**:
+   - No modifique la columna **ID**.
+   - Precio: solo el número, con IVA. Vacío = «Precio por cotización».
+   - Agotado y Oculto: **Sí** o **No**.
+   - Producto nuevo: fila con el ID vacío y la categoría y subcategoría escritas como en la hoja **Categorías**.
+   - Borrar una fila no elimina el producto.
+3. Guarde el archivo como Excel (.xlsx).
+4. Pulse **Subir Excel…** y elija el archivo. El panel muestra **todos los cambios** antes de guardar:
+   - las filas con errores (no se aplican) y por qué;
+   - cada cambio con el valor antes y después;
+   - en amarillo, con ⚠, los precios que suben a más del doble o bajan a menos de la mitad (casi siempre es un cero de más o de menos).
+5. Si todo está bien, pulse **Aplicar cambios**.
+
+### Respaldo
+- **Descargar respaldo**: guarda en su computador un archivo con todo el catálogo, las categorías, los destacados y las fotos subidas. **Hágalo cada semana** y antes de cambios grandes; guárdelo en Drive o en el computador.
 - **Restaurar respaldo…**: elija un archivo de respaldo y confirme. El catálogo vuelve a como estaba en esa fecha. Antes de restaurar, el panel descarga solo una copia del estado actual, por si se arrepiente.
 
-### Eliminar un producto
-Clic en **Eliminar** y confirme. **No se puede deshacer.** Si tiene dudas, mejor márquelo como **Oculto**.
+### Estado del catálogo
+Muestra cuántos productos tienen precio, cuántos están agotados u ocultos, cuántos tienen foto propia y la fecha de la última actualización.
 
-## Buenas prácticas
-
-- **Nombres claros**: tipo de producto + característica + marca. Ejemplo: "Breaker de riel 1x20A Schneider".
-- **Fotos**: fondo blanco, producto completo y centrado, buena luz. Evite fotos con texto o marcas de agua de otras tiendas.
-- **Precios**: publique el precio final que pagará el cliente (con IVA, si aplica).
-- **Revise el sitio** después de cambios grandes con el botón **Ver catálogo**.
-- **No comparta la contraseña** por chats grupales. Si alguien que la conocía deja la empresa, pida cambiarla.
-
-## Si algo sale mal
+## 7. Si algo sale mal
 
 | Mensaje | Qué hacer |
 |---|---|
-| "Correo o contraseña incorrectos" | Revise mayúsculas y espacios. Si no la recuerda, escriba el correo y haga clic en **¿Olvidó su contraseña?**: llegará un correo para crear una nueva (revise spam). |
-| "La cuenta … no tiene permiso de edición" | La cuenta no es la de administración. Avise al encargado técnico. |
-| "Sin conexión a internet" | Revise la conexión y vuelva a hacer el cambio. |
-| "Demasiados intentos" | Espere unos minutos antes de intentar entrar otra vez. |
-| El cambio no aparece en el sitio | Recargue la página del sitio. Si sigue igual, confirme que en el panel salió "Cambios guardados ✓". |
+| «Correo o contraseña incorrectos» | Revise mayúsculas y espacios. Si no la recuerda, use **¿Olvidó su contraseña?**. |
+| «La cuenta … no tiene permiso de edición» | Entró con una cuenta que no es la de administración. Avise al encargado técnico. |
+| «El catálogo se modificó desde otro equipo o pestaña» | Alguien guardó cambios en otro computador, celular o pestaña. Pulse **Recargar el panel** y vuelva a hacer su cambio. Así ninguno borra lo del otro. |
+| «Sin conexión a internet» | Revise la conexión y repita el cambio. |
+| «Demasiados intentos» | Espere unos minutos antes de volver a entrar. |
+| El cambio no aparece en el sitio | Recargue la página del sitio. Si sigue igual, confirme que el panel dijo «Cambios guardados ✓». |
+| Borré algo por error | Pestaña **Excel y respaldo** → **Restaurar respaldo…** con el último respaldo. |
+
+## 8. Buenas prácticas
+
+- **Nombres claros**: tipo de producto + característica + marca. Ejemplo: «Breaker de riel 1x20A Schneider».
+- **Precios con IVA**: es el precio final que paga el cliente.
+- **Un solo computador a la vez** para cambios grandes (Excel, categorías).
+- **Respaldo semanal** y antes de usar Excel o restaurar.
+- **No comparta la contraseña** por chats grupales. Si alguien que la conocía deja la empresa, cámbiela con «¿Olvidó su contraseña?».
 
 Encargado técnico: Yamith Lobo.

@@ -174,3 +174,5 @@
 }
 
 .c-check span { font-size: 14px; }
+.adm-dos .campo { align-content: start; }
+.adm-lote select { max-width: 260px; }

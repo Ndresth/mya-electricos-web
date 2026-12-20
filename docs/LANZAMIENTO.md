@@ -1,48 +1,57 @@
 # Checklist de lanzamiento
 
-Se revisa completo en la semana S9 (25–29 ene 2027). Ningún punto se marca sin probarlo.
+Se revisa completo la semana del 25 al 29 de enero de 2027. Ningún punto se marca sin probarlo.
+Los puntos técnicos marcados se verificaron el 20 de diciembre de 2026 con `tests/e2e.js`, `tests/accesibilidad.js` y Lighthouse.
 
-## Contenido
-- [ ] Ningún texto provisional ni dato inventado.
-- [ ] Nombres de productos revisados por la empresa.
-- [ ] Precios cargados o marcados "por cotización" a propósito.
-- [ ] Aviso de IVA confirmado por el contador.
-- [ ] Horario, redes, NIT y formas de pago correctos.
-- [ ] Sección de servicios de ingeniería aprobada.
-- [ ] Política de datos y términos publicados y enlazados en el pie.
+## Contenido (empresa)
+- [ ] Nombres de productos revisados.
+- [ ] Precios cargados o marcados «por cotización» a propósito.
+- [ ] IVA confirmado por el contador (texto en `js/catalogo.js` → `avisoPrecio`).
+- [ ] NIT, razón social, domicilio, horario y redes en `js/catalogo.js` → `empresa`.
+- [ ] Servicios de ingeniería en `js/catalogo.js` → `servicios`.
+- [ ] Política de datos y términos revisados por un abogado.
+- [ ] Fotos de los productos principales subidas.
+- [ ] Destacados del inicio elegidos (con foto y precio).
 
 ## Funcionamiento
-- [ ] Todos los botones de WhatsApp abren el chat del (301) 870 4924 con el mensaje correcto.
-- [ ] Formulario de cotización abre WhatsApp con nombre, ciudad, línea y mensaje.
-- [ ] Buscador de la cabecera encuentra productos desde el inicio.
-- [ ] Cada categoría y subcategoría muestra sus productos.
-- [ ] Enlace propio de producto abre ese producto.
-- [ ] Productos agotados y ocultos se ven como corresponde.
-- [ ] Página 404 aparece en una dirección inexistente.
+- [x] Todos los botones de WhatsApp abren el chat del (301) 870 4924 con el mensaje correcto.
+- [x] El formulario exige aceptar la política de datos y abre WhatsApp con nombre, ciudad, línea y mensaje.
+- [x] Buscador con sugerencias desde cualquier página; búsqueda por varias palabras, marca y referencia.
+- [x] Categorías, subcategorías, filtros, orden y «Ver más».
+- [x] Enlace propio de producto abre la ficha; atrás la cierra.
+- [x] Agotados y ocultos se ven como corresponde.
+- [x] Página 404 en direcciones inexistentes, incluso anidadas.
+- [x] Aviso de cookies: sin analítica antes de aceptar.
 
 ## Panel
+- [x] Precio, agotado, oculto, crear, editar, duplicar, eliminar, acciones en lote.
+- [x] Fotos: una a una y en lote, con recorte automático.
+- [x] Categorías: renombrar, ordenar, ocultar, mover productos.
+- [x] Destacados del inicio.
+- [x] Descargar y subir Excel con vista previa.
+- [x] Descargar y restaurar respaldo.
+- [x] Aviso de conflicto si se guarda desde dos equipos.
 - [ ] Inicio de sesión en el dominio definitivo.
-- [ ] Cambiar precio, agotado, oculto, crear, editar y eliminar.
-- [ ] Subir y descargar Excel.
-- [ ] Descargar respaldo.
-- [ ] "¿Olvidó su contraseña?" envía el correo.
-- [ ] Una cuenta que no es la de administración recibe "no tiene permiso".
+- [ ] «¿Olvidó su contraseña?» envía el correo (probar con la cuenta real).
+- [ ] Una cuenta que no es la de administración recibe «no tiene permiso».
 
 ## Técnica
-- [ ] Dominio propio con HTTPS forzado.
+- [x] Accesibilidad WCAG 2.2 AA sin problemas (axe, escritorio y celular).
+- [x] Lighthouse celular ≥ 90 en las cuatro categorías (inicio 97/100/100/100, productos 98/100/100/100).
+- [x] Sin errores en la consola del navegador.
+- [x] `robots.txt` bloquea `admin.html` (surte efecto con dominio propio); `admin.html` lleva `noindex`.
+- [ ] Dominio propio con HTTPS forzado (`herramientas/cambiar-dominio.py`).
 - [ ] Dominio agregado en Firebase → Dominios autorizados.
-- [ ] URL canónica, `og:url`, `og:image`, `sitemap.xml` y `robots.txt` con el dominio definitivo.
-- [ ] `404.html` con `<base href="/">`.
-- [ ] `robots.txt` bloquea `admin.html`.
-- [ ] Vista previa correcta al pegar el enlace en WhatsApp.
-- [ ] Lighthouse ≥ 90 en las cuatro categorías (inicio y productos, celular).
-- [ ] Sin errores en la consola del navegador.
-- [ ] Probado en iPhone (Safari), Android (Chrome), Windows (Chrome y Edge).
-- [ ] Google Analytics registra visitas y clics a WhatsApp.
-- [ ] Sitemap enviado en Google Search Console.
+- [ ] Vista previa correcta al pegar el enlace definitivo en WhatsApp.
+- [ ] Probado en un iPhone y un Android reales.
+- [ ] Google Search Console verificado y `sitemap.xml` enviado.
+- [ ] Google Analytics: `generate_lead` marcado como evento clave; visita y clic de prueba registrados.
+- [ ] (Opcional) Reglas de Firestore recomendadas de `TECNICO.md`.
 
 ## Entrega
-- [ ] Respaldo del catálogo descargado y guardado por la empresa.
-- [ ] Documento de accesos entregado: GitHub, Firebase (propietario y administrador), dominio, Analytics, cuenta del panel.
-- [ ] Capacitación hecha y `MANUAL-ADMIN.md` entregado.
-- [ ] Acuerdo de soporte y mantenimiento.
+- [ ] Primer respaldo descargado y guardado por la empresa.
+- [ ] `docs/ACCESOS.md` lleno y entregado (sin contraseñas escritas).
+- [ ] Capacitación hecha y manual entregado (`docs/Manual-panel-MA.pdf`).
+- [ ] Tarjeta QR impresa (`docs/material/tarjeta-qr-10x15cm.pdf`; regenerar si cambia el dominio).
+- [ ] Anuncio publicado (`docs/ANUNCIO.md`).
+- [ ] Acuerdo de soporte y mantenimiento (`docs/MANTENIMIENTO.md`).

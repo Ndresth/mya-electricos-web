@@ -2,6 +2,27 @@
 
 Formato: fecha, qué cambió para el visitante o para la empresa.
 
+## 2026-12-20
+**Sitio**
+- Buscador con sugerencias en todas las páginas; búsqueda por varias palabras ordenada por relevancia.
+- Catálogo: filtros «Solo disponibles», «Solo con precio» y por marca; «Ver más» de 24 en 24; productos relacionados en la ficha; fecha de la última actualización de precios; sin parpadeo de precios mientras carga.
+- Inicio: «Cotice en tres pasos», líneas con cantidad de productos, destacados con producto real, servicios de ingeniería, preguntas frecuentes, casilla de aceptación de datos en el formulario y tono «usted».
+- Páginas de tratamiento de datos personales (Ley 1581 de 2012) y de términos y condiciones; pie con información legal. Razón social, NIT, horario y redes se muestran solo cuando se configuran.
+- Analítica (Google Analytics 4) solo si el visitante acepta las cookies; mide clics a WhatsApp, productos vistos y búsquedas.
+- Fotos en WebP (−39 %), logo en WebP (92 KB → 19 KB), fuente local, accesibilidad WCAG 2.2 AA sin problemas y Lighthouse celular 97–98/100/100/100.
+
+**Panel**
+- Pestañas Productos, Categorías, Inicio y Excel y respaldo.
+- Filtros por estado (sin precio, foto del brochure, sin marca…), selección y acciones en lote, duplicar producto.
+- Fotos con recorte automático del fondo y miniatura; subida de varias fotos a la vez con producto sugerido por el nombre del archivo.
+- Precios y datos por Excel: descarga con instrucciones y subida con vista previa y validación por fila.
+- Categorías editables, destacados del inicio editables, respaldo con fotos y aviso si se guarda desde dos equipos a la vez.
+
+**Material y documentación**
+- QR del sitio y tarjeta de mostrador de 10 × 15 cm (`docs/material/`).
+- Manual del panel con capturas (también en PDF), documentación técnica, ruta actualizada, accesos, anuncio y mantenimiento.
+- Pruebas automáticas (`npm run probar`, `npm run accesibilidad`) y herramientas para el cambio de dominio (`herramientas/`).
+
 ## 2026-12-11
 - **Ficha de producto**: clic en el nombre o la foto abre la ficha con marca, referencia, unidad de venta, precio, descripción y botón de WhatsApp. Cada producto tiene su enlace (`productos.html?p=<id>`) para compartir.
 - Precio con unidad ("$ 3.200 por metro") y aviso de IVA incluido en el catálogo y en la ficha.

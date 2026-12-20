@@ -1,39 +1,28 @@
 # Información que necesitamos de M&A Eléctricos e Ingeniería
 
-Para terminar el sitio web a finales de enero necesitamos lo siguiente.
-Lo que no llegue a tiempo no se inventa: esa parte se publica después.
+El sitio ya está terminado. Para lanzarlo el **29 de enero** solo falta su información.
+Lo que no llegue a tiempo no se inventa: esa parte se completa después.
 Por favor indiquen **una sola persona** que entregue la información y apruebe los cambios.
 
-## Antes del viernes 4 de diciembre
+## Antes del martes 23 de diciembre
+1. **Persona responsable** por parte de la empresa (nombre y WhatsApp).
 
-1. **Horario de atención** (lunes a viernes, sábados, festivos).
-2. **Redes sociales**: enlaces de Facebook, Instagram, TikTok u otras que usen.
-3. **NIT** y razón social exacta como debe aparecer en el pie de página.
-4. **Formas de pago** que aceptan (efectivo, transferencia, Nequi, Daviplata, tarjeta, crédito a empresas…).
-5. **Envíos**: ¿hacen domicilios o envíos? ¿A qué ciudades? ¿Con qué transportadora? ¿Tiempo aproximado?
-6. **Servicios de ingeniería**: lista de servicios que ofrecen (por ejemplo diseños eléctricos, certificación RETIE, instalaciones, mantenimiento) con una o dos líneas de cada uno, y fotos de trabajos realizados si las tienen.
-7. **Dominio**: ¿qué dirección quieren? (por ejemplo `myaelectricos.com` o `myaelectricos.com.co`). Debe comprarse a nombre de la empresa.
-8. **Ubicación**: confirmar que **no** quieren mostrar dirección ni mapa en el sitio.
-9. **Facturación**: ¿emiten factura electrónica? ¿Venden al por mayor o con descuento por volumen?
+## Antes del viernes 8 de enero
+2. **Precios.** En el panel, pestaña «Excel y respaldo», pulsen **Descargar Excel**, llenen la columna de precio (con IVA, solo el número) y súbanlo con **Subir Excel…**. En el mismo archivo pueden corregir nombres y completar **marca**, **referencia** y **unidad de venta** (metro, rollo, unidad…). Si un producto no debe mostrar precio, dejen la casilla vacía: saldrá como «Precio por cotización».
+3. **IVA**: confirmar con su contador que los precios publicados incluyen IVA. Por ley el precio que ve el cliente debe incluir los impuestos.
+4. **Datos de la empresa**: razón social exacta (como en el RUT), NIT, ciudad del domicilio principal, horario de atención y enlaces de redes sociales (Facebook, Instagram, TikTok…).
+5. **Servicios de ingeniería**: lista de servicios que ofrecen (por ejemplo diseños eléctricos, certificación RETIE, instalaciones, mantenimiento), con una o dos líneas de cada uno y fotos de trabajos si las tienen.
+6. **Dominio**: qué dirección quieren (por ejemplo `myaelectricos.com` o `myaelectricos.com.co`). Debe comprarse a nombre de la empresa.
+7. **Pagos y envíos** (para las preguntas frecuentes): formas de pago que aceptan y si hacen envíos, a qué ciudades y en cuánto tiempo.
 
-## Antes del viernes 11 de diciembre
+## Antes del viernes 15 de enero
+8. **Fotos de producto**, por lo menos de los 40 que más venden:
+   - con buena luz, sobre fondo blanco o claro, sin otros objetos alrededor;
+   - el producto completo, centrado, sin cortar;
+   - tomadas con celular está bien; envíenlas por correo o Drive (no por WhatsApp, porque las comprime);
+   - nombren cada archivo con el nombre o la referencia del producto: el panel las asigna solas.
+9. **Logo en vector** (archivo `.svg`, `.ai`, `.eps` o `.pdf`) si lo tiene quien diseñó el logo.
 
-10. **Revisión de nombres de productos**: les enviamos la lista de los 175 productos; marquen los nombres que estén mal y escriban el correcto. Si conocen la marca y la referencia de cada uno, mejor.
-11. **IVA**: confirmar con su contador si los precios que van a publicar incluyen IVA. Por ley el precio que ve el cliente debe incluir los impuestos.
-
-## Antes del miércoles 23 de diciembre
-
-12. **Precios**: llenar la plantilla de Excel que les enviaremos (una fila por producto). Si un producto no debe mostrar precio, dejar la casilla vacía y saldrá como "Precio por cotización".
-
-## Antes del martes 5 de enero
-
-13. **Fotos de producto**, por lo menos de los 40 productos que más venden:
-    - Con buena luz, sobre fondo blanco o claro, sin otros objetos alrededor.
-    - El producto completo, centrado, sin cortar.
-    - Tomadas con celular está bien; enviarlas por correo o Drive (no por WhatsApp, porque las comprime).
-    - Nombrar cada archivo con el nombre del producto.
-14. **Logo en vector** (archivo `.svg`, `.ai`, `.eps` o `.pdf`) si lo tiene quien diseñó el logo.
-
-## Para la capacitación (semana del 18 de enero)
-
-15. Una hora con la persona que va a manejar el panel de administración, con un computador.
+## Antes del viernes 22 de enero
+10. **Revisión legal**: que su abogado o contador revise las páginas «Tratamiento de datos personales» y «Términos y condiciones» del sitio.
+11. **Capacitación**: una hora con la persona que va a manejar el panel, con un computador.
