@@ -3,7 +3,7 @@
 .adm-cab { background: var(--navy); color: #fff; }
 .adm-cab .cont { display: flex; align-items: center; gap: 18px; padding-top: 12px; padding-bottom: 12px; flex-wrap: wrap; }
 .adm-cab img { width: 150px; height: auto; }
-.adm-cab strong { font-size: 17px; flex: 1; }
+.adm-titulo { font-size: 17px; flex: 1; margin: 0; }
 .adm-cab nav { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .adm-cab a { color: #fff; font-weight: 600; font-size: 14.5px; }
 .adm-cab button { background: none; border: 1.5px solid rgba(255, 255, 255, .6); color: #fff; border-radius: 6px; padding: 7px 12px; font-size: 14px; font-weight: 600; }
@@ -14,7 +14,7 @@
 .adm-conflicto p { max-width: 70ch; }
 .adm-cargando { padding: 40px 0; text-align: center; color: var(--texto-suave); }
 .adm-login { max-width: 400px; margin: 40px auto; }
-.adm-login h1 { font-size: 22px; color: var(--navy); margin-bottom: 16px; }
+.adm-login h2 { font-size: 22px; color: var(--navy); margin-bottom: 16px; }
 .adm-error { color: var(--rojo); font-size: 14.5px; font-weight: 600; margin-bottom: 12px; }
 .adm-ok { color: #1b8a3d; font-size: 14.5px; font-weight: 600; margin-bottom: 12px; }
 .adm-login-acc { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }

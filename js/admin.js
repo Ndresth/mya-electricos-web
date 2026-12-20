@@ -201,8 +201,8 @@
       (extra ? '<small class="c-extra">' + esc(extra) + '</small>' : '') + '</span>' +
       '<label class="c-precio"><span>Precio</span><input type="number" min="0" step="1" inputmode="numeric" value="' + (p.precio === null ? '' : p.precio) +
       '" placeholder="Por cotización" data-campo="precio" aria-label="Precio de ' + esc(p.nombre) + '"><small class="c-fmt">' + (p.precio === null ? '' : esc(D.precio(p.precio))) + '</small></label>' +
-      '<label class="c-check c-ago"><input type="checkbox" data-campo="agotado"' + (p.agotado ? ' checked' : '') + '><span>Agotado</span></label>' +
-      '<label class="c-check c-ocu"><input type="checkbox" data-campo="oculto"' + (p.oculto ? ' checked' : '') + '><span>Oculto</span></label>' +
+      '<label class="c-check c-ago"><input type="checkbox" data-campo="agotado" aria-label="Agotado: ' + esc(p.nombre) + '"' + (p.agotado ? ' checked' : '') + '><span>Agotado</span></label>' +
+      '<label class="c-check c-ocu"><input type="checkbox" data-campo="oculto" aria-label="Oculto: ' + esc(p.nombre) + '"' + (p.oculto ? ' checked' : '') + '><span>Oculto</span></label>' +
       '<span class="c-acc"><button type="button" data-acc="editar">Editar</button><button type="button" data-acc="duplicar">Duplicar</button>' +
       '<button type="button" class="peligro" data-acc="borrar">Eliminar</button></span></div>';
   }

@@ -59,7 +59,7 @@
     b.setAttribute('aria-labelledby', 'aviso-cookies-t');
     b.innerHTML = '<h2 id="aviso-cookies-t">Cookies de analítica</h2>' +
       '<p>Con su permiso usamos Google Analytics para saber qué productos interesan más y mejorar el catálogo. ' +
-      'No las usamos para publicidad. <a href="privacidad.html">Más información</a></p>' +
+      'No las usamos para publicidad. <a href="privacidad.html">Lea la política de tratamiento de datos</a>.</p>' +
       '<div class="aviso-cookies-acc"><button type="button" class="btn btn-sec" data-respuesta="no">Rechazar</button>' +
       '<button type="button" class="btn btn-cian" data-respuesta="si">Aceptar</button></div>';
     b.addEventListener('click', function (e) {

@@ -1,0 +1,15 @@
+{
+  "name": "mya-electricos-web",
+  "private": true,
+  "description": "Sitio estático de M&A Eléctricos e Ingeniería S.A.S. No necesita compilación; estas dependencias son solo para las pruebas.",
+  "scripts": {
+    "servidor": "node tests/servidor.js",
+    "probar": "node tests/e2e.js",
+    "accesibilidad": "node tests/accesibilidad.js",
+    "sincronizar": "python3 herramientas/sincronizar.py"
+  },
+  "devDependencies": {
+    "axe-core": "4.10.2",
+    "playwright": "1.63.0"
+  }
+}
