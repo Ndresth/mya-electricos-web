@@ -2,7 +2,7 @@
  * Conexión con Firebase (precios y productos editables desde admin.html).
  *
  * Si esto se deja en null el sitio funciona en MODO DEMOSTRACIÓN:
- *   - el catálogo público usa los productos de js/catalogo.js, sin precios;
+ *   - el catálogo público usa la lista de precios de js/catalogo-productos.js;
  *   - admin.html funciona, pero los cambios solo se guardan en ese navegador.
  *
  * Para conectarlo a otro proyecto, reemplace el objeto por su configuración web

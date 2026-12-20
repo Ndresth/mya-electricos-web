@@ -17,10 +17,10 @@ Fecha de lanzamiento oficial y entrega: **viernes 29 de enero de 2027**.
 | Panel (productos, categorías, destacados, Excel, respaldo, fotos en lote) | ✅ Listo |
 | Vista previa al compartir, iconos, sitemap, robots, datos estructurados | ✅ Listo |
 | Analítica con consentimiento | ✅ Lista (falta marcar el evento clave en GA4) |
-| Accesibilidad (WCAG 2.2 AA, axe) y rendimiento (Lighthouse ≥ 97) | ✅ Verificado |
-| Pruebas automáticas (55 comprobaciones) | ✅ En `tests/` |
-| Precios cargados | ❌ **0 de 175** (sin cambios desde el 10 nov) |
-| Fotos reales | ❌ Todas son del brochure (ancho mediano 122 px) |
+| Accesibilidad (WCAG 2.2 AA, axe) y rendimiento (Lighthouse 98–99) | ✅ Verificado |
+| Pruebas automáticas (73 comprobaciones) | ✅ En `tests/` |
+| Precios cargados | ✅ **1.531 productos con precio** (lista de la tienda anterior). Falta guardarlos en línea desde el panel (un botón) y confirmar el IVA |
+| Fotos | 🟡 396 productos con foto del producto o la marca, 873 con foto genérica de referencia, 262 sin foto |
 | Datos de la empresa (NIT, horario, redes, servicios) | ❌ No entregados |
 | Dominio propio | ❌ Sin decidir |
 
@@ -68,22 +68,29 @@ Fecha de lanzamiento oficial y entrega: **viernes 29 de enero de 2027**.
 - [x] Plantilla de accesos, textos de anuncio, plan de mantenimiento, manual en PDF.
 - [x] Script para conectar el dominio propio (`herramientas/cambiar-dominio.py`).
 
+### S10 · Catálogo con precios _(20 dic)_
+- [x] 1.531 artículos con precio, 11 categorías, 63 subcategorías, marcas, referencias y unidad, importados de la tienda anterior (`herramientas/importar-tienda.py`, detalle en `docs/CATALOGO-PRECIOS.md`).
+- [x] 533 fotos copiadas con miniaturas; 3 excluidas por marca de agua o logo de otra tienda.
+- [x] Aviso «Precios de lista … sujetos a confirmación al cotizar» mientras se confirma el IVA.
+- [x] Panel: aviso y botón para guardar el catálogo completo en línea; filtros «Sin foto» y «Con foto genérica».
+- [x] Rendimiento: copia del catálogo reutilizada 5 min (1 lectura por visita), sin saltos de diseño en el catálogo (CLS 0) y LCP medible en el inicio.
+
 ## 3. Lo que falta para lanzar
 
 | # | Pendiente | Quién | Fecha sugerida |
 |---|---|---|---|
 | 1 | Nombrar a la persona responsable de la empresa | Empresa | 23 dic |
-| 2 | **Cargar precios** (Excel del panel) o marcar «por cotización» a propósito | Empresa | 8 ene |
-| 3 | Confirmar con el contador que los precios incluyen IVA | Empresa | 8 ene |
-| 4 | Revisar nombres de productos y completar marca y referencia (mismo Excel) | Empresa | 8 ene |
-| 5 | Fotos de los productos principales (mínimo 40) | Empresa | 15 ene |
+| 2 | **Guardar el catálogo con precios en línea**: entrar al panel y pulsar «Guardar catálogo en línea» (una vez) | Quien tenga la cuenta del panel | 23 dic |
+| 3 | Confirmar con el contador si la lista L1 incluye IVA (y cambiar el aviso de precios) | Empresa | 8 ene |
+| 4 | Revisar los datos señalados en `docs/CATALOGO-PRECIOS.md`: 66 cables sin unidad, 12 artículos en otra categoría, marcas mal escritas, un precio de transformador | Empresa | 8 ene |
+| 5 | Fotos de los productos principales (mínimo 40), empezando por los 262 sin foto y las 9 fotos de referencia con otra marca | Empresa | 15 ene |
 | 6 | NIT, razón social exacta, domicilio, horario, redes sociales | Empresa | 8 ene |
 | 7 | Lista de servicios de ingeniería que ofrecen | Empresa | 8 ene |
 | 8 | Decidir y comprar el dominio a nombre de la empresa | Empresa | 8 ene |
 | 9 | Revisión legal de la política de datos y los términos | Empresa (abogado) | 22 ene |
 | 10 | Conectar dominio, Search Console y evento clave de GA4 | Desarrollo | cuando haya dominio |
 | 11 | Capacitación de 1 hora en el panel | Ambos | semana del 18 ene |
-| 12 | Imprimir la tarjeta QR (después de cargar precios) | Empresa | 29 ene |
+| 12 | Imprimir la tarjeta QR (después de guardar el catálogo en línea) | Empresa | 29 ene |
 
 ## 4. Calendario restante
 
@@ -100,8 +107,11 @@ Fecha de lanzamiento oficial y entrega: **viernes 29 de enero de 2027**.
 
 | Riesgo | Señal | Plan |
 |---|---|---|
-| La empresa no carga precios | Sigue en 0 de 175 el 8 ene | Se lanza con «Precio por cotización»; el Excel permite cargarlos en una sentada después. |
-| No llegan fotos | Nada el 15 ene | Se lanza con las del brochure; el filtro «Con foto del brochure» muestra cuáles faltan. |
+| Precios desactualizados | El proveedor cambia la lista | Excel del panel: descargar, cambiar precios y subir (muestra los cambios antes de guardar). |
+| IVA sin confirmar | Sin respuesta del contador el 8 ene | Se lanza con «sujetos a confirmación al cotizar»; el valor final se confirma por WhatsApp. |
+| No llegan fotos | Nada el 15 ene | Se lanza con las actuales (396 de producto o marca, 873 de referencia); los filtros «Sin foto» y «Con foto genérica» muestran cuáles faltan. |
+| Fotos de internet con derechos de terceros | Reclamo de un banco de imágenes o una marca | Se quitaron las 3 con marca de agua o logo de tienda; reemplazar las genéricas por fotos propias con el tiempo. |
+| Salida de red de Firestore (10 GiB al mes) | Firebase → Firestore → Uso cerca del límite | Subir el tiempo de la copia del navegador (`maxEdad`) o publicar el catálogo como archivo estático. |
 | Datos de la empresa incompletos | Faltan el 8 ene | El sitio ya oculta lo que no está configurado; no se inventan datos. |
 | Sin dominio | Sin compra el 8 ene | Se lanza en `ndresth.github.io/mya-electricos-web`; el dominio se conecta después con un comando. |
 | Varias personas editando a la vez | Aviso de «catálogo modificado» | El panel bloquea el guardado y pide recargar; acordar una sola persona para cambios grandes. |

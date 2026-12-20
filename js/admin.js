@@ -29,6 +29,7 @@
     return null;
   }
   function porId(id) { return CAT.productos.filter(function (p) { return p.id === id; })[0]; }
+  function esGenerica(ref) { return D.fotoGenerica(ref); }
   function nuevoId() { return 'n' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
   function productosDe(lid, gnombre) {
     return CAT.productos.filter(function (p) { return p.linea === lid && (gnombre === undefined || p.grupo === gnombre); });
@@ -83,6 +84,8 @@
   function avisar(texto, clase) { guardado.textContent = texto; guardado.className = clase || ''; }
   function guardar(partes, mensajeOk) {
     if (bloqueado) { mostrarConflicto(); return Promise.resolve(); }
+    /* Si el catálogo que se ve aún no está guardado (catálogo inicial), cualquier guardado lo escribe completo */
+    if (!CAT.completo) partes = ['productos', 'lineas', 'destacados'];
     pendientes++;
     avisar('Guardando…');
     var cambios = {};
@@ -92,6 +95,8 @@
       return D.guardar(cambios);
     }).then(function (version) {
       CAT.actualizado = version;
+      CAT.fechaPrecios = version;
+      if (!CAT.completo) { CAT.completo = true; pintarIncompleto(); }
       pintarUltima();
       if (--pendientes === 0) avisar(mensajeOk || 'Cambios guardados ✓', 'ok');
     }, function (e) {
@@ -119,6 +124,18 @@
   }
   window.addEventListener('beforeunload', function (e) { if (pendientes > 0) { e.preventDefault(); e.returnValue = ''; } });
   function pintarUltima() { $('#ultima').textContent = 'Última actualización: ' + fechaHora(CAT.actualizado); }
+
+  /* Aviso mientras el catálogo inicial (lista de precios importada) no esté guardado en Firebase */
+  function pintarIncompleto() {
+    $('#incompleto').hidden = CAT.completo;
+    if (CAT.completo) return;
+    $('#incompleto-n').textContent = CAT.productos.length.toLocaleString('es-CO');
+    $('#incompleto-fecha').textContent = D.fecha(D.fechaSemilla) || 'la lista inicial';
+    var donde = D.modo === 'demo' ? 'en este navegador' : 'en línea';
+    $$('.incompleto-donde').forEach(function (el) { el.textContent = donde; });
+    $('#guardar-todo').textContent = 'Guardar catálogo ' + donde;
+  }
+  $('#guardar-todo').addEventListener('click', function () { guardar([], 'Catálogo guardado completo ✓'); });
 
   /* ================= Pestañas ================= */
   var pestanas = $$('[role="tab"]');
@@ -173,7 +190,8 @@
       if (e === 'conprecio' && p.precio === null) return false;
       if (e === 'agotado' && !p.agotado) return false;
       if (e === 'oculto' && !p.oculto) return false;
-      if (e === 'brochure' && (D.esSubida(p) || !p.foto)) return false;
+      if (e === 'sinfoto' && p.foto) return false;
+      if (e === 'fotogen' && !esGenerica(p.foto)) return false;
       if (e === 'sinmarca' && p.marca) return false;
       if (e === 'sincat' && x.u) return false;
       if (!t.length) return true;
@@ -209,7 +227,7 @@
   function pintarProductos() {
     var lista = visibles();
     var parte = lista.slice(0, mostrarN);
-    $('#a-cuenta').textContent = lista.length + ' de ' + CAT.productos.length + ' productos';
+    $('#a-cuenta').textContent = lista.length.toLocaleString('es-CO') + ' de ' + CAT.productos.length.toLocaleString('es-CO') + ' productos';
     $('#a-vacio').hidden = lista.length > 0;
     $('#a-mas').hidden = lista.length <= parte.length;
     $('#a-mas').textContent = 'Ver más (' + (lista.length - parte.length) + ' restantes)';
@@ -493,7 +511,8 @@
   function pintarCategorias() {
     contL.innerHTML = CAT.lineas.map(function (l, i) {
       var n = productosDe(l.id).length;
-      var conFoto = productosDe(l.id).filter(function (p) { return p.foto; });
+      var vistas = {};   /* una opción por foto: varios productos comparten la misma */
+      var conFoto = productosDe(l.id).filter(function (p) { return p.foto && !vistas[p.foto] && (vistas[p.foto] = 1); });
       var opcionesPortada = conFoto.map(function (p) {
         return '<option value="' + esc(p.foto) + '"' + (p.foto === l.portada ? ' selected' : '') + '>' + esc(p.nombre) + '</option>';
       }).join('');
@@ -809,15 +828,19 @@
       ['Precio por cotización', cuenta(function (p) { return p.precio === null; })],
       ['Agotados', cuenta(function (p) { return p.agotado; })],
       ['Ocultos', cuenta(function (p) { return p.oculto; })],
-      ['Con foto propia', cuenta(function (p) { return D.esSubida(p); })],
-      ['Con foto del brochure', cuenta(function (p) { return p.foto && !D.esSubida(p); })],
+      ['Con foto del producto o de la marca', cuenta(function (p) { return p.foto && !D.esSubida(p) && !esGenerica(p.foto); })],
+      ['Con foto subida desde el panel', cuenta(function (p) { return D.esSubida(p); })],
+      ['Con foto genérica (por tipo de producto)', cuenta(function (p) { return esGenerica(p.foto); })],
+      ['Sin foto', cuenta(function (p) { return !p.foto; })],
       ['Con marca', cuenta(function (p) { return p.marca; })],
       ['Sin categoría válida', cuenta(function (p) { return !ubicar(p); })],
       ['Categorías', CAT.lineas.length + ' (' + CAT.lineas.filter(function (l) { return l.oculta; }).length + ' ocultas)'],
       ['Destacados en el inicio', CAT.destacados.length],
       ['Última actualización', fechaHora(CAT.actualizado)]
     ];
-    $('#resumen').innerHTML = filasR.map(function (f) { return '<div><dt>' + f[0] + '</dt><dd>' + esc(f[1]) + '</dd></div>'; }).join('');
+    $('#resumen').innerHTML = filasR.map(function (f) {
+      return '<div><dt>' + f[0] + '</dt><dd>' + esc(typeof f[1] === 'number' ? f[1].toLocaleString('es-CO') : f[1]) + '</dd></div>';
+    }).join('');
   }
 
   /* ================= Sesión ================= */
@@ -843,6 +866,7 @@
       CAT = cat;
       pintarFiltros();
       pintarUltima();
+      pintarIncompleto();
       mostrar('panel');
       var guardada = null;
       try { guardada = sessionStorage.getItem('mya-pestana'); } catch (e) { /* sin almacenamiento */ }

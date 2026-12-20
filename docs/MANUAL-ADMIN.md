@@ -26,13 +26,18 @@ El panel tiene cuatro pestañas:
 
 Los cambios se guardan solos. Arriba a la derecha aparece **«Cambios guardados ✓»** y la fecha de la última actualización. No cierre la página mientras diga «Guardando…».
 
+### La primera vez: guardar el catálogo con precios
+El sitio ya muestra los 1.531 productos con precio de la lista del 20 de diciembre de 2026. Mientras no se guarden en línea, el panel muestra arriba el aviso **«El catálogo con precios aún no está guardado en línea»**. Pulse **Guardar catálogo en línea** una sola vez (o guarde cualquier cambio): desde ese momento el catálogo se edita normalmente y el aviso desaparece.
+
+![Aviso del primer guardado](img/panel-aviso.png)
+
 ![Pestaña Productos](img/panel-productos.png)
 
 ## 3. Productos
 
 ### Cambiar un precio
 1. Busque el producto por nombre, marca o referencia.
-2. Escriba el precio en pesos, **con IVA**, solo el número (ejemplo: `45900`). Debajo verá cómo quedará en el sitio: **$ 45.900**.
+2. Escriba el precio de lista en pesos, solo el número, sin puntos ni signo $ (ejemplo: `45900`). Debajo verá cómo quedará en el sitio: **$ 45.900**.
 3. Haga clic fuera de la casilla. Listo.
 
 Para que el producto salga como «Precio por cotización», borre el número.
@@ -42,7 +47,9 @@ Para que el producto salga como «Precio por cotización», borre el número.
 - **Oculto**: el producto deja de verse en el sitio, pero no se borra. Úselo para productos que ya no venden o que están en revisión.
 
 ### Filtros útiles
-En **Todos los estados** puede ver solo los productos **sin precio**, **agotados**, **ocultos**, **con foto del brochure** (para saber cuáles faltan por fotografiar) o **sin marca**.
+En **Todos los estados** puede ver solo los productos **sin precio**, **agotados**, **ocultos**, **sin foto**, **con foto genérica** o **sin marca**.
+
+Las **fotos genéricas** son imágenes de referencia del tipo de producto (no de esa marca exacta); en la ficha del sitio dicen «Imagen de referencia». Con ese filtro sabe cuáles conviene reemplazar por una foto real. La lista de las más urgentes está en `docs/CATALOGO-PRECIOS.md`.
 
 ### Editar un producto
 Haga clic en **Editar** (o en la foto). En el editor están todos los datos:
@@ -54,11 +61,11 @@ Haga clic en **Editar** (o en la foto). En el editor están todos los datos:
 | Nombre | Breaker de riel 1x20A | En todo el sitio |
 | Marca | Schneider Electric | Tarjeta y ficha |
 | Referencia o código | A9F74120 | Tarjeta y ficha; también llega en el mensaje de WhatsApp |
-| Precio en pesos, con IVA | 18500 | Tarjeta y ficha |
+| Precio en pesos | 18500 | Tarjeta y ficha |
 | Unidad de venta | Metro, Rollo x 100 m, Unidad | Junto al precio: «$ 3.200 por metro» |
 | Descripción corta | Breaker monopolar de 20 A para riel DIN | Solo en la ficha del producto |
 
-Siempre que el precio dependa de la unidad (cables, cintas, tubería), llene **Unidad de venta** para que el cliente no confunda metro con rollo.
+Siempre que el precio dependa de la unidad (cables, cintas, tubería), llene **Unidad de venta** para que el cliente no confunda metro con rollo. En la lista importada, 66 cables tienen precio que parece por metro pero no dicen la unidad: revíselos en **Cables y conductores**.
 
 ### Agregar un producto
 Pulse **+ Nuevo producto**, llene los datos, elija la foto y pulse **Guardar**.
@@ -108,7 +115,8 @@ Busque un producto a la derecha y pulse **Agregar**; ordénelos con ↑ ↓ y qu
 1. Pulse **Descargar Excel**. Se descarga un archivo con todos los productos.
 2. Ábralo en Excel (o Google Sheets) y cambie precios, marcas, referencias, unidades, agotados u ocultos. Las reglas están en la hoja **Instrucciones**:
    - No modifique la columna **ID**.
-   - Precio: solo el número, con IVA. Vacío = «Precio por cotización».
+   - Precio: solo el número, sin puntos ni signo $. Vacío = «Precio por cotización».
+   - Referencia: se descarga como texto para que conserve el cero inicial (00808). Si la escribe a mano, no deje que Excel le quite los ceros.
    - Agotado y Oculto: **Sí** o **No**.
    - Producto nuevo: fila con el ID vacío y la categoría y subcategoría escritas como en la hoja **Categorías**.
    - Borrar una fila no elimina el producto.
@@ -124,7 +132,7 @@ Busque un producto a la derecha y pulse **Agregar**; ordénelos con ↑ ↓ y qu
 - **Restaurar respaldo…**: elija un archivo de respaldo y confirme. El catálogo vuelve a como estaba en esa fecha. Antes de restaurar, el panel descarga solo una copia del estado actual, por si se arrepiente.
 
 ### Estado del catálogo
-Muestra cuántos productos tienen precio, cuántos están agotados u ocultos, cuántos tienen foto propia y la fecha de la última actualización.
+Muestra cuántos productos tienen precio, cuántos están agotados u ocultos, cuántos tienen foto del producto, foto subida, foto genérica o ninguna, y la fecha de la última actualización.
 
 ## 7. Si algo sale mal
 
@@ -141,7 +149,7 @@ Muestra cuántos productos tienen precio, cuántos están agotados u ocultos, cu
 ## 8. Buenas prácticas
 
 - **Nombres claros**: tipo de producto + característica + marca. Ejemplo: «Breaker de riel 1x20A Schneider».
-- **Precios con IVA**: es el precio final que paga el cliente.
+- **IVA**: el sitio dice «Precios de lista en pesos colombianos, sujetos a confirmación al cotizar» hasta que el contador confirme si la lista incluye IVA. Cuando lo confirme, avise al encargado técnico para cambiar ese texto. Todos los precios deben seguir el mismo criterio.
 - **Un solo computador a la vez** para cambios grandes (Excel, categorías).
 - **Respaldo semanal** y antes de usar Excel o restaurar.
 - **No comparta la contraseña** por chats grupales. Si alguien que la conocía deja la empresa, cámbiela con «¿Olvidó su contraseña?».

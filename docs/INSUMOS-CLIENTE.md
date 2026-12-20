@@ -8,15 +8,17 @@ Por favor indiquen **una sola persona** que entregue la información y apruebe l
 1. **Persona responsable** por parte de la empresa (nombre y WhatsApp).
 
 ## Antes del viernes 8 de enero
-2. **Precios.** En el panel, pestaña «Excel y respaldo», pulsen **Descargar Excel**, llenen la columna de precio (con IVA, solo el número) y súbanlo con **Subir Excel…**. En el mismo archivo pueden corregir nombres y completar **marca**, **referencia** y **unidad de venta** (metro, rollo, unidad…). Si un producto no debe mostrar precio, dejen la casilla vacía: saldrá como «Precio por cotización».
-3. **IVA**: confirmar con su contador que los precios publicados incluyen IVA. Por ley el precio que ve el cliente debe incluir los impuestos.
+2. **Precios: ya están cargados** los 1.531 productos de la lista de precios de la tienda anterior. Solo falta:
+   - entrar al panel y pulsar **Guardar catálogo en línea** (una vez);
+   - revisar los datos señalados en `docs/CATALOGO-PRECIOS.md` (66 cables sin unidad, artículos en otra categoría, marcas mal escritas). Se corrigen en el panel o con **Descargar Excel** → cambiar → **Subir Excel…**.
+3. **IVA**: confirmar con su contador si la lista de precios L1 incluye IVA. Por ley el precio que ve el cliente debe incluir los impuestos. Mientras tanto el sitio dice «Precios de lista en pesos colombianos, sujetos a confirmación al cotizar».
 4. **Datos de la empresa**: razón social exacta (como en el RUT), NIT, ciudad del domicilio principal, horario de atención y enlaces de redes sociales (Facebook, Instagram, TikTok…).
 5. **Servicios de ingeniería**: lista de servicios que ofrecen (por ejemplo diseños eléctricos, certificación RETIE, instalaciones, mantenimiento), con una o dos líneas de cada uno y fotos de trabajos si las tienen.
 6. **Dominio**: qué dirección quieren (por ejemplo `myaelectricos.com` o `myaelectricos.com.co`). Debe comprarse a nombre de la empresa.
 7. **Pagos y envíos** (para las preguntas frecuentes): formas de pago que aceptan y si hacen envíos, a qué ciudades y en cuánto tiempo.
 
 ## Antes del viernes 15 de enero
-8. **Fotos de producto**, por lo menos de los 40 que más venden:
+8. **Fotos de producto**, por lo menos de los 40 que más venden. Hoy 262 productos no tienen foto y 873 tienen una foto genérica de referencia (en el panel: filtros «Sin foto» y «Con foto genérica»):
    - con buena luz, sobre fondo blanco o claro, sin otros objetos alrededor;
    - el producto completo, centrado, sin cortar;
    - tomadas con celular está bien; envíenlas por correo o Drive (no por WhatsApp, porque las comprime);

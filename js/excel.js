@@ -21,7 +21,7 @@
     { k: 'marca', t: 'Marca', w: 20 },
     { k: 'referencia', t: 'Referencia', w: 18 },
     { k: 'unidad', t: 'Unidad de venta', w: 17 },
-    { k: 'precio', t: 'Precio (COP, con IVA)', w: 21 },
+    { k: 'precio', t: 'Precio (COP)', w: 16 },
     { k: 'agotado', t: 'Agotado', w: 11 },
     { k: 'oculto', t: 'Oculto', w: 10 },
     { k: 'descripcion', t: 'Descripción', w: 55 }
@@ -121,6 +121,7 @@
         });
         ws.autoFilter = { from: 'A1', to: 'K1' };
         ws.getColumn('precio').numFmt = '#,##0';
+        ws.getColumn('referencia').numFmt = '@';   /* texto: los códigos como 00808 conservan los ceros */
         ws.getColumn('id').font = { color: { argb: 'FF6B7080' } };
 
         /* Listas para elegir con clic */
@@ -153,7 +154,7 @@
           '',
           'REGLAS',
           '• No modifique la columna ID: así el panel sabe qué producto es cada fila.',
-          '• Precio: el valor en pesos con IVA, solo el número (ejemplo: 10250). Vacío = «Precio por cotización».',
+          '• Precio: el valor en pesos, solo el número (ejemplo: 10250). Vacío = «Precio por cotización».',
           '• Agotado y Oculto: Sí o No.',
           '• Producto nuevo: agregue una fila con el ID vacío y escriba la categoría y la subcategoría exactamente como aparecen en la hoja «Categorías».',
           '• Borrar una fila no elimina el producto. Para quitarlo del sitio escriba Sí en la columna Oculto.',

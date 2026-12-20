@@ -6,16 +6,17 @@ No hay carrito ni pagos: toda venta termina en WhatsApp.
 ## Arquitectura
 
 ```
-Visitante ──► GitHub Pages (HTML, CSS, JS, fotos del brochure, fuente)
+Visitante ──► GitHub Pages (HTML, CSS, JS, catálogo inicial, fotos, fuente)
                  │
-                 ├─ Todas las páginas ──lee 1 vez──► Firestore  catalogo/principal (productos, categorías, destacados)
+                 ├─ Todas las páginas ──lee 1 vez cada 5 min──► Firestore  catalogo/principal (productos, categorías, destacados)
                  │                       (solo las visibles) ──► Firestore  fotos/<id>_m, fotos/<id>  (fotos subidas)
                  ├─ Con permiso de cookies ──► Google Analytics 4
                  └─ admin.html ──inicia sesión──► Firebase Auth ──escribe (transacción)──► Firestore
 Botones «Cotizar» ──► wa.me/573018704924 con nombre, marca, referencia, precio y enlace del producto
 ```
 
-- **Sin conexión con Firebase** el sitio usa la última copia guardada en el navegador o, si no hay, los productos del brochure de `js/catalogo.js` (sin precios) y avisa al visitante.
+- **Sin conexión con Firebase** el sitio usa la última copia guardada en el navegador o, si no hay, el catálogo inicial de `js/catalogo-productos.js` (1.531 artículos con precio) y avisa al visitante.
+- **Catálogo inicial**: mientras el documento de Firestore no tenga `lineas` (el documento viejo del brochure o ninguno), el sitio muestra `js/catalogo-productos.js` completo y la fecha de esa lista. El primer guardado del panel escribe productos, categorías y destacados juntos y desde ahí manda Firestore (ver «Catálogo inicial y primer guardado»).
 - En la primera visita (sin copia guardada) el catálogo muestra un esqueleto de carga hasta 6 s, para no mostrar «Precio por cotización» y luego cambiarlo.
 - El SDK de Firebase 10.14.1 se carga desde `www.gstatic.com` como módulos ES; no hay `npm` ni compilación para el sitio.
 
@@ -29,7 +30,8 @@ Botones «Cotizar» ──► wa.me/573018704924 con nombre, marca, referencia, 
 | `404.html` | Página de error con `<base href="/mya-electricos-web/">` para cargar bien en rutas anidadas. |
 | `admin.html` | Panel (`noindex`). |
 | `parciales/` | Cabecera, pie y etiquetas comunes de `<head>`. **Se editan aquí** y se copian con `python3 herramientas/sincronizar.py`. |
-| `js/catalogo.js` | Configuración de la empresa (WhatsApp, aviso de precios, NIT, horario, redes…), servicios y datos iniciales del brochure. |
+| `js/catalogo.js` | Configuración de la empresa (WhatsApp, aviso de precios, NIT, horario, redes…), servicios, marcas por línea y logos. |
+| `js/catalogo-productos.js` | Catálogo inicial: 1.531 artículos con precio en 11 categorías, destacados y fecha de la lista (`MYA.fechaCatalogo`). **Generado** por `herramientas/importar-tienda.py`; no se edita a mano. 141 KB (33 KB comprimido). |
 | `js/firebase-config.js` | Configuración web de Firebase (`myaelectricos`) y el ID de Google Analytics (`MYA_GA4`). Con `MYA_FIREBASE = null` todo pasa a modo demostración. |
 | `js/datos.js` | Capa de datos: lectura, guardado por partes con control de versión, fotos con caché (IndexedDB), respaldo, sesión. |
 | `js/app.js` | Sitio público: menús, carruseles, buscador con sugerencias, catálogo, ficha, eventos de analítica. |
@@ -38,11 +40,11 @@ Botones «Cotizar» ──► wa.me/573018704924 con nombre, marca, referencia, 
 | `js/vendor/exceljs.min.js` | ExcelJS 4.4.0 (MIT). Solo se descarga cuando se usan los botones de Excel. |
 | `css/styles.css`, `css/admin.css` | Estilos. Colores en `:root` (`--navy`, `--azul`, `--azul-osc`, `--cian`, `--wa`). |
 | `fuentes/open-sans-latin.woff2` | Open Sans variable (licencia OFL), servida desde el propio sitio. |
-| `img/prod/*.webp` | 175 fotos del brochure. `img/logo.webp` y `img/logo-blanco.webp` para el sitio; `img/logo.png` para Open Graph y datos estructurados. |
+| `img/prod/*.webp` | Fotos de productos: 175 del brochure y 533 de la tienda anterior (600 px). `img/prod/m/` tiene las miniaturas de 360 px que usan las tarjetas. Las claves `ref-…` y `generico-…` son fotos de referencia del tipo de producto (la ficha dice «Imagen de referencia»). `img/logo.webp` y `img/logo-blanco.webp` para el sitio; `img/logo.png` para Open Graph y datos estructurados. |
 | `img/og-imagen.jpg`, `img/iconos/`, `manifest.webmanifest`, `favicon.svg`, `img/marca.svg` | Vista previa al compartir, iconos y manifiesto. |
 | `robots.txt`, `sitemap.xml` | Buscadores. `robots.txt` solo surte efecto en la raíz de un dominio propio. |
-| `herramientas/` | `sincronizar.py` (cabecera y pie), `cambiar-dominio.py`, `qr.py`, `tarjeta-qr.html`, `manual-pdf.py` (genera `docs/Manual-panel-MA.pdf` desde `MANUAL-ADMIN.md`; requiere `pip install markdown` y Chrome). |
-| `tests/` | Pruebas de extremo a extremo y de accesibilidad. |
+| `herramientas/` | `sincronizar.py` (cabecera y pie), `importar-tienda.py` (catálogo inicial y fotos desde la tienda anterior; ver `docs/CATALOGO-PRECIOS.md`), `cambiar-dominio.py`, `qr.py`, `tarjeta-qr.html`, `manual-pdf.py` (genera `docs/Manual-panel-MA.pdf` desde `MANUAL-ADMIN.md`; requiere `pip install markdown` y Chrome). |
+| `tests/` | Pruebas de extremo a extremo y de accesibilidad, y `servidor.js` (imita GitHub Pages, con gzip). |
 | `docs/` | Documentación, manual, material de lanzamiento (`docs/material/`). |
 | `netlify.toml` | Sin uso en GitHub Pages; se deja por si se publica en Netlify. |
 
@@ -66,21 +68,23 @@ Documento `catalogo/principal`:
 {
   actualizado: 1766253000000,            // milisegundos del último guardado; sirve como versión
   productos: [{
-    id: "p133",                          // "p" + código de foto del brochure, o "n…" si se creó en el panel o por Excel
-    nombre: "Breaker de riel", linea: "breakers", grupo: "Breakers",
-    foto: "133",                         // código de img/prod/, "fs:<id>" si es una foto subida, o "" sin foto
-    precio: 10250,                       // entero en pesos con IVA, o null = «Precio por cotización»
+    id: "p00368",                        // "p" + código de la lista de precios, o "n…" si se creó en el panel o por Excel
+    nombre: "Breaker 1X20 enchufables Lumek", linea: "proteccion-tableros", grupo: "Breakers enchufables",
+    foto: "lumek-5736e6d5",              // clave de img/prod/, "fs:<id>" si es una foto subida, o "" sin foto
+    precio: 13600,                       // entero en pesos (precio de lista), o null = «Precio por cotización»
     agotado: false, oculto: false,
-    marca: "", referencia: "", unidad: "", descripcion: ""
+    marca: "Lumek", referencia: "00368", unidad: "", descripcion: ""   // unidad "Metro" = precio por metro
   }],
-  lineas: [{                             // opcional: si no existe se usan las de js/catalogo.js
-    id: "breakers",                      // fijo: se usa en las direcciones (#breakers)
-    nombre: "Breakers", resumen: "…", portada: "133", oculta: false,
-    grupos: [{ nombre: "Breakers", marcas: ["Siemens"], items: ["Breaker atornillable…"], oculta: false }]
+  lineas: [{                             // sin lineas = documento viejo: el sitio usa el catálogo inicial completo
+    id: "proteccion-tableros",           // fijo: se usa en las direcciones (#proteccion-tableros)
+    nombre: "Protección y tableros", resumen: "…", portada: "lumek-d007373a", oculta: false,
+    grupos: [{ nombre: "Breakers enchufables", oculta: false }]   // también acepta marcas: [] e items: [] (recuadro de referencias)
   }],
-  destacados: ["p146", "p059"]           // opcional: carrusel del inicio
+  destacados: ["p00808", "p02538"]       // carrusel del inicio (máx. 24)
 }
 ```
+
+Tamaño con el catálogo inicial: unos 300 KB de 1 MiB que permite un documento de Firestore (≈200 bytes por producto), o sea que caben unos 4.500–5.000 productos con descripciones cortas. Las descripciones largas reducen ese número.
 
 - Los productos se relacionan con su subcategoría por **nombre** (`linea` + `grupo`). El panel actualiza los productos al renombrar una subcategoría; un producto cuya subcategoría no existe no se muestra (el panel lo marca como «Sin categoría válida»).
 - Fotos subidas: `fotos/<id>` = `{ data: "data:image/jpeg;base64,…" }` (800 px) y `fotos/<id>_m` (320 px). Una foto puede estar en uso por varios productos (Duplicar): se borra solo cuando ya nadie la usa.
@@ -89,7 +93,7 @@ Documento `catalogo/principal`:
 
 | Dónde | Clave | Contenido |
 |---|---|---|
-| localStorage | `mya-cache-v2` | Copia del catálogo (la clave anterior `mya-cache-catalogo` se migra sola). |
+| localStorage | `mya-cache-v3` | Copia del catálogo con la hora de lectura (`leido`). Si en línea sigue el documento viejo, guarda solo una marca `{actualizado, incompleto: true}` y el catálogo sale de `js/catalogo-productos.js`. Las claves anteriores `mya-cache-v2` y `mya-cache-catalogo` se borran solas. |
 | localStorage | `mya-demo-v2`, `mya-demo-foto-<id>` | Solo en modo demostración. |
 | localStorage | `mya-cookies`, `mya-vista` | Respuesta al aviso de cookies y vista del catálogo. |
 | IndexedDB | `mya-fotos` | Fotos subidas ya descargadas (no cambian: una foto nueva tiene otro id). |
@@ -98,6 +102,17 @@ Documento `catalogo/principal`:
 ## Guardado y conflictos
 
 `MYA.datos.guardar({ productos?, lineas?, destacados? })` hace una transacción: lee `actualizado` en el servidor y, si no coincide con la versión que cargó el panel, no guarda y devuelve `code: 'conflicto'`. El panel bloquea los guardados y pide recargar. Así dos equipos no se borran cambios entre sí.
+
+### Catálogo inicial y primer guardado
+
+- `MYA.datos.cargar()` devuelve `completo: false` cuando el documento en línea no tiene `lineas`. En ese caso productos, categorías y destacados salen enteros de `js/catalogo-productos.js` y `fechaPrecios` es la fecha de esa lista (20 dic 2026).
+- El panel muestra el aviso «El catálogo con precios aún no está guardado en línea» con el botón **Guardar catálogo en línea**. El primer guardado (ese botón o cualquier cambio) envía las tres partes; si alguien intentara guardar solo una parte sobre el documento viejo, la transacción falla con `code: 'incompleto'`.
+- Después del primer guardado, Firestore manda: `js/catalogo-productos.js` solo se usa si el documento desaparece o no hay conexión ni copia guardada.
+
+### Lecturas y caché
+
+- El sitio público reutiliza la copia del navegador si se leyó hace menos de 5 min (`D.cargar({ maxEdad: 5 * 60 * 1000 })`): una visita de varias páginas cuesta 1 lectura. El panel siempre lee en línea.
+- Una lectura del catálogo completo transfiere unos 64 KB comprimidos (≈2 MB de JSON sin comprimir). El plan Spark incluye 10 GiB al mes de salida de red; aunque Google la contara sin comprimir, alcanza para unas 5.000 visitas al mes. Revisar **Firebase → Firestore → Uso** el primer mes y, si se acerca al límite, subir `maxEdad` o publicar el catálogo como archivo estático.
 
 ## Firebase
 
@@ -150,7 +165,8 @@ service cloud.firestore {
 
 | Recurso | Límite diario | Consumo |
 |---|---|---|
-| Lecturas | 50.000 | 1 por página vista + 1 por cada foto subida que el visitante ve por primera vez (luego queda en su navegador). |
+| Lecturas | 50.000 | 1 por visita (la copia del navegador sirve 5 min) + 1 por cada foto subida que el visitante ve por primera vez (luego queda en su navegador). |
+| Salida de red | 10 GiB al mes | Unos 64 KB comprimidos por lectura del catálogo completo (ver «Lecturas y caché»). |
 | Escrituras | 20.000 | Solo el panel: 1 por guardado (2 por foto subida). |
 | Almacenamiento | 1 GiB | Cada foto subida ocupa unos 100–150 KB (grande + miniatura). |
 
@@ -187,12 +203,13 @@ GitHub Pages desde `master`, carpeta raíz. Cada `git push` publica en 1–2 min
 | Cambiar el número de WhatsApp | `js/catalogo.js` (`whatsapp` con 57 adelante y `whatsappVisible`); texto visible en `parciales/cabecera.html` y `parciales/pie.html` (luego `sincronizar.py`); `index.html` (diapositiva, preguntas y contacto tienen el número de respaldo), páginas legales, datos estructurados del inicio, `herramientas/tarjeta-qr.html` e `img/og-imagen.jpg`. |
 | Datos de la empresa (NIT, horario, redes, razón social) | `js/catalogo.js` → `empresa`. Se muestran solos cuando tienen valor. |
 | Servicios de ingeniería concretos | `js/catalogo.js` → `servicios: ['Diseños eléctricos', …]`. |
-| Aviso de precios / IVA | `js/catalogo.js` → `empresa.avisoPrecio` (aparece en catálogo, ficha, términos y preguntas frecuentes). |
+| Aviso de precios / IVA | `js/catalogo.js` → `empresa.avisoPrecio` (aparece en catálogo, ficha, términos y preguntas frecuentes). Hoy dice «sujetos a confirmación»; cuando el contador confirme si la lista incluye IVA, cambiar el texto ahí. |
+| Volver a importar la lista de la tienda anterior | `python3 herramientas/importar-tienda.py <carpeta de tienda-mya>`. Solo cambia el catálogo inicial: lo que ya esté guardado en Firestore no se toca. Ver `docs/CATALOGO-PRECIOS.md`. |
 | Productos, categorías, destacados | En el panel (no en código). |
 | Tarjetas fijas del inicio (Cables, Luminarias…) | `index.html`, sección «Líneas destacadas». |
 | Logos de marcas | `img/marcas/*.png` y la lista `marcasLogos` de `js/catalogo.js`. |
 | Colores | Variables de `:root` en `css/styles.css`. |
-| Volver al catálogo del brochure | Borrar el documento `catalogo/principal` en Firestore. **Se pierden precios y cambios**: descargue antes un respaldo. |
+| Volver al catálogo inicial (lista del 20 dic 2026) | Borrar el documento `catalogo/principal` en Firestore. **Se pierden los cambios hechos en el panel**: descargue antes un respaldo. |
 
 ## Pruebas
 
@@ -200,11 +217,16 @@ GitHub Pages desde `master`, carpeta raíz. Cada `git push` publica en 1–2 min
 npm install                 # instala playwright y axe-core (solo para pruebas)
 npx playwright install chromium
 node tests/servidor.js &    # imita GitHub Pages en http://localhost:8766/mya-electricos-web/
-node tests/e2e.js           # 55 comprobaciones: sitio, panel, Excel, respaldo, conflicto, migración, Firebase real
+node tests/e2e.js           # 73 comprobaciones: sitio, panel, Excel, respaldo, conflicto, migración, Firebase real
 node tests/accesibilidad.js # axe-core, WCAG 2.2 AA, escritorio y celular
 ```
 
-Resultados del 20 dic 2026: 55/55 pruebas correctas; axe sin problemas en las 6 páginas; Lighthouse (celular) inicio 97/100/100/100 y productos 98/100/100/100 (rendimiento, accesibilidad, buenas prácticas, SEO).
+Resultados del 20 dic 2026 (catálogo de 1.531 productos): 73/73 pruebas correctas; axe sin problemas en las 6 páginas (escritorio y celular); Lighthouse (celular, con gzip como GitHub Pages) inicio 98–99/100/100/100 y productos 99/100/100/100 (rendimiento, accesibilidad, buenas prácticas, SEO), CLS 0.
+
+Dos detalles de rendimiento que no conviene deshacer:
+
+- **`.resultados:not(.listo)`** (styles.css): el catálogo reserva el alto y oculta sus controles hasta que `app.js` lo pinta. Sin eso, el navegador a veces pinta el HTML vacío y luego todo salta (CLS 0,21).
+- **`.snap .pista`**: el ajuste por tarjetas de los carruseles (`scroll-snap`) se activa después del evento `load`. Si está desde el inicio, Chrome a veces deja de medir el LCP y Lighthouse marca «NO_LCP» (rendimiento 0).
 
 ## Limitaciones conocidas
 

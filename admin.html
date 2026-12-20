@@ -47,6 +47,13 @@
   </form>
 
   <section id="panel" hidden>
+    <div class="adm-aviso adm-incompleto" id="incompleto" hidden>
+      <p><b>El catálogo con precios aún no está guardado <span class="incompleto-donde">en línea</span>.</b>
+        El sitio ya muestra la lista de precios del <span id="incompleto-fecha"></span> (<span id="incompleto-n"></span> productos),
+        pero lo guardado <span class="incompleto-donde">en línea</span> sigue siendo el catálogo anterior. Pulse el botón (o guarde cualquier cambio)
+        para guardarlo completo; desde ese momento se edita normalmente.</p>
+      <button class="btn btn-cian" type="button" id="guardar-todo">Guardar catálogo en línea</button>
+    </div>
     <div class="adm-encabezado-panel">
       <div class="adm-pestanas" role="tablist" aria-label="Secciones del panel">
         <button type="button" role="tab" id="tab-productos" aria-controls="sec-productos" aria-selected="true">Productos</button>
@@ -68,7 +75,8 @@
           <option value="conprecio">Con precio</option>
           <option value="agotado">Agotados</option>
           <option value="oculto">Ocultos</option>
-          <option value="brochure">Con foto del brochure</option>
+          <option value="sinfoto">Sin foto</option>
+          <option value="fotogen">Con foto genérica</option>
           <option value="sinmarca">Sin marca</option>
           <option value="sincat">Sin categoría válida</option>
         </select>
@@ -138,7 +146,7 @@
           <p>Descargue el Excel, cambie precios, marcas, referencias, unidades o estados, y vuelva a subirlo. Antes de guardar verá cada cambio para confirmarlo.</p>
           <ul class="adm-reglas">
             <li>No modifique la columna <b>ID</b>.</li>
-            <li>Precio en pesos con IVA, sin puntos ni signo $ (o vacío = «Precio por cotización»).</li>
+            <li>Precio en pesos, sin puntos ni signo $ (o vacío = «Precio por cotización»).</li>
             <li>Agotado y Oculto: <b>Sí</b> o <b>No</b>.</li>
             <li>Para un producto nuevo deje el ID vacío y escriba la categoría y la subcategoría como aparecen en la hoja «Categorías».</li>
             <li>Borrar una fila del Excel no elimina el producto.</li>
@@ -183,7 +191,7 @@
       <div class="campo"><label for="e-ref">Referencia o código</label><input id="e-ref" maxlength="60" placeholder="Ej.: A9F74120"></div>
     </div>
     <div class="adm-dos">
-      <div class="campo"><label for="e-precio">Precio en pesos, con IVA</label><input id="e-precio" type="number" min="0" step="1" inputmode="numeric" placeholder="Vacío = «Precio por cotización»"><small class="c-fmt" id="e-precio-fmt"></small></div>
+      <div class="campo"><label for="e-precio">Precio en pesos</label><input id="e-precio" type="number" min="0" step="1" inputmode="numeric" placeholder="Vacío = «Precio por cotización»"><small class="c-fmt" id="e-precio-fmt"></small></div>
       <div class="campo"><label for="e-unidad">Unidad de venta</label><input id="e-unidad" maxlength="30" placeholder="Ej.: Metro" list="unidades-sug"></div>
     </div>
     <datalist id="unidades-sug"><option value="Unidad"><option value="Metro"><option value="Rollo x 100 m"><option value="Rollo"><option value="Caja"><option value="Paquete"><option value="Juego"><option value="Galón"><option value="Cuarto de galón"><option value="Kilo"></datalist>
@@ -232,6 +240,7 @@
 </dialog>
 
 <script src="js/catalogo.js"></script>
+<script src="js/catalogo-productos.js"></script>
 <script src="js/firebase-config.js"></script>
 <script src="js/datos.js"></script>
 <script src="js/fotos.js"></script>

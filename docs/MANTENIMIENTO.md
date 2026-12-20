@@ -6,7 +6,7 @@
 |---|---|---|
 | Semana | Descargar un respaldo y guardarlo en Drive | Panel → Excel y respaldo |
 | Semana | Actualizar agotados y precios que cambiaron | Panel → Productos (o Excel para muchos) |
-| Mes | Revisar productos «sin precio», «con foto del brochure» y «sin marca» | Panel → Productos → filtro de estado |
+| Mes | Revisar productos «Sin precio», «Sin foto», «Con foto genérica» y «Sin marca» | Panel → Productos → filtro de estado |
 | Mes | Cambiar los destacados del inicio | Panel → Inicio |
 | Cambio de lista de precios del proveedor | Descargar Excel, actualizar y subir | Panel → Excel y respaldo |
 
@@ -14,7 +14,7 @@
 
 1. Revisar Google Analytics: visitas, productos más vistos (`view_item`) y clics a WhatsApp (`generate_lead`). Enviar a la empresa los 10 productos más consultados para priorizar fotos y precios.
 2. Revisar Search Console: errores de indexación y búsquedas con las que llegan.
-3. Firebase → Firestore → Uso: confirmar que las lecturas diarias están lejos de 50.000.
+3. Firebase → Firestore → Uso: confirmar que las lecturas diarias están lejos de 50.000 y la salida de red lejos de 10 GiB al mes (cada lectura del catálogo completo transfiere unos 64 KB comprimidos).
 4. Correr las pruebas (`node tests/e2e.js`) después de cualquier cambio de código.
 5. Revisar que el dominio y el certificado HTTPS sigan activos y renovar el dominio antes de su vencimiento.
 

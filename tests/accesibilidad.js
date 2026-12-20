@@ -10,7 +10,7 @@ let problemas = 0;
 (async () => {
   const U = 'http://localhost:8766/mya-electricos-web/';
   const b = await chromium.launch();
-  const paginas = [['inicio', ''], ['productos', 'productos.html'], ['ficha', 'productos.html?p=p133'], ['privacidad', 'privacidad.html'], ['404', 'x/y'], ['panel', 'admin.html']];
+  const paginas = [['inicio', ''], ['productos', 'productos.html'], ['ficha', 'productos.html?p=p03161'], ['privacidad', 'privacidad.html'], ['404', 'x/y'], ['panel', 'admin.html']];
   for (const [w, h] of [[1366, 900], [390, 844]]) {
     for (const [n, ruta] of paginas) {
       const c = await b.newContext({ viewport: { width: w, height: h } });

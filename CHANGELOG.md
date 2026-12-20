@@ -2,6 +2,19 @@
 
 Formato: fecha, qué cambió para el visitante o para la empresa.
 
+## 2026-12-20 (catálogo con precios)
+**Sitio**
+- Catálogo de 1.531 productos con precio, en 11 categorías y 63 subcategorías, con marca, referencia y precio por metro donde aplica (lista de la tienda anterior). Ver `docs/CATALOGO-PRECIOS.md`.
+- Aviso «Precios de lista en pesos colombianos, sujetos a confirmación al cotizar» hasta que se confirme el IVA.
+- 533 fotos nuevas con miniaturas de 360 px; las fotos genéricas dicen «Imagen de referencia» en la ficha. Se excluyeron 3 fotos con marca de agua o logo de otra tienda.
+- Destacados del inicio y marcas por línea con productos reales de la lista.
+- Rendimiento: 1 lectura de Firebase por visita (copia de 5 min), sin saltos de diseño en el catálogo y LCP medible en el inicio. Lighthouse celular 98–99/100/100/100.
+
+**Panel**
+- Aviso y botón «Guardar catálogo en línea» para pasar la lista de precios a Firebase la primera vez.
+- Filtros «Sin foto» y «Con foto genérica»; el estado del catálogo cuenta fotos de producto, subidas, genéricas y sin foto.
+- El Excel conserva el cero inicial de las referencias (00808).
+
 ## 2026-12-20
 **Sitio**
 - Buscador con sugerencias en todas las páginas; búsqueda por varias palabras ordenada por relevancia.

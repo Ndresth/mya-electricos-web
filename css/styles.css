@@ -102,7 +102,10 @@ button { font: inherit; cursor: pointer; }
 
 /* ---------- Carruseles ---------- */
 .carrusel { position: relative; }
-.pista { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; scroll-behavior: smooth; }
+.pista { display: flex; overflow-x: auto; scrollbar-width: none; scroll-behavior: smooth; }
+/* El ajuste por tarjetas se activa después de cargar (clase .snap, en app.js): si está desde el inicio,
+   Chrome a veces lo toma como un desplazamiento y deja de medir el LCP (Lighthouse da NO_LCP). */
+.snap .pista { scroll-snap-type: x mandatory; }
 .pista::-webkit-scrollbar { display: none; }
 .pista > * { scroll-snap-align: start; flex: none; }
 .flecha-c { position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; width: 38px; height: 38px; border: 0; background: #23232b; color: #fff; display: grid; place-items: center; }
@@ -343,6 +346,10 @@ button { font: inherit; cursor: pointer; }
 #cat-lista ul a { font-weight: 400; font-size: 15px; padding: 8px 20px 8px 38px; }
 .resultados { scroll-margin-top: 12px; }
 .resultados > h2 { font-size: 26px; font-weight: 600; color: var(--navy); border-bottom: 3px solid var(--cian); padding-bottom: 8px; margin-bottom: 14px; }
+/* Hasta que app.js pinta el catálogo: reserva el alto y oculta los controles aún vacíos.
+   Si no, el navegador a veces pinta el HTML vacío (con el pie a la vista) y luego todo salta (CLS). */
+.resultados:not(.listo) { min-height: 100vh; }
+.resultados:not(.listo) > :not(h2):not(noscript) { visibility: hidden; }
 .barra-res { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 8px; }
 .barra-res p { flex: 1; min-width: 180px; font-size: 16px; }
 .barra-res select { font: inherit; font-size: 15px; padding: 11px 38px 11px 18px; border: 1px solid var(--borde); border-radius: 999px; background: #fff; color: var(--texto); min-width: 220px; }
@@ -476,6 +483,7 @@ button { font: inherit; cursor: pointer; }
 .ficha-img img { max-width: 100%; max-height: 380px; width: auto; object-fit: contain; }
 .ficha.es-agotado .ficha-img img { opacity: .45; filter: grayscale(1); }
 .ficha-img .agotado { left: 16px; top: 16px; }
+.ficha-img .foto-ref { position: absolute; left: 0; right: 0; bottom: 10px; text-align: center; font-size: 12.5px; color: var(--texto-suave); }
 .ficha-datos { padding: 28px 28px 24px; display: flex; flex-direction: column; gap: 10px; }
 .ficha-cat { font-size: 13.5px; color: var(--texto-suave); padding-right: 40px; }
 .ficha-datos h2 { font-size: clamp(22px, 3vw, 28px); color: var(--navy); line-height: 1.2; }

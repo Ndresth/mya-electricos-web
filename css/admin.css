@@ -12,6 +12,8 @@
 .adm-aviso { background: #fff7d6; border: 1px solid #e8cf6a; border-radius: 6px; padding: 10px 14px; font-size: 14.5px; margin-bottom: 16px; }
 .adm-conflicto { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; background: #fdecee; border: 1px solid #f1a9b0; border-radius: 8px; padding: 14px 16px; margin-bottom: 16px; }
 .adm-conflicto p { max-width: 70ch; }
+.adm-incompleto { display: flex; align-items: center; justify-content: space-between; gap: 12px 18px; flex-wrap: wrap; padding: 14px 16px; }
+.adm-incompleto p { max-width: 78ch; margin: 0; }
 .adm-cargando { padding: 40px 0; text-align: center; color: var(--texto-suave); }
 .adm-login { max-width: 400px; margin: 40px auto; }
 .adm-login h2 { font-size: 22px; color: var(--navy); margin-bottom: 16px; }
