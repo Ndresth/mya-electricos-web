@@ -92,6 +92,8 @@ strong, b { font-weight: 800; }
 .btn-sec:hover, .btn-linea-osc:hover { border-color: var(--navy); color: var(--navy); }
 .btn-pildora { border-radius: 999px; }
 .btn-grande { min-height: 54px; padding: 14px 26px; font-size: 16.5px; border-radius: 14px; }
+/* El ícono de WhatsApp lo agrega app.js al cargar; hasta entonces se reserva su lugar para que nada cambie de ancho */
+.btn.ico-wa:not(:has(svg))::before { content: ''; flex: none; width: 18px; height: 18px; }
 
 /* ---------- Cabecera ---------- */
 .franja-promo {
@@ -128,6 +130,7 @@ strong, b { font-weight: 800; }
 .llamar svg { grid-row: 1 / 3; width: 40px; height: 40px; padding: 9px; border-radius: 50%; background: var(--wa); fill: #fff; }
 .llamar-t { font-size: 12px; font-weight: 700; color: #11632f; line-height: 1.2; }
 .llamar b { font-size: 17px; font-weight: 800; line-height: 1.2; white-space: nowrap; letter-spacing: -.01em; }
+.llamar a:not(:has(svg))::before { content: ''; grid-row: 1 / 3; width: 40px; height: 40px; border-radius: 50%; background: var(--wa); }
 
 .menu-barra { border-top: 1px solid var(--borde); }
 .menu-barra .cont { display: flex; align-items: center; gap: 8px; position: relative; min-height: 54px; }
@@ -184,7 +187,7 @@ strong, b { font-weight: 800; }
 /* ---------- Categorías circulares ---------- */
 .circulos { padding: 24px 0 14px; }
 .circulos-cont { position: relative; }
-#circulos { min-height: 150px; }
+#circulos { min-height: 162px; }   /* alto de la fila ya llena: el inicio no salta cuando app.js pinta los círculos */
 .circulos .pista { gap: 4px; padding: 4px 48px 6px; scroll-padding-inline: 48px; }
 .circulo { width: 128px; padding: 4px 2px; text-align: center; color: var(--texto); font-weight: 700; font-size: 13.5px; line-height: 1.25; }
 .circulo:hover { text-decoration: none; color: var(--navy); }
@@ -817,7 +820,8 @@ a.var-op:hover { border-color: var(--navy); text-decoration: none; }
   .cab .logo img { width: 150px; }
   .cab .llamar { grid-column: 2; grid-row: 2; }
   .llamar a { display: block; padding: 0; border: 0; background: none; border-radius: 50%; }
-  .llamar svg { width: 44px; height: 44px; padding: 10px; }
+  .llamar svg { display: block; width: 44px; height: 44px; padding: 10px; }
+  .llamar a:not(:has(svg))::before { display: block; width: 44px; height: 44px; }
   .llamar-t, .llamar b, .menu-btn .t-celular { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .menu-btn { grid-column: 3; grid-row: 2; width: 44px; height: 44px; padding: 0; justify-content: center; margin-right: 16px; border-radius: 12px; }
   .menu-btn .flecha, .menu-btn .t-escritorio { display: none; }
@@ -864,6 +868,7 @@ a.var-op:hover { border-color: var(--navy); text-decoration: none; }
   .sec-cab { margin-bottom: 20px; }
   .sec-cab .ver-todo { display: none; }
   .circulos { padding: 16px 0 8px; }
+  #circulos { min-height: 150px; }
   .circulo { width: 104px; font-size: 12.5px; }
   .circulo span.foto { width: 84px; height: 84px; }
   .circulo img { width: 58px; height: 58px; }
