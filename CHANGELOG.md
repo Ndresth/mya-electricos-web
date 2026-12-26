@@ -2,6 +2,14 @@
 
 Formato: fecha, qué cambió para el visitante o para la empresa.
 
+## 2026-12-26 (productos sin foto)
+**Sitio**
+- Los 262 productos sin foto muestran un recuadro con una cámara y «Foto no disponible». El ícono gris anterior parecía una foto que no cargaba. Revisión del catálogo publicado: 1.269 fotos cargan, 0 rotas.
+- En el orden del catálogo, dentro de cada subcategoría van primero los productos con foto y los que no tienen quedan al final. El orden por nombre o por precio no cambia. «Otros productos de esta categoría», en la ficha, también prefiere los que tienen foto.
+
+**Panel**
+- Las miniaturas de los productos sin foto muestran la misma cámara.
+
 ## 2026-12-20 (catálogo con precios)
 **Sitio**
 - Catálogo de 1.531 productos con precio, en 11 categorías y 63 subcategorías, con marca, referencia y precio por metro donde aplica (lista de la tienda anterior). Ver `docs/CATALOGO-PRECIOS.md`.

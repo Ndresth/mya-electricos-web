@@ -26,7 +26,12 @@
   }
 
   var ICONO_WA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>';
-  var SIN_FOTO = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" fill="#eef0f5"/><path d="M30 84l20-24 14 16 10-12 16 20z" fill="#c9cedb"/><circle cx="82" cy="42" r="8" fill="#c9cedb"/></svg>');
+  /* Producto sin foto: recuadro con cámara y «Foto no disponible». No usar un ícono de "imagen" genérico:
+     los visitantes lo confunden con una foto que no cargó. */
+  var SIN_FOTO = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">' +
+    '<rect width="160" height="160" rx="10" fill="#f5f6f9"/>' +
+    '<g fill="none" stroke="#9aa1b1" stroke-width="4" stroke-linejoin="round"><path d="M54 50h12l6-9h16l6 9h12a6 6 0 0 1 6 6v30a6 6 0 0 1-6 6H54a6 6 0 0 1-6-6V56a6 6 0 0 1 6-6z"/><circle cx="80" cy="71" r="11"/></g>' +
+    '<text x="80" y="122" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="14" font-weight="600" fill="#5a6072">Foto no disponible</text></svg>');
 
   /* ================= Estado de los datos ================= */
   var CAT = D ? D.enCache() : { productos: [], lineas: MYA.lineas, destacados: [], actualizado: 0, origen: 'semilla' };
@@ -449,6 +454,8 @@
         return true;
       });
       var o = orden.value, buscando = !!est.q.trim();
+      /* En el orden del catálogo, dentro de cada subcategoría van primero los productos con foto */
+      var sinFoto = function (r) { return r.it.p.foto ? 0 : 1; };
       res.sort(function (a, b) {
         var pa = a.it.p, pb = b.it.p;
         if (o === 'az') return pa.nombre.localeCompare(pb.nombre, 'es');
@@ -458,7 +465,7 @@
           return o === 'pmin' ? pa.precio - pb.precio : pb.precio - pa.precio;
         }
         if (buscando && b.puntos !== a.puntos) return b.puntos - a.puntos;
-        return a.it.inf.pos - b.it.inf.pos || a.it.n - b.it.n;
+        return a.it.inf.pos - b.it.inf.pos || sinFoto(a) - sinFoto(b) || a.it.n - b.it.n;
       });
       return { res: res, base: base };
     }
@@ -575,7 +582,7 @@
       $('#ficha-agotado').hidden = !p.agotado;
       var img = $('#ficha-img'), src = D.urlFotoSync(p.foto, 'grande');
       img.src = src || SIN_FOTO;
-      img.alt = p.nombre;
+      img.alt = p.foto ? p.nombre : 'Foto no disponible';
       $('#ficha-foto-ref').hidden = !D.fotoGenerica(p.foto);
       if (!src && p.foto) D.urlFoto(p.foto, 'grande').then(function (s) { if (s && ficha.getAttribute('data-id') === p.id) img.src = s; });
       $('#ficha-cat').innerHTML = '<a href="#' + esc(l.id) + '">' + esc(l.nombre) + '</a>' +
@@ -594,7 +601,7 @@
       $('#ficha-copiado').textContent = '';
       /* Otros productos de la misma subcategoría */
       var otros = IDX.visibles.filter(function (o) { return o.inf.g === it.inf.g && o.p.id !== p.id; })
-        .sort(function (a, b) { return (a.p.agotado - b.p.agotado) || (b.p.precio !== null) - (a.p.precio !== null) || a.n - b.n; }).slice(0, 4);
+        .sort(function (a, b) { return (a.p.agotado - b.p.agotado) || (b.p.precio !== null) - (a.p.precio !== null) || !a.p.foto - !b.p.foto || a.n - b.n; }).slice(0, 4);
       var rel = $('#ficha-rel');
       rel.hidden = !otros.length;
       $('#ficha-rel-lista').innerHTML = otros.map(function (o) {

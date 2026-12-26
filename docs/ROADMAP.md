@@ -18,7 +18,7 @@ Fecha de lanzamiento oficial y entrega: **viernes 29 de enero de 2027**.
 | Vista previa al compartir, iconos, sitemap, robots, datos estructurados | ✅ Listo |
 | Analítica con consentimiento | ✅ Lista (falta marcar el evento clave en GA4) |
 | Accesibilidad (WCAG 2.2 AA, axe) y rendimiento (Lighthouse 98–99) | ✅ Verificado |
-| Pruebas automáticas (73 comprobaciones) | ✅ En `tests/` |
+| Pruebas automáticas (76 comprobaciones) | ✅ En `tests/` |
 | Precios cargados | ✅ **1.531 productos con precio** (lista de la tienda anterior). Falta guardarlos en línea desde el panel (un botón) y confirmar el IVA |
 | Fotos | 🟡 396 productos con foto del producto o la marca, 873 con foto genérica de referencia, 262 sin foto |
 | Datos de la empresa (NIT, horario, redes, servicios) | ❌ No entregados |

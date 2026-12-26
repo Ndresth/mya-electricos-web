@@ -76,6 +76,19 @@ const SIN_ANALITICA = () => { Object.defineProperty(window, 'MYA_GA4', { get: ()
   ok((await p.textContent('#cuenta')).includes('de 222 productos'), 'catálogo: la categoría Cables tiene 222 productos');
   ok(await p.locator('.refs').count() === 0, 'catálogo: sin recuadro de referencias vacío');
   ok((await p.textContent('#prods')).includes('por metro'), 'catálogo: los cables por metro lo indican');
+  await p.goto(U + 'productos.html#iluminacion/0'); await espera(300);
+  while (await p.isVisible('#ver-mas')) { await p.click('#ver-mas'); await espera(100); }
+  const conFoto = await p.$$eval('#prods .prod .img img', ims => ims.map(i => !i.getAttribute('src').startsWith('data:')));
+  const primeraSin = conFoto.indexOf(false);
+  ok((await p.textContent('#cat-titulo')) === 'Bombillos' && primeraSin > 0 && conFoto.slice(primeraSin).every(f => !f),
+    'catálogo: en la subcategoría, los productos sin foto van al final (' + (conFoto.length - primeraSin) + ' de ' + conFoto.length + ')');
+  ok(decodeURIComponent(await p.getAttribute('#prods .prod:last-child .img img', 'src')).includes('Foto no disponible'), 'catálogo: los productos sin foto dicen «Foto no disponible»');
+  await p.selectOption('#orden', 'az'); await espera(200);
+  const nombresAz = await p.$$eval('#prods .prod h3', hs => hs.map(h => h.textContent));
+  const fotosAz = await p.$$eval('#prods .prod .img img', ims => ims.map(i => !i.getAttribute('src').startsWith('data:')));
+  ok(nombresAz.every((n, i) => !i || nombresAz[i - 1].localeCompare(n, 'es') <= 0) && fotosAz.indexOf(false) < fotosAz.lastIndexOf(true),
+    'catálogo: el orden por nombre no se altera por la foto');
+  await p.selectOption('#orden', 'def'); await espera(100);
   await p.fill('#q', 'cinta aislante'); await espera(200);
   ok((await p.textContent('#cat-titulo')).includes('cinta aislante') && await p.locator('.prod').count() >= 3, 'catálogo: búsqueda por varias palabras');
   await c.close();
@@ -93,8 +106,8 @@ const SIN_ANALITICA = () => { Object.defineProperty(window, 'MYA_GA4', { get: ()
   await p.goto(U + 'productos.html?p=p03161'); await p.waitForSelector('#ficha[open]');
   ok(await p.isVisible('#ficha-foto-ref'), 'ficha: «Imagen de referencia» en las fotos genéricas');
   await p.goto(U + 'productos.html?p=p03389'); await p.waitForSelector('#ficha[open]');
-  ok((await p.getAttribute('#ficha-img', 'src')).startsWith('data:image/svg+xml') && !(await p.isVisible('#ficha-foto-ref')),
-    'ficha: las fotos excluidas (marca de agua) quedan con el ícono genérico');
+  ok(decodeURIComponent(await p.getAttribute('#ficha-img', 'src')).includes('Foto no disponible') && await p.getAttribute('#ficha-img', 'alt') === 'Foto no disponible' &&
+    !(await p.isVisible('#ficha-foto-ref')), 'ficha: las fotos excluidas (marca de agua) quedan con «Foto no disponible»');
   await p.screenshot({ path: path.join(SALIDA, 'ficha-celular.png') });
   await p.goto(U + 'otra/ruta/rota'); await espera(400);
   ok(await p.evaluate(() => getComputedStyle(document.querySelector('.cab')).backgroundColor === 'rgb(255, 255, 255)'), '404 anidada: carga los estilos');

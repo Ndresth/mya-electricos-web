@@ -12,7 +12,9 @@
   }
   function norm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
   function clon(v) { return JSON.parse(JSON.stringify(v)); }
-  var SIN_FOTO = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" fill="#eef0f5"/><path d="M30 84l20-24 14 16 10-12 16 20z" fill="#c9cedb"/><circle cx="82" cy="42" r="8" fill="#c9cedb"/></svg>');
+  /* Sin foto: la misma cámara del sitio, sin texto (en miniaturas de 40–104 px no se leería) */
+  var SIN_FOTO = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" fill="#f5f6f9"/>' +
+    '<g fill="none" stroke="#7d8496" stroke-width="5" stroke-linejoin="round"><path d="M34 44h12l6-9h16l6 9h12a6 6 0 0 1 6 6v30a6 6 0 0 1-6 6H34a6 6 0 0 1-6-6V50a6 6 0 0 1 6-6z"/><circle cx="60" cy="65" r="11"/></g></svg>');
 
   var CAT = null, correoSesion = '', bloqueado = false;
   var sel = {}, mostrarN = 60;

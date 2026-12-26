@@ -14,7 +14,7 @@ Se importaron el 20 de diciembre de 2026 con `herramientas/importar-tienda.py`.
 | Precio por metro (`Unidad de venta: Metro`) | 191 |
 | Fotos propias del producto o de la marca | 396 artículos |
 | Fotos de referencia del tipo de producto (`ref-…`, `generico-…`; la ficha dice «Imagen de referencia») | 873 artículos |
-| Sin foto (ícono genérico) | 262 artículos |
+| Sin foto (recuadro «Foto no disponible», al final de su subcategoría) | 262 artículos |
 | Destacados del inicio | 12 |
 
 | Categoría | Artículos | Subcategorías |

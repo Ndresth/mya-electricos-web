@@ -51,6 +51,8 @@ En **Todos los estados** puede ver solo los productos **sin precio**, **agotados
 
 Las **fotos genéricas** son imágenes de referencia del tipo de producto (no de esa marca exacta); en la ficha del sitio dicen «Imagen de referencia». Con ese filtro sabe cuáles conviene reemplazar por una foto real. La lista de las más urgentes está en `docs/CATALOGO-PRECIOS.md`.
 
+Los productos **sin foto** muestran en el sitio un recuadro con una cámara y «Foto no disponible», y aparecen al final de su subcategoría. Cuando les sube una foto pasan a mostrarse junto a los demás, en su orden normal.
+
 ### Editar un producto
 Haga clic en **Editar** (o en la foto). En el editor están todos los datos:
 

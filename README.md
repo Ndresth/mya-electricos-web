@@ -35,7 +35,7 @@ Sin Node: `python3 -m http.server 8000` y abrir `http://localhost:8000` (la pág
 
 ```bash
 npm install                 # una vez: Playwright y axe-core
-npm run probar              # 73 comprobaciones del sitio y del panel (modo demostración + lectura real de Firebase)
+npm run probar              # 76 comprobaciones del sitio y del panel (modo demostración + lectura real de Firebase)
 npm run accesibilidad       # WCAG 2.2 AA con axe en escritorio y celular
 ```
 

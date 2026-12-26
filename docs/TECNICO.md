@@ -217,16 +217,20 @@ GitHub Pages desde `master`, carpeta raíz. Cada `git push` publica en 1–2 min
 npm install                 # instala playwright y axe-core (solo para pruebas)
 npx playwright install chromium
 node tests/servidor.js &    # imita GitHub Pages en http://localhost:8766/mya-electricos-web/
-node tests/e2e.js           # 73 comprobaciones: sitio, panel, Excel, respaldo, conflicto, migración, Firebase real
+node tests/e2e.js           # 76 comprobaciones: sitio, panel, Excel, respaldo, conflicto, migración, Firebase real
 node tests/accesibilidad.js # axe-core, WCAG 2.2 AA, escritorio y celular
 ```
 
 Resultados del 20 dic 2026 (catálogo de 1.531 productos): 73/73 pruebas correctas; axe sin problemas en las 6 páginas (escritorio y celular); Lighthouse (celular, con gzip como GitHub Pages) inicio 98–99/100/100/100 y productos 99/100/100/100 (rendimiento, accesibilidad, buenas prácticas, SEO), CLS 0.
 
+Revisión de fotos del 26 dic 2026 (sitio publicado, escritorio y celular): las 1.066 direcciones de fotos y miniaturas responden 200; de las 1.531 tarjetas, 1.269 muestran su foto, 262 «Foto no disponible» y 0 quedan rotas. 76/76 pruebas correctas.
+
 Dos detalles de rendimiento que no conviene deshacer:
 
 - **`.resultados:not(.listo)`** (styles.css): el catálogo reserva el alto y oculta sus controles hasta que `app.js` lo pinta. Sin eso, el navegador a veces pinta el HTML vacío y luego todo salta (CLS 0,21).
 - **`.snap .pista`**: el ajuste por tarjetas de los carruseles (`scroll-snap`) se activa después del evento `load`. Si está desde el inicio, Chrome a veces deja de medir el LCP y Lighthouse marca «NO_LCP» (rendimiento 0).
+
+Productos sin foto (`SIN_FOTO` en app.js y admin.js): recuadro con una cámara y «Foto no disponible» (en el panel, solo la cámara). No volver a un ícono genérico de «imagen»: los visitantes lo confunden con una foto que no cargó. En el orden del catálogo, `resultados()` pone dentro de cada subcategoría primero los productos con foto; los órdenes por nombre y por precio no se tocan.
 
 ## Limitaciones conocidas
 
