@@ -13,6 +13,8 @@ Cada página marca las zonas con comentarios:
 Ajustes por página:
 - El enlace del menú con data-pagina igual a la página actual recibe aria-current="page".
 - En index.html los enlaces "index.html#algo" quedan como "#algo" (para no recargar la página).
+- Las páginas con buscador de catálogo (CON_APODOS) cargan además js/apodos.js, los nombres populares
+  («taco» → breakers), justo después de js/catalogo-productos.js.
 """
 import pathlib
 import re
@@ -27,6 +29,8 @@ PAGINAS = {
     'terminos.html': None,
 }
 ZONAS = ('cabeza', 'cabecera', 'pie')
+CON_APODOS = ('index.html', 'productos.html')
+SCRIPT_CATALOGO = '<script src="js/catalogo-productos.js"></script>'
 
 
 def parcial(nombre):
@@ -38,6 +42,8 @@ def ajustar(texto, archivo, pagina):
         texto = texto.replace('data-pagina="%s"' % pagina, 'data-pagina="%s" aria-current="page"' % pagina)
     if archivo == 'index.html':
         texto = texto.replace('href="index.html#', 'href="#')
+    if archivo in CON_APODOS and SCRIPT_CATALOGO in texto:
+        texto = texto.replace(SCRIPT_CATALOGO, SCRIPT_CATALOGO + '\n<script src="js/apodos.js"></script>')
     return texto
 
 

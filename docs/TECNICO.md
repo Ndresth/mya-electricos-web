@@ -39,14 +39,15 @@ Botones «Cotizar» ──► wa.me/573018704924 con nombre, marca, referencia, 
 | `js/analitica.js` | Aviso de cookies y Google Analytics 4 (solo con permiso). |
 | `js/admin.js`, `js/fotos.js`, `js/excel.js` | Panel, preparación de fotos y Excel. |
 | `js/vendor/exceljs.min.js` | ExcelJS 4.4.0 (MIT). Solo se descarga cuando se usan los botones de Excel. |
-| `css/styles.css`, `css/admin.css` | Estilos. Colores en `:root` (`--navy`, `--azul`, `--azul-osc`, `--cian`, `--wa`). |
-| `fuentes/open-sans-latin.woff2` | Open Sans variable (licencia OFL), servida desde el propio sitio. |
+| `css/styles.css`, `css/admin.css` | Estilos. Colores, bordes, radios y sombras en `:root` (ver «Diseño»). `admin.css` reutiliza esas variables y las clases `.btn`, `.campo`, `.tarjeta` y `.cont`. |
+| `fuentes/manrope-latin.woff2` | Manrope variable, pesos 200–800, solo latín (24,5 KB, licencia OFL en `fuentes/OFL-Manrope.txt`), servida desde el propio sitio. `open-sans-latin.woff2` y `OFL.txt` quedan para `herramientas/tarjeta-qr.html` y `manual-pdf.py`. |
 | `img/prod/*.webp` | Fotos de productos: 175 del brochure y 533 de la tienda anterior (600 px). `img/prod/m/` tiene las miniaturas de 360 px que usan las tarjetas. Las claves `ref-…` y `generico-…` son fotos de referencia del tipo de producto (la ficha dice «Imagen de referencia»). `img/logo.webp` y `img/logo-blanco.webp` para el sitio; `img/logo.png` para Open Graph y datos estructurados. |
+| `img/vitrina/*.webp` | 26 fotos de producto recortadas a su contenido (369 KB) para el banner principal, las tarjetas de líneas destacadas y los banners del inicio. Se generan con `herramientas/recortar-vitrina.py`. |
 | `img/og-imagen.jpg`, `img/iconos/`, `manifest.webmanifest`, `favicon.svg`, `img/marca.svg` | Vista previa al compartir, iconos y manifiesto. |
 | `fichas/<referencia>.json` | Ficha técnica de cada producto (1.531; mediana 1,1 KB, máximo 4,8 KB; 2,2 MB en total). **Generadas** por `herramientas/importar-fichas.py`. |
 | `documentos/` | 42 fichas y catálogos de fabricantes (PDF e imágenes, 11,2 MB) que enlazan las fichas técnicas. El importador revisa que sean PDF o imágenes reales y que los PDF no tengan JavaScript ni acciones automáticas. |
 | `robots.txt`, `sitemap.xml` | Buscadores. `sitemap.xml` (generado por `importar-fichas.py`) lista 4 páginas y los 1.531 productos. `robots.txt` solo surte efecto en la raíz de un dominio propio. |
-| `herramientas/` | `sincronizar.py` (cabecera y pie), `importar-tienda.py` (catálogo inicial y fotos desde la tienda anterior; ver `docs/CATALOGO-PRECIOS.md`), `cambiar-dominio.py`, `qr.py`, `tarjeta-qr.html`, `manual-pdf.py` (genera `docs/Manual-panel-MA.pdf` desde `MANUAL-ADMIN.md`; requiere `pip install markdown` y Chrome). |
+| `herramientas/` | `sincronizar.py` (cabecera y pie), `recortar-vitrina.py` (fotos de `img/vitrina/`), `calibrar-fuente.py` (medidas de los respaldos de la fuente), `importar-tienda.py` (catálogo inicial y fotos desde la tienda anterior; ver `docs/CATALOGO-PRECIOS.md`), `cambiar-dominio.py`, `qr.py`, `tarjeta-qr.html`, `manual-pdf.py` (genera `docs/Manual-panel-MA.pdf` desde `MANUAL-ADMIN.md`; requiere `pip install markdown` y Chrome). |
 | `tests/` | Pruebas de extremo a extremo y de accesibilidad, y `servidor.js` (imita GitHub Pages, con gzip). |
 | `docs/` | Documentación, manual, material de lanzamiento (`docs/material/`). |
 | `netlify.toml` | Sin uso en GitHub Pages; se deja por si se publica en Netlify. |
@@ -61,7 +62,18 @@ Las páginas públicas tienen zonas marcadas:
 <!-- parcial:pie -->      …   <!-- /parcial:pie -->
 ```
 
-Para cambiar el menú, el pie o los scripts: editar `parciales/*.html` y ejecutar `python3 herramientas/sincronizar.py`. El script marca la página actual en el menú y en `index.html` deja los enlaces internos como `#contacto` (sin recargar).
+Para cambiar el menú, el pie o los scripts: editar `parciales/*.html` y ejecutar `python3 herramientas/sincronizar.py`. El script marca la página actual en el menú, en `index.html` deja los enlaces internos como `#contacto` (sin recargar) y en `index.html` y `productos.html` agrega `js/apodos.js` (nombres populares del buscador) después de `js/catalogo-productos.js`. No agregar scripts a mano en esas zonas: la siguiente sincronización los borra.
+
+## Diseño
+
+- **Variables** (`:root` en `css/styles.css`): `--navy` (color del logo), `--tinta` (títulos y fondos oscuros), `--azul`, `--azul-osc` (textos pequeños y enlaces en azul, contraste ≥ 5:1), `--cian`, `--cian-claro`, `--wa` (verde de WhatsApp oscurecido para que el texto blanco tenga contraste 4,9:1), `--texto`, `--texto-suave`, `--borde`, `--superficie`, `--radio` (16 px), `--sombra-sm`, `--sombra`, `--sombra-alta` y `--ancho` (1.280 px).
+- **Fotos de producto**: todas tienen fondo blanco. Se muestran sobre superficies claras con `mix-blend-mode: multiply`, que funde el blanco con el fondo sin recortarlas; sobre fondos oscuros van en placas blancas.
+- **Banner principal** (`.vitrina`): cada escena ubica 3 fotos de `img/vitrina/` con porcentajes (`.v-a`, `.v-b`, `.v-c`; ajustes por escena en `.e2` y `.e3`). La cifra de productos (`data-cuenta-linea`) la llena `app.js` con el conteo real de la línea. Para cambiar una foto: recortarla con `python3 herramientas/recortar-vitrina.py <clave>` y cambiar el `src` en `index.html`.
+- **Íconos**: SVG en línea; las flechas y el más/menos se dibujan con CSS (Manrope no trae «→» ni «✓»).
+
+### Fuente
+
+Manrope se precarga en `parciales/cabeza.html` y usa `font-display: swap`. Mientras llega, el texto se pinta con «Manrope Respaldo» (Arial o Liberation Sans; en Android, «Manrope Respaldo Roboto»), ajustada para que cada peso ocupe el mismo ancho medio y alto que Manrope: una cara regular para el texto (peso 500) y una negrita por cada peso (600, 700, 800). Sin esto, los títulos en negrita cambiaban de 2 a 3 líneas al llegar la fuente y la página saltaba. Si se cambia la fuente o los textos cambian mucho, recalcular con `python3 herramientas/calibrar-fuente.py` (instrucciones dentro del archivo) y comprobar con la fuente bloqueada que los bloques miden lo mismo.
 
 ## Modelo de datos
 
@@ -236,10 +248,14 @@ Actualización del 26 dic 2026 (versión del 25-dic de la tienda anterior, en el
 
 IVA, NIT y ficha técnica, 26 dic 2026 (servidor local que imita GitHub Pages): 92/92 pruebas correctas; axe sin problemas en las 16 revisiones (8 páginas × escritorio y celular, con los desplegables de la ficha abiertos); Lighthouse celular: inicio 99/100/100/100, catálogo 99/100/100/100, ficha de producto 90–91/100/100/100 con CLS 0 (antes 78 y CLS 0,27). Comparación con la tienda anterior en las mismas condiciones: su inicio 68 (7,7 MB) y su ficha 73 (3,5 MB), contra 369 KB y 380 KB aquí.
 
-Tres detalles de rendimiento que no conviene deshacer:
+Rediseño y correo, 26 dic 2026 (servidor local que imita GitHub Pages): 92/92 pruebas correctas; axe sin problemas en las 16 revisiones; Lighthouse celular: inicio 98/100/100/100 (541 KB), catálogo 100/100/100/100, ficha de producto 91–92/100/100/100, términos 100/100/100/100, todas con CLS 0. Con la fuente demorada 2,5 s: CLS 0 en el inicio y 0,0004 en la ficha (antes del ajuste de los respaldos, 0,018 y 0,063).
+
+Detalles de rendimiento que no conviene deshacer:
 
 - **`.resultados:not(.listo)`** (styles.css): el catálogo reserva el alto y oculta sus controles hasta que `app.js` lo pinta. Sin eso, el navegador a veces pinta el HTML vacío y luego todo salta (CLS 0,21).
 - **`.snap .pista`**: el ajuste por tarjetas de los carruseles (`scroll-snap`) se activa después del evento `load`. Si está desde el inicio, Chrome a veces deja de medir el LCP y Lighthouse marca «NO_LCP» (rendimiento 0).
+- **Respaldos de la fuente** (ver «Fuente»): si se quitan las caras negritas, el cambio de fuente vuelve a mover la página.
+- **`#cat-lista:empty`**: la lista de categorías no tiene relleno mientras está vacía; en celular `app.js` la oculta al cargar y, con relleno, el catálogo subía 16 px.
 - **Ficha sin saltos**: la foto de la ficha tiene alto fijo (`.ficha-img img`, 380 px; 240 px en celular) y la ficha técnica y los relacionados aparecen juntos cuando llega `fichas/<ref>.json`. Los nombres populares y las familias de opciones se calculan la primera vez que se busca o se abre una ficha (`prepararApodos()`, `familias()`), no al cargar cada página.
 
 Productos sin foto (`SIN_FOTO` en app.js y admin.js): recuadro con una cámara y «Foto no disponible» (en el panel, solo la cámara). No volver a un ícono genérico de «imagen»: los visitantes lo confunden con una foto que no cargó. En el orden del catálogo, `resultados()` pone dentro de cada subcategoría primero los productos con foto; los órdenes por nombre y por precio no se tocan.

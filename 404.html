@@ -13,12 +13,12 @@
   <title>Página no encontrada | M&amp;A Eléctricos e Ingeniería</title>
   <meta name="robots" content="noindex">
   <!-- parcial:cabeza -->
-  <meta name="theme-color" content="#25215f">
+  <meta name="theme-color" content="#17143f">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="img/iconos/icono-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="img/iconos/apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="preload" href="fuentes/open-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fuentes/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/styles.css">
   <!-- /parcial:cabeza -->
 </head>
@@ -27,18 +27,20 @@
 <!-- parcial:cabecera -->
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 <header class="cab">
+  <p class="franja-promo"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Productos certificados <b>RETIE</b></span><span class="fp-mas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg>Precios con IVA incluido</span><span class="fp-mas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v10H9l-5 4z"/></svg>Precios según cantidad</span><a data-wa="Hola, quiero solicitar una cotización." href="index.html#contacto" data-zona="franja">Cotizar ahora</a></p>
   <div class="cont cab-top">
     <a class="logo" href="index.html" aria-label="M&amp;A Eléctricos e Ingeniería, inicio"><img src="img/logo.webp" alt="M&amp;A Eléctricos e Ingeniería S.A.S." width="400" height="104"></a>
     <form class="buscador" action="productos.html" role="search">
       <label class="sr-only" for="q">Buscar productos</label>
+      <svg class="lupa" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg>
       <input id="q" name="q" type="search" placeholder="Buscar productos, marcas o referencias…" autocomplete="off">
-      <button type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg>Buscar</button>
+      <button type="submit">Buscar</button>
     </form>
-    <p class="llamar">Cotice ahora: <a data-wa="Hola, quiero solicitar una cotización." href="index.html#contacto" data-zona="cabecera">(301) 870 4924</a></p>
+    <p class="llamar"><a class="ico-wa" data-wa="Hola, quiero solicitar una cotización." href="index.html#contacto" data-zona="cabecera"><span class="llamar-t">Cotice por WhatsApp</span> <b>(301) 870 4924</b></a></p>
   </div>
   <div class="menu-barra">
     <div class="cont">
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-panel"><span class="rayas"></span>Menú principal<span class="flecha"></span></button>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-panel"><span class="rayas"></span><span class="t-escritorio">Categorías</span><span class="t-celular">Menú</span><span class="flecha"></span></button>
       <nav class="menu-links" aria-label="Principal">
         <a href="index.html" data-pagina="inicio">Inicio</a>
         <a href="productos.html" data-pagina="productos">Productos</a>
@@ -50,7 +52,6 @@
       <nav class="menu-panel" id="menu-panel" aria-label="Líneas de productos" hidden></nav>
     </div>
   </div>
-  <p class="franja-promo">Productos certificados <b>RETIE</b> · precios según cantidad <a data-wa="Hola, quiero solicitar una cotización." href="index.html#contacto" data-zona="franja">Cotizar ahora</a></p>
 </header>
 <!-- /parcial:cabecera -->
 
@@ -60,8 +61,9 @@
   <p>Puede que el enlace esté mal escrito o que la página ya no exista. Busque el producto en el catálogo o escríbanos y se lo conseguimos.</p>
   <form class="buscador" action="productos.html" role="search">
     <label class="sr-only" for="q404">Buscar productos</label>
+    <svg class="lupa" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg>
     <input id="q404" name="q" type="search" placeholder="¿Qué producto busca?" autocomplete="off">
-    <button type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg>Buscar</button>
+    <button type="submit">Buscar</button>
   </form>
   <div class="acciones-404">
     <a class="btn btn-cian" href="productos.html">Ver catálogo</a>
@@ -72,6 +74,16 @@
 
 <!-- parcial:pie -->
 <footer class="pie">
+  <div class="cont">
+    <div class="pie-cta">
+      <div>
+        <p class="sobretitulo">¿Tiene una lista de materiales?</p>
+        <h2>Cotice su proyecto completo en un solo mensaje</h2>
+        <p>Envíenos los productos y las cantidades; le respondemos con precio y disponibilidad.</p>
+      </div>
+      <a class="btn btn-wa btn-grande ico-wa" data-wa="Hola, quiero cotizar la siguiente lista de materiales: " href="index.html#contacto" data-zona="pie-cta">Enviar mi lista</a>
+    </div>
+  </div>
   <div class="cont pie-cols">
     <div class="marca">
       <img src="img/logo-blanco.webp" alt="M&amp;A Eléctricos e Ingeniería S.A.S." width="420" height="109" loading="lazy">
@@ -90,7 +102,7 @@
         <li><a href="index.html#contacto">Contacto</a></li>
       </ul>
     </details>
-    <details open>
+    <details open class="pie-lineas">
       <summary>Líneas de productos</summary>
       <ul id="pie-lineas"></ul>
     </details>
@@ -99,17 +111,21 @@
       <ul>
         <li><a href="privacidad.html">Tratamiento de datos personales</a></li>
         <li><a href="terminos.html">Términos y condiciones</a></li>
+        <li><a href="terminos.html#pqr">Peticiones, quejas y reclamos</a></li>
         <li><button class="enlace-pie" type="button" data-cookies>Preferencias de cookies</button></li>
         <li><a href="admin.html" rel="nofollow">Administración</a></li>
       </ul>
     </details>
+    <div class="pie-contacto">
+      <h2>Contáctenos</h2>
+      <p class="pie-sub">Cotizaciones y atención al cliente</p>
+      <ul>
+        <li><span class="pie-ico ico-wa" aria-hidden="true"></span><span><small>WhatsApp</small><a data-wa="Hola, quiero solicitar una cotización." href="index.html#contacto" data-zona="pie">(301) 870 4924</a></span></li>
+        <li data-empresa-fila="correo"><span class="pie-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 6h17v12h-17z"/><path d="M4 7l8 6 8-6"/></svg></span><span><small>Correo</small><a data-empresa="correo" href="mailto:electricoseingenierias@hotmail.com">electricoseingenierias@hotmail.com</a></span></li>
+      </ul>
+    </div>
   </div>
-  <div class="pie-contacto">
-    <h2>Contáctenos</h2>
-    <p class="pie-sub">Cotizaciones y atención al cliente</p>
-    <p>WhatsApp: <a data-wa="Hola, quiero solicitar una cotización." href="index.html#contacto" data-zona="pie">(301) 870 4924</a></p>
-  </div>
-  <p class="pie-legal">© <span id="anio">2026</span> <span data-empresa="razonSocial">Eléctricos e Ingeniería M&amp;A S.A.S.</span> Todos los derechos reservados.</p>
+  <p class="pie-legal"><span>© <span id="anio">2026</span> <span data-empresa="razonSocial">Eléctricos e Ingeniería M&amp;A S.A.S.</span> Todos los derechos reservados.</span></p>
 </footer>
 
 <aside class="flotantes" aria-label="Accesos rápidos">
@@ -119,7 +135,6 @@
 
 <script src="js/catalogo.js"></script>
 <script src="js/catalogo-productos.js"></script>
-<script src="js/apodos.js"></script>
 <script src="js/firebase-config.js"></script>
 <script src="js/datos.js"></script>
 <script src="js/analitica.js"></script>

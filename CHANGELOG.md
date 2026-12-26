@@ -2,6 +2,21 @@
 
 Formato: fecha, qué cambió para el visitante o para la empresa.
 
+## 2026-12-26 (rediseño y correo)
+**Sitio**
+- **Correo de la empresa** publicado (confirmado por el cliente): `electricoseingenierias@hotmail.com`, en el pie, el contacto del inicio, los términos, la política de datos y los datos estructurados. El formulario de PQR ahora también se puede enviar por correo (abre el programa de correo con el mensaje listo). Se cambia en `js/catalogo.js` (`correo`).
+- **Rediseño completo**, con la misma estructura de secciones:
+  - Tipografía **Manrope** (24,5 KB; Open Sans pesaba 48,2 KB) con respaldos calibrados (Arial y Roboto, uno por peso): si la fuente tarda, el texto ocupa lo mismo y nada salta al cambiar (CLS 0 aun con la fuente demorada 2,5 s).
+  - Cabecera: franja con «Productos certificados RETIE», «Precios con IVA incluido» y «Precios según cantidad»; buscador con lupa; WhatsApp a la vista. En celular mide 151 px (antes 250) y el banner empieza 100 px más arriba.
+  - Banner principal: tres escenas con productos reales recortados (26 fotos en `img/vitrina/`, 369 KB) y el número de productos de cada línea, tomado del catálogo.
+  - Inicio: tarjetas de líneas destacadas con fotos, banners, destacados con botones «Cotizar» y «Ver», líneas con su número de productos, marcas por línea, servicios, ventajas con íconos, preguntas frecuentes y contacto con el correo.
+  - Pie con invitación a enviar la lista de materiales, contacto con íconos y enlace a PQR. El botón flotante de WhatsApp muestra una burbuja y late 3 veces (no anima si el sistema pide reducir el movimiento).
+  - Menú de categorías y lista del catálogo con el número de productos de cada línea y subcategoría.
+  - Tarjetas del catálogo con la marca arriba; ficha con muestras de color en las opciones, enlace a todos los productos de la marca y un recuadro con IVA incluido, RETIE, garantía legal y derecho de retracto.
+- Arreglos: el buscador había perdido los nombres populares (`js/apodos.js`) al sincronizar la cabecera; ahora `herramientas/sincronizar.py` lo agrega solo en inicio y productos. La página 404 ya no se desborda en celular. La lista de categorías vacía ya no empuja el catálogo al cargar.
+- Política de datos vigente desde el 26 de diciembre de 2026 (agrega el correo como canal).
+- 92/92 pruebas, axe sin problemas en 16 revisiones; Lighthouse celular: inicio 98, catálogo 100, ficha 91–92, términos 100, con CLS 0 en todas y 100 en accesibilidad, buenas prácticas y SEO. Peso del inicio: 541 KB (la tienda anterior, 7,7 MB).
+
 ## 2026-12-26 (IVA, NIT y ficha técnica)
 **Sitio**
 - Precios con **IVA incluido**: el aviso dice «Precios de lista en pesos colombianos con IVA incluido, sujetos a confirmación al cotizar» y los datos estructurados de cada producto lo indican.

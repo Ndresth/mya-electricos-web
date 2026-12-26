@@ -104,7 +104,7 @@ Ya corregido en la versión del 25-dic: la ventana 01130 (ahora en Ferretería �
 
 | Qué | Por qué no |
 |---|---|
-| Correo de la empresa | No se publica hasta que el cliente confirme cuál usar. Razón social y NIT ya se publicaron (26 dic 2026, en `js/catalogo.js`). El cliente decidió no publicar dirección. |
+| Correo de facturación electrónica | No se publicó: falta que el cliente lo confirme. El correo principal (`electricoseingenierias@hotmail.com`), la razón social y el NIT ya se publicaron (26 dic 2026, en `js/catalogo.js`). El cliente decidió no publicar dirección. |
 | Fichas técnicas (1.531), textos «para qué sirve», sinónimos de búsqueda (96 reglas), agrupación de variantes y 4 PDF de Leviton | Funciones nuevas; se pueden traer si el cliente las quiere. |
 | Carrito, cotización en línea, 7 idiomas, escáner con cámara | Fuera del alcance acordado: el sitio cotiza por WhatsApp. |
 

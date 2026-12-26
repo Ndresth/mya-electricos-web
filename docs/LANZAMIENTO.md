@@ -10,6 +10,7 @@ Los puntos técnicos marcados se verificaron el 20 de diciembre de 2026 con `tes
 - [ ] Datos señalados en `docs/CATALOGO-PRECIOS.md` revisados (unidades de cables, categorías, marcas).
 - [x] IVA: precios con IVA incluido (`js/catalogo.js` → `avisoPrecio`, 26 dic 2026).
 - [x] NIT y razón social en `js/catalogo.js` → `empresa` (26 dic 2026; confirmar contra el RUT).
+- [x] Correo de la empresa en `js/catalogo.js` → `empresa.correo` (26 dic 2026, confirmado por el cliente).
 - [ ] Horario y redes en `js/catalogo.js` → `empresa`.
 - [ ] Servicios de ingeniería en `js/catalogo.js` → `servicios`.
 - [ ] Política de datos y términos revisados por un abogado.
