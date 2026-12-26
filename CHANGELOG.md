@@ -2,6 +2,18 @@
 
 Formato: fecha, qué cambió para el visitante o para la empresa.
 
+## 2026-12-26 (IVA, NIT y ficha técnica)
+**Sitio**
+- Precios con **IVA incluido**: el aviso dice «Precios de lista en pesos colombianos con IVA incluido, sujetos a confirmación al cotizar» y los datos estructurados de cada producto lo indican.
+- Razón social **Eléctricos e Ingeniería M&A S.A.S.** y **NIT 901.751.650-8** en el pie, los términos, la política de datos y los datos estructurados del inicio. Ambos vienen de la tienda anterior; se cambian en `js/catalogo.js`.
+- **Ficha técnica** en los 1.531 productos: descripción, características (478 con datos del fabricante, 477 de ellas con la fuente citada; 1.053 con los datos tomados del nombre, y así lo dicen), usos, instalación, contenido del empaque, notas y 328 productos con documentos del fabricante (42 PDF e imágenes servidos desde el sitio). Cada ficha pesa en promedio 1,4 KB (máximo 4,8 KB) y se descarga solo al abrir el producto; la tienda anterior cargaba las 1.531 juntas (1,9 MB).
+- **Opciones del producto**: la ficha muestra los demás calibres, colores, potencias, capacidades, tensiones o medidas de la misma familia, con su precio; al elegir uno se abre ese artículo sin recargar.
+- **Buscador**: entiende 260 nombres populares en 94 reglas (taco → breakers, rabo de rata → fusibles de expulsión, roseta → portalámparas…), plurales («breakers», «luces») y, si ningún producto tiene todas las palabras, muestra los más parecidos en lugar de «sin resultados».
+- Cada producto tiene su título, descripción y enlace canónico mientras la ficha está abierta (pestaña, compartir, Google). `sitemap.xml` lista los 1.531 productos.
+- Lupa al pasar el mouse por la foto de la ficha (computador). Foto en recuadro fijo: la ficha ya no salta al cargar (CLS 0,27 → 0).
+- **Términos** ampliados: índice, garantía legal (Ley 1480 de 2011), derecho de retracto, seguridad e instalación (RETIE) y un **formulario de PQR** que arma el mensaje y lo envía por WhatsApp (no guarda datos). La política de datos menciona el formulario.
+- 92 pruebas automáticas (antes 76); axe sin problemas en 16 revisiones; Lighthouse celular: ficha de producto 90–91 (antes 78), inicio 99, catálogo 99.
+
 ## 2026-12-26 (actualización de la tienda anterior)
 **Sitio**
 - Catálogo actualizado con la versión del 25-dic de la tienda anterior. Los precios no cambiaron.

@@ -8,8 +8,9 @@ Los puntos técnicos marcados se verificaron el 20 de diciembre de 2026 con `tes
 - [x] Precios cargados: 1.531 productos de la lista de la tienda anterior (20 dic 2026).
 - [ ] Catálogo guardado en línea desde el panel (botón «Guardar catálogo en línea»; el aviso del panel desaparece).
 - [ ] Datos señalados en `docs/CATALOGO-PRECIOS.md` revisados (unidades de cables, categorías, marcas).
-- [ ] IVA confirmado por el contador (texto en `js/catalogo.js` → `avisoPrecio`).
-- [ ] NIT, razón social, domicilio, horario y redes en `js/catalogo.js` → `empresa`.
+- [x] IVA: precios con IVA incluido (`js/catalogo.js` → `avisoPrecio`, 26 dic 2026).
+- [x] NIT y razón social en `js/catalogo.js` → `empresa` (26 dic 2026; confirmar contra el RUT).
+- [ ] Horario y redes en `js/catalogo.js` → `empresa`.
 - [ ] Servicios de ingeniería en `js/catalogo.js` → `servicios`.
 - [ ] Política de datos y términos revisados por un abogado.
 - [ ] Fotos de los productos principales subidas.

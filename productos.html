@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Productos | M&amp;A Eléctricos e Ingeniería</title>
   <meta name="description" content="Catálogo de materiales eléctricos con precios: cables, breakers, tableros, tubería, transformadores, medidores e iluminación LED. Cotice por WhatsApp.">
-  <link rel="canonical" href="https://ndresth.github.io/mya-electricos-web/productos.html">
+  <!-- Sin enlace canónico escrito: lo pone js/app.js (el del catálogo o el del producto abierto), porque Google pide no cambiar uno que ya trae el HTML. -->
   <meta property="og:site_name" content="M&amp;A Eléctricos e Ingeniería">
   <meta property="og:url" content="https://ndresth.github.io/mya-electricos-web/productos.html">
   <meta property="og:title" content="Catálogo de productos | M&amp;A Eléctricos e Ingeniería">
@@ -108,13 +108,14 @@
 <dialog class="ficha" id="ficha" aria-labelledby="ficha-nombre" data-zona="ficha">
   <button class="ficha-cerrar" id="ficha-cerrar" type="button" aria-label="Cerrar">&times;</button>
   <div class="ficha-cont">
-    <div class="ficha-img"><span class="agotado" id="ficha-agotado" hidden>Agotado</span><img id="ficha-img" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><span class="foto-ref" id="ficha-foto-ref" hidden>Imagen de referencia</span></div>
+    <div class="ficha-img"><span class="agotado" id="ficha-agotado" hidden>Agotado</span><img id="ficha-img" alt="" width="600" height="600" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><span class="foto-ref" id="ficha-foto-ref" hidden>Imagen de referencia</span></div>
     <div class="ficha-datos">
       <p class="ficha-cat" id="ficha-cat"></p>
       <h2 id="ficha-nombre"></h2>
       <dl class="ficha-tabla" id="ficha-tabla"></dl>
       <p id="ficha-precio" class="precio"></p>
       <p class="aviso-precio" id="ficha-aviso"></p>
+      <div class="ficha-var" id="ficha-var" hidden></div>
       <p class="ficha-desc" id="ficha-desc" hidden></p>
       <div class="ficha-acc">
         <a class="btn btn-wa ico-wa" id="ficha-wa" target="_blank" rel="noopener" href="#"><span>Cotizar por WhatsApp</span></a>
@@ -123,6 +124,7 @@
       <p class="ficha-copiado" id="ficha-copiado" role="status"></p>
     </div>
   </div>
+  <div class="ficha-info" id="ficha-info" hidden></div>
   <section class="ficha-rel" id="ficha-rel" aria-labelledby="ficha-rel-t" hidden>
     <h3 id="ficha-rel-t">Otros productos de esta categoría</h3>
     <ul id="ficha-rel-lista"></ul>
@@ -135,7 +137,7 @@
     <div class="marca">
       <img src="img/logo-blanco.webp" alt="M&amp;A Eléctricos e Ingeniería S.A.S." width="420" height="109" loading="lazy">
       <p>Materiales eléctricos, iluminación y servicios de ingeniería con productos certificados RETIE.</p>
-      <dl class="pie-empresa" id="pie-empresa" hidden></dl>
+      <dl class="pie-empresa" id="pie-empresa"><div><dt>NIT</dt><dd>901.751.650-8</dd></div></dl>
       <ul class="pie-redes" id="pie-redes" hidden></ul>
     </div>
     <details open>
@@ -168,7 +170,7 @@
     <p class="pie-sub">Cotizaciones y atención al cliente</p>
     <p>WhatsApp: <a data-wa="Hola, quiero solicitar una cotización." href="index.html#contacto" data-zona="pie">(301) 870 4924</a></p>
   </div>
-  <p class="pie-legal">© <span id="anio">2026</span> M&amp;A Eléctricos e Ingeniería S.A.S. Todos los derechos reservados.</p>
+  <p class="pie-legal">© <span id="anio">2026</span> <span data-empresa="razonSocial">Eléctricos e Ingeniería M&amp;A S.A.S.</span> Todos los derechos reservados.</p>
 </footer>
 
 <aside class="flotantes" aria-label="Accesos rápidos">
@@ -178,6 +180,7 @@
 
 <script src="js/catalogo.js"></script>
 <script src="js/catalogo-productos.js"></script>
+<script src="js/apodos.js"></script>
 <script src="js/firebase-config.js"></script>
 <script src="js/datos.js"></script>
 <script src="js/analitica.js"></script>

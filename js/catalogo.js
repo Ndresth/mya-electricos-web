@@ -15,13 +15,14 @@ window.MYA = {
     whatsapp: '573018704924',
     whatsappVisible: '(301) 870 4924',
     correo: 'electricoseingenierias@hotmail.com',
-    /* Aviso que acompaña los precios (lista L1 del sistema S.I.C). Cuando el contador confirme si incluyen IVA,
-       agregarlo aquí, p. ej.: 'Precios de lista en pesos colombianos, IVA incluido. Sujetos a confirmación al cotizar.' */
-    avisoPrecio: 'Precios de lista en pesos colombianos, sujetos a confirmación al cotizar.',
+    /* Aviso que acompaña los precios (lista L1 del sistema S.I.C). IVA incluido: aprobado el 26-dic-2026. */
+    avisoPrecio: 'Precios de lista en pesos colombianos con IVA incluido, sujetos a confirmación al cotizar.',
+    ivaIncluido: true,                                    // los datos estructurados de producto lo declaran (valueAddedTaxIncluded)
 
-    /* Datos pendientes de la empresa: se muestran en el pie, en contacto y en las páginas legales solo cuando tienen valor. */
-    razonSocial: 'M&A Eléctricos e Ingeniería S.A.S.',   // confirmar la razón social exacta del RUT
-    nit: '',                                              // ej.: '900.123.456-7'
+    /* Datos legales: se muestran en el pie, en contacto y en las páginas legales solo cuando tienen valor.
+       Razón social y NIT como los publica la tienda anterior; aprobados el 26-dic-2026. */
+    razonSocial: 'Eléctricos e Ingeniería M&A S.A.S.',
+    nit: '901.751.650-8',
     domicilio: '',                                        // ciudad del domicilio principal, para la política de datos
     correoDatos: '',                                      // correo para solicitudes sobre datos personales (opcional)
     horario: '',                                          // ej.: 'Lunes a viernes de 7:30 a. m. a 5:30 p. m. · Sábados de 8:00 a. m. a 12:00 m.'

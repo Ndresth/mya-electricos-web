@@ -35,7 +35,7 @@ Sin Node: `python3 -m http.server 8000` y abrir `http://localhost:8000` (la pág
 
 ```bash
 npm install                 # una vez: Playwright y axe-core
-npm run probar              # 76 comprobaciones del sitio y del panel (modo demostración + lectura real de Firebase)
+npm run probar              # 92 comprobaciones del sitio y del panel (modo demostración + lectura real de Firebase)
 npm run accesibilidad       # WCAG 2.2 AA con axe en escritorio y celular
 ```
 
@@ -48,6 +48,7 @@ npm run accesibilidad       # WCAG 2.2 AA con axe en escritorio y celular
 | `python3 herramientas/qr.py [dirección]` | Regenera el QR (PNG y SVG) de `docs/material/`. Requiere `pip install qrcode pillow`. |
 | `herramientas/tarjeta-qr.html` | Tarjeta de mostrador; se imprime a PDF de 10 × 15 cm. |
 | `python3 herramientas/importar-tienda.py <carpeta de tienda-mya>` | Regenera el catálogo inicial (`js/catalogo-productos.js`) y copia las fotos desde la tienda anterior. Ver `docs/CATALOGO-PRECIOS.md`. Requiere `pip install pillow`. |
+| `python3 -I herramientas/importar-fichas.py <carpeta de tienda-mya>` | Regenera las fichas técnicas (`fichas/`), los documentos del fabricante (`documentos/`), los nombres populares del buscador (`js/apodos.js`) y `sitemap.xml`. Lee los datos sin ejecutar código de la tienda anterior. |
 | `python3 herramientas/manual-pdf.py` | Genera `docs/Manual-panel-MA.pdf` desde `docs/MANUAL-ADMIN.md`, con portada, índice y capturas. Requiere `pip install markdown` y Chrome, Chromium o Edge. |
 
 ## Publicar

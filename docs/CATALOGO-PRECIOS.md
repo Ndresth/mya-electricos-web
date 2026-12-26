@@ -36,7 +36,7 @@ categorías. Los **precios no cambiaron** (los mismos 1.531 códigos y valores d
 | Ventilación | 8 | 2 |
 
 - El **código** de la lista es la referencia del producto (columna «Referencia» del Excel; se conserva el cero inicial) y su dirección es `productos.html?p=p<código>`.
-- El aviso de precios dice: «Precios de lista en pesos colombianos, sujetos a confirmación al cotizar». **Falta que el contador confirme si la lista L1 incluye IVA**; cuando lo haga, se cambia el texto en `js/catalogo.js` → `avisoPrecio`. La tienda anterior dice «IVA incluido» desde el 23-dic, pero no consta que el cliente lo haya confirmado.
+- El aviso de precios dice: «Precios de lista en pesos colombianos con IVA incluido, sujetos a confirmación al cotizar» (aprobado el 26 dic 2026, como lo mostraba la tienda anterior). Los precios que se escriban en el panel deben ser con IVA.
 
 ## Cómo queda en línea
 
@@ -104,8 +104,7 @@ Ya corregido en la versión del 25-dic: la ventana 01130 (ahora en Ferretería �
 
 | Qué | Por qué no |
 |---|---|
-| Datos legales de la empresa (razón social, NIT, correo) | Hay que confirmarlos con el cliente; en el sitio se ponen en el panel → datos legales. El cliente decidió no publicar dirección. |
-| «IVA incluido» en el aviso de precios | Lo debe confirmar el cliente o su contador (ver arriba). |
+| Correo de la empresa | No se publica hasta que el cliente confirme cuál usar. Razón social y NIT ya se publicaron (26 dic 2026, en `js/catalogo.js`). El cliente decidió no publicar dirección. |
 | Fichas técnicas (1.531), textos «para qué sirve», sinónimos de búsqueda (96 reglas), agrupación de variantes y 4 PDF de Leviton | Funciones nuevas; se pueden traer si el cliente las quiere. |
 | Carrito, cotización en línea, 7 idiomas, escáner con cámara | Fuera del alcance acordado: el sitio cotiza por WhatsApp. |
 

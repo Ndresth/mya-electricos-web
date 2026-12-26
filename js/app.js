@@ -33,6 +33,89 @@
     '<g fill="none" stroke="#9aa1b1" stroke-width="4" stroke-linejoin="round"><path d="M54 50h12l6-9h16l6 9h12a6 6 0 0 1 6 6v30a6 6 0 0 1-6 6H54a6 6 0 0 1-6-6V56a6 6 0 0 1 6-6z"/><circle cx="80" cy="71" r="11"/></g>' +
     '<text x="80" y="122" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="14" font-weight="600" fill="#5a6072">Foto no disponible</text></svg>');
 
+  /* Nombres populares (js/apodos.js): «taco» encuentra los breakers. Solo amplían la búsqueda, no se muestran. */
+  function apodosDe(p) {
+    var reglas = MYA.apodos || [], s = norm(p.grupo + ' | ' + p.nombre), out = [];
+    for (var i = 0; i < reglas.length; i++) if (reglas[i][0].test(s)) out.push(reglas[i][1]);
+    return out.join(' ');
+  }
+
+  /* Variantes: del nombre se separan las características (calibre, color, medida, potencia…). Lo que queda
+     (tipo de artículo y marca) es la familia; los artículos de una familia se ofrecen como opciones en la ficha. */
+  var ATRIBUTOS = [
+    ['Calibre', /#\s?\d{1,2}(?:\/0)?\b|\b[1-4]\/0\b(?!\s?")|\b\d{1,2}\s?awg\b|\bawg\s?#?\d{1,2}\b/g],
+    ['Luz', /\b\d{4}\s?k\b|\bluz (?:calida|fria|blanca|dia|neutra|amarilla)\b/g],
+    ['Potencia', /\b\d+(?:[.,]\d+)?\s?(?:w|watts?)\b/g],
+    ['Capacidad', /\b\d+(?:[.,]\d+)?\s?(?:uf|mfd)\b/g],
+    ['Tensión', /\b\d+(?:-\d+)?\s?v(?:ac|dc)?\b|\b\d+(?:[.,]\d+)?\s?kv\b/g],
+    ['Corriente', /\b\d+(?:[.,]\d+)?\s?(?:amps?|a)\b/g],
+    ['Medida', /\b\d+(?:[.,]\d+)?\s?x\s?\d+(?:[.,]\d+|\/\d+)?(?:\s?x\s?\d+(?:[.,]\d+)?)?(?:\s?(?:mm|cm|mts?|m)\b|\s?")?|\b\d+(?:\s?-\s?|\s)\d\/\d{1,2}\s?"?|\b\d\/\d{1,2}\s?"?|\b\d+(?:[.,]\d+)?\s?(?:"|pulg(?:adas)?\b|mm\b|cm\b|mts?\b|metros?\b)/g],
+    ['Color', /\b(?:azul|roj[oa]|negr[oa]|blanc[oa]|verde|amarill[oa]|gris|naranja|marron|cafe|morad[oa]|violeta|rosad[oa]|transparente|dorad[oa]|platead[oa]|beige|crema|marfil|grafito|rgb|multicolor)\b/g]
+  ];
+  /* Minúsculas y sin tildes, con la misma longitud que el original (para recortar el texto original) */
+  function plano(s) {
+    return String(s || '').replace(/[^\u0000-\u007f]/g, function (c) { return c.normalize('NFD').charAt(0); }).toLowerCase();
+  }
+  function variante(nombre) {
+    var orig = String(nombre || ''), s = plano(orig), atr = {}, ver = {};
+    ATRIBUTOS.forEach(function (a) {
+      var claves = [], textos = [];
+      s = s.replace(a[1], function (m, i) {
+        claves.push(m.replace(/(\d)\s+(?=\d\/)/g, '$1-').replace(/\s+/g, ''));
+        textos.push(orig.substr(i, m.length).trim());
+        return new Array(m.length + 1).join(' ');
+      });
+      if (claves.length) { atr[a[0]] = claves.join(' '); ver[a[0]] = textos.join(' '); }
+    });
+    var familia = s.replace(/\b(de|x|con|para|y|por|amps?|a)\b/g, ' ').replace(/[^a-z0-9/]+/g, ' ').replace(/(^| )\/+(?= |$)/g, ' ').trim();
+    return { familia: familia, atr: atr, ver: ver };
+  }
+  /* Texto de cada opción: unidades uniformes («8AMP» y «8 amp» → «8 A») y colores con mayúscula inicial */
+  function etiquetaValor(clase, clave, texto) {
+    if (!clave) return 'Sin indicar';
+    var t = String(texto || clave).replace(/\s+/g, ' ').trim(), m;
+    if (clase === 'Color' || clase === 'Luz' && !/\d/.test(t)) { t = t.toLowerCase(); return t === 'rgb' ? 'RGB' : t.charAt(0).toUpperCase() + t.slice(1); }
+    if (clase === 'Calibre') return t.replace(/#\s+/, '#').replace(/(\d)\s?awg/i, '$1 AWG');
+    m = clave.match(/^([\d.,]+(?:-[\d.,]+)?)(amps?|a|w|watts?|k|vac|vdc|v|kv|uf|mfd)$/);
+    if (m) return m[1] + ' ' + { amp: 'A', amps: 'A', a: 'A', w: 'W', watt: 'W', watts: 'W', k: 'K', v: 'V', vac: 'V AC', vdc: 'V DC', kv: 'kV', uf: 'µF', mfd: 'µF' }[m[2]];
+    return t;
+  }
+  /* Características que hacen falta para distinguir los artículos de una familia: primero las que todos
+     tienen escritas y las que más separan; se omiten las que no agregan nada. */
+  function clasesFamilia(fam) {
+    var distintos = function (clases) {
+      var vistos = {};
+      fam.forEach(function (it) { vistos[clases.map(function (c) { return it.atr[c] || ''; }).join('|')] = 1; });
+      return Object.keys(vistos).length;
+    };
+    var vacios = function (c) { return fam.filter(function (it) { return !it.atr[c]; }).length; };
+    var cand = ATRIBUTOS.map(function (a) { return a[0]; }).filter(function (c) { return distintos([c]) > 1; });
+    cand.sort(function (a, b) { return vacios(a) - vacios(b) || distintos([b]) - distintos([a]); });
+    var elegidas = [];
+    cand.forEach(function (c) { if (distintos(elegidas.concat(c)) > distintos(elegidas)) elegidas.push(c); });
+    return ATRIBUTOS.map(function (a) { return a[0]; }).filter(function (c) { return elegidas.indexOf(c) !== -1; });
+  }
+  /* Orden natural de los valores: 1/2 < 3/4 < 1 < 1-1/4; en calibres, del más delgado al más grueso */
+  function numeros(v) {
+    return (v.match(/\d+[-\s]\d\/\d+|\d+\/\d+|\d+(?:[.,]\d+)?/g) || []).map(function (x) {
+      var m = x.match(/^(\d+)[-\s](\d)\/(\d+)$/);
+      if (m) return +m[1] + m[2] / m[3];
+      m = x.match(/^(\d+)\/(\d+)$/);
+      return m ? m[1] / m[2] : parseFloat(x.replace(',', '.'));
+    });
+  }
+  function compararValor(clase, a, b) {
+    if (clase === 'Color') return a.localeCompare(b, 'es');
+    var na = numeros(a), nb = numeros(b);
+    if (clase === 'Calibre') {
+      var ca = /\/0/.test(a) ? 100 + na[0] : -na[0], cb = /\/0/.test(b) ? 100 + nb[0] : -nb[0];
+      return ca - cb;
+    }
+    for (var i = 0; i < Math.max(na.length, nb.length); i++) {
+      if ((na[i] || 0) !== (nb[i] || 0)) return (na[i] || 0) - (nb[i] || 0);
+    }
+    return a.localeCompare(b, 'es');
+  }
   /* ================= Estado de los datos ================= */
   var CAT = D ? D.enCache() : { productos: [], lineas: MYA.lineas, destacados: [], actualizado: 0, origen: 'semilla' };
   var IDX = indexar(CAT);
@@ -63,29 +146,78 @@
     });
     var porId = {};
     visibles.forEach(function (it) { porId[it.p.id] = it; });
-    return { info: info, lineas: lineas, visibles: visibles, porId: porId, porLinea: porLinea };
+    return { info: info, lineas: lineas, visibles: visibles, porId: porId, porLinea: porLinea, familias: null, conApodos: false };
   }
+  /* Apodos y familias se calculan la primera vez que se necesitan (al buscar o al abrir una ficha),
+     no al cargar cada página: así el inicio no paga ese trabajo. */
+  function prepararApodos() {
+    if (IDX.conApodos) return;
+    IDX.visibles.forEach(function (it) { var a = apodosDe(it.p); if (a) it.texto += ' ' + norm(a); });
+    IDX.conApodos = true;
+  }
+  function familias() {
+    if (!IDX.familias) {
+      IDX.familias = {};
+      IDX.visibles.forEach(function (it) {
+        var v = variante(it.p.nombre);
+        it.fam = v.familia; it.atr = v.atr; it.ver = v.ver;
+        (IDX.familias[v.familia] = IDX.familias[v.familia] || []).push(it);
+      });
+    }
+    return IDX.familias;
+  }
+
   function linea(id) { return IDX.lineas.filter(function (l) { return l.id === id; })[0]; }
   function hayPrecios() { return IDX.visibles.some(function (it) { return it.p.precio !== null; }); }
 
-  /* Búsqueda por palabras: todas deben aparecer; el puntaje ordena por relevancia */
+  /* Búsqueda por palabras: todas deben aparecer; el puntaje ordena por relevancia. Acepta plurales
+     («breakers», «luces») y nombres populares. Si ningún producto tiene todas las palabras, devuelve los que
+     tienen más (al menos la mitad) y marca el resultado como «parcial». */
+  var VACIAS = { de: 1, del: 1, la: 1, el: 1, los: 1, las: 1, para: 1, con: 1, por: 1, un: 1, una: 1, y: 1, en: 1 };
+  function formas(t) {
+    var f = [t];
+    if (t.length > 4 && /ces$/.test(t)) f.push(t.slice(0, -3) + 'z');
+    if (t.length > 4 && /es$/.test(t)) f.push(t.slice(0, -2));
+    if (t.length > 3 && /s$/.test(t)) f.push(t.slice(0, -1));
+    return f;
+  }
+  function puntosTermino(it, nombre, marcaRef, t) {
+    var f = formas(t), mejor = 0;
+    for (var k = 0; k < f.length && mejor < 5; k++) {
+      var x = f[k], i = nombre.indexOf(x);
+      var pt = i === 0 ? 5 : i !== -1 ? 3 : marcaRef.indexOf(x) !== -1 ? 3 : it.texto.indexOf(x) !== -1 ? 2 : it.inf.base.indexOf(x) !== -1 ? 1 : 0;
+      if (pt > mejor) mejor = pt;
+    }
+    return mejor;
+  }
   function buscar(texto, lista) {
-    var terminos = norm(texto).split(/\s+/).filter(Boolean);
+    var todos = norm(texto).split(/\s+/).filter(Boolean);
+    var terminos = todos.filter(function (t) { return !VACIAS[t]; });
+    if (!terminos.length) terminos = todos;
     if (!terminos.length) return lista.map(function (it) { return { it: it, puntos: 0 }; });
-    var out = [];
+    prepararApodos();
+    var out = [], candidatos = [], cuantos = terminos.map(function () { return 0; }), maximo = 0;
     lista.forEach(function (it) {
-      var nombre = norm(it.p.nombre), marcaRef = norm(it.p.marca + ' ' + it.p.referencia), puntos = 0;
+      var nombre = norm(it.p.nombre), marcaRef = norm(it.p.marca + ' ' + it.p.referencia), puntos = 0, cumple = 0, pts = [];
       for (var i = 0; i < terminos.length; i++) {
-        var t = terminos[i];
-        if (nombre.indexOf(t) !== -1) puntos += nombre.indexOf(t) === 0 ? 5 : 3;
-        else if (marcaRef.indexOf(t) !== -1) puntos += 3;
-        else if (it.texto.indexOf(t) !== -1) puntos += 2;
-        else if (it.inf.base.indexOf(t) !== -1) puntos += 1;
-        else return;
+        var pt = puntosTermino(it, nombre, marcaRef, terminos[i]);
+        pts.push(pt);
+        if (pt) { puntos += pt; cumple++; cuantos[i]++; }
       }
-      out.push({ it: it, puntos: puntos });
+      if (cumple === terminos.length) out.push({ it: it, puntos: puntos });
+      else if (!out.length && cumple && terminos.length > 1) {
+        candidatos.push({ it: it, pts: pts, cumple: cumple });
+        if (cumple > maximo) maximo = cumple;
+      }
     });
-    return out;
+    if (out.length || maximo * 2 < terminos.length) return out;
+    /* Parecidos: los que cumplen más palabras; primero los que tienen las palabras menos comunes */
+    var peso = cuantos.map(function (n) { return Math.log(1 + lista.length / (n || 1)); });
+    var parecidos = candidatos.filter(function (c) { return c.cumple === maximo; }).map(function (c) {
+      return { it: c.it, puntos: c.pts.reduce(function (s, x, i) { return s + x * peso[i]; }, 0) };
+    });
+    parecidos.parcial = true;
+    return parecidos;
   }
 
   /* ================= Fotos ================= */
@@ -93,7 +225,8 @@
   function imgHtml(ref, tam, alt, clase) {
     var src = D ? D.urlFotoSync(ref, tam) : null;
     var pend = !src && ref && ref.indexOf('fs:') === 0;
-    return '<img' + (clase ? ' class="' + clase + '"' : '') + ' src="' + esc(src || SIN_FOTO) + '"' +
+    var dim = tam === 'grande' ? '' : ' width="360" height="360"';   /* las grandes van en el carrusel del inicio: sin tamaño para no pedirlas antes de tiempo */
+    return '<img' + (clase ? ' class="' + clase + '"' : '') + ' src="' + esc(src || SIN_FOTO) + '"' + dim +
       (pend ? ' data-ref="' + esc(ref) + '" data-tam="' + tam + '"' : '') + ' alt="' + esc(alt || '') + '" loading="lazy" decoding="async">';
   }
   var observador = 'IntersectionObserver' in window ? new IntersectionObserver(function (entradas) {
@@ -163,6 +296,31 @@
       if (d.get('linea')) msg += '\nLínea de interés: ' + d.get('linea') + '.';
       msg += '\n' + d.get('mensaje');
       evento('generate_lead', { method: 'whatsapp', ubicacion: 'formulario' });
+      window.open(wa(msg), '_blank', 'noopener');
+    });
+  }
+
+  /* Formulario de PQR (terminos.html, #form-pqr) → WhatsApp. No guarda nada: arma el mensaje y abre WhatsApp. */
+  var pqr = $('#form-pqr');
+  if (pqr) {
+    pqr.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var v = function (id) { return $('#' + id).value.replace(/\s+/g, ' ').trim(); };
+      var error = $('#pqr-error'), falta = !v('pqr-nombre') ? 'pqr-nombre' : !$('#pqr-mensaje').value.trim() ? 'pqr-mensaje' : '';
+      $$('input, textarea', pqr).forEach(function (c) { c.removeAttribute('aria-invalid'); });
+      if (falta) {
+        error.textContent = falta === 'pqr-nombre' ? 'Escriba su nombre completo.' : 'Escriba su mensaje.';
+        error.hidden = false;
+        $('#' + falta).setAttribute('aria-invalid', 'true');
+        $('#' + falta).focus();
+        return;
+      }
+      error.hidden = true;
+      var msg = 'PQR · ' + v('pqr-tipo') + '\nNombre: ' + v('pqr-nombre') +
+        (v('pqr-doc') ? '\nCédula o NIT: ' + v('pqr-doc') : '') +
+        (v('pqr-factura') ? '\nFactura o pedido: ' + v('pqr-factura') : '') +
+        '\n\n' + $('#pqr-mensaje').value.trim();
+      evento('generate_lead', { method: 'whatsapp', ubicacion: 'pqr' });
       window.open(wa(msg), '_blank', 'noopener');
     });
   }
@@ -383,8 +541,8 @@
     var sugerir = function () {
       var t = campoQ.value.trim();
       if (t.length < 2) { cerrarSug(); return; }
-      var res = buscar(t, IDX.visibles).sort(function (a, b) { return b.puntos - a.puntos || a.it.inf.pos - b.it.inf.pos; }).slice(0, 6);
-      caja.innerHTML = res.map(function (r, i) {
+      var todos = buscar(t, IDX.visibles), res = todos.slice().sort(function (a, b) { return b.puntos - a.puntos || a.it.inf.pos - b.it.inf.pos; }).slice(0, 6);
+      caja.innerHTML = (todos.parcial ? '<p class="sug-vacio">Sin coincidencia exacta. Productos parecidos:</p>' : '') + res.map(function (r, i) {
         var p = r.it.p;
         return '<a role="option" id="sug-' + i + '" aria-selected="false" href="productos.html?p=' + encodeURIComponent(p.id) + '">' +
           imgHtml(p.foto, 'mini', '') + '<span><b>' + esc(p.nombre) + '</b><small>' + esc(r.it.inf.l.nombre) +
@@ -446,7 +604,8 @@
         if (est.grupo !== null && it.inf.k !== est.grupo) return false;
         return true;
       });
-      var res = buscar(est.q, base).filter(function (r) {
+      var encontrados = buscar(est.q, base);
+      var res = encontrados.filter(function (r) {
         var p = r.it.p;
         if (chkDisp.checked && p.agotado) return false;
         if (chkPrecio.checked && p.precio === null) return false;
@@ -467,6 +626,7 @@
         if (buscando && b.puntos !== a.puntos) return b.puntos - a.puntos;
         return a.it.inf.pos - b.it.inf.pos || sinFoto(a) - sinFoto(b) || a.it.n - b.it.n;
       });
+      res.parcial = !!encontrados.parcial;
       return { res: res, base: base };
     }
     function tarjeta(it) {
@@ -504,7 +664,9 @@
         refs.innerHTML = '';
       } else {
         var visibles = res.slice(0, est.mostrar);
-        cuenta.textContent = res.length ? 'Mostrando 1–' + num(visibles.length) + ' de ' + num(res.length) + (res.length === 1 ? ' producto' : ' productos') : 'Sin resultados';
+        cuenta.textContent = !res.length ? 'Sin resultados'
+          : res.parcial ? 'Ningún producto tiene todas las palabras. Estos son los ' + num(res.length) + ' más parecidos.'
+          : 'Mostrando 1–' + num(visibles.length) + ' de ' + num(res.length) + (res.length === 1 ? ' producto' : ' productos');
         grid.className = 'prods' + (est.vista === 'lista' ? ' en-lista' : '');
         grid.innerHTML = visibles.map(function (r) { return tarjeta(r.it); }).join('');
         fotosPendientes(grid);
@@ -553,7 +715,7 @@
       var s = q.toString();
       return location.pathname + (s ? '?' + s : '') + location.hash;
     }
-    function datosEstructurados(p, it) {
+    function datosEstructurados(p, it, info) {
       var viejo = $('#ld-producto');
       if (viejo) viejo.remove();
       if (!p) return;
@@ -562,11 +724,17 @@
       if (img && img.indexOf('data:') !== 0) ld.image = new URL(img, location.href).href;
       if (p.marca) ld.brand = { '@type': 'Brand', name: p.marca };
       if (p.referencia) ld.sku = p.referencia;
-      if (p.descripcion) ld.description = p.descripcion;
+      var desc = p.descripcion || (info && info.d ? info.d.join(' ') : '');
+      if (desc) ld.description = desc;
+      if (info && info.g) {
+        ld.additionalProperty = [];
+        info.g.forEach(function (g) { g[1].forEach(function (f) { if (ld.additionalProperty.length < 30) ld.additionalProperty.push({ '@type': 'PropertyValue', name: f[0], value: f[1] }); }); });
+      }
       if (p.precio !== null) {
         ld.offers = { '@type': 'Offer', priceCurrency: 'COP', price: p.precio, url: urlProducto(p),
           availability: p.agotado ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock',
           seller: { '@type': 'Organization', name: E.nombre } };
+        if (E.ivaIncluido) ld.offers.priceSpecification = { '@type': 'PriceSpecification', price: p.precio, priceCurrency: 'COP', valueAddedTaxIncluded: true };
       }
       var s = document.createElement('script');
       s.type = 'application/ld+json';
@@ -591,6 +759,7 @@
       var filas = [['Marca', p.marca], ['Referencia', p.referencia], ['Unidad de venta', p.unidad]].filter(function (f) { return f[1]; });
       $('#ficha-tabla').innerHTML = filas.map(function (f) { return '<div><dt>' + f[0] + '</dt><dd>' + esc(f[1]) + '</dd></div>'; }).join('');
       $('#ficha-tabla').hidden = !filas.length;
+      pintarVariantes(it);
       $('#ficha-precio').outerHTML = precioHtml(p, 'ficha-precio');
       $('#ficha-aviso').hidden = p.precio === null;
       $('#ficha-desc').textContent = p.descripcion;
@@ -600,10 +769,18 @@
       enlaceWa.lastChild.textContent = p.agotado ? 'Consultar disponibilidad' : 'Cotizar por WhatsApp';
       $('#ficha-copiado').textContent = '';
       /* Otros productos de la misma subcategoría */
+      var conOpciones = !$('#ficha-var').hidden;
       var otros = IDX.visibles.filter(function (o) { return o.inf.g === it.inf.g && o.p.id !== p.id; })
-        .sort(function (a, b) { return (a.p.agotado - b.p.agotado) || (b.p.precio !== null) - (a.p.precio !== null) || !a.p.foto - !b.p.foto || a.n - b.n; }).slice(0, 4);
-      var rel = $('#ficha-rel');
-      rel.hidden = !otros.length;
+        .sort(function (a, b) {
+          return (conOpciones ? (a.fam === it.fam) - (b.fam === it.fam) : 0) || (a.p.agotado - b.p.agotado) ||
+            (b.p.precio !== null) - (a.p.precio !== null) || !a.p.foto - !b.p.foto || a.n - b.n;
+        }).slice(0, 4);
+      var rel = $('#ficha-rel'), info = $('#ficha-info');
+      /* La ficha técnica y los relacionados aparecen juntos al final cuando llega la ficha (≈1,5 KB):
+         así nada de lo que ya se ve cambia de lugar */
+      rel.hidden = true;
+      info.hidden = true;
+      info.innerHTML = '';
       $('#ficha-rel-lista').innerHTML = otros.map(function (o) {
         return '<li><a class="prod-ver" href="productos.html?p=' + encodeURIComponent(o.p.id) + '" data-id="' + esc(o.p.id) + '">' +
           imgHtml(o.p.foto, 'mini', '') + '<span>' + esc(o.p.nombre) + '</span><small>' +
@@ -611,9 +788,140 @@
       }).join('');
       fotosPendientes(rel);
       datosEstructurados(p, it);
+      var mostrar = function (datos) {
+        if (ficha.getAttribute('data-id') !== p.id) return;
+        pintarInfo(datos);
+        rel.hidden = !otros.length;
+        if (datos) datosEstructurados(p, it, datos);
+      };
+      cargarInfo(p).then(mostrar, function () { mostrar(null); });
+    }
+
+    /* Ficha técnica (fichas/<referencia>.json): se pide al abrir la ficha y queda en memoria */
+    var fichasCache = {};
+    function cargarInfo(p) {
+      var ref = String(p.referencia || '');
+      if (!/^[A-Za-z0-9-]{1,20}$/.test(ref)) return Promise.resolve(null);
+      if (!fichasCache[ref]) {
+        fichasCache[ref] = fetch('fichas/' + ref + '.json').then(function (r) { return r.ok ? r.json() : null; })
+          .catch(function () { delete fichasCache[ref]; return null; });
+      }
+      return fichasCache[ref];
+    }
+    function enlaceSeguro(u) { return /^https?:\/\/[^\s"<>]+$/.test(u) || /^documentos\/[a-z0-9._-]+$/.test(u) ? u : ''; }
+    function listaHtml(a) {
+      return a && a.length ? '<ul>' + a.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '';
+    }
+    function pintarInfo(f) {
+      var cont = $('#ficha-info');
+      if (!f) { cont.hidden = true; cont.innerHTML = ''; return; }
+      var html = '';
+      if (f.d && f.d.length) html += '<p class="fi-lead">' + esc(f.d.join(' ')) + '</p>';
+      if (f.g && f.g.length) {
+        html += '<section class="fi-tecnica" aria-labelledby="fi-tecnica-t"><h3 id="fi-tecnica-t">' + (f.r ? 'Características' : 'Ficha técnica') + '</h3>' +
+          (f.r ? '<p class="fi-ayuda">Datos tomados del nombre del artículo. Si necesita la ficha del fabricante, pídala al cotizar.</p>' : '') +
+          '<div class="fi-grupos">' + f.g.map(function (g) {
+            return '<div class="fi-grupo">' + (f.r ? '' : '<h4>' + esc(g[0]) + '</h4>') + '<dl>' + g[1].map(function (r) {
+              return '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>';
+            }).join('') + '</dl></div>';
+          }).join('') + '</div></section>';
+      }
+      var bloque = function (titulo, cuerpo) { return cuerpo ? '<details class="fi-det"><summary>' + titulo + '</summary><div class="fi-cuerpo">' + cuerpo + '</div></details>' : ''; };
+      html += bloque('Descripción técnica', (f.i || []).map(function (x) { return Array.isArray(x) ? listaHtml(x) : '<p>' + esc(x) + '</p>'; }).join(''));
+      html += bloque('Usos', listaHtml(f.u));
+      html += bloque('Recomendaciones de instalación', listaHtml(f.in));
+      html += bloque('Contenido del empaque', listaHtml(f.e));
+      var docs = (f.doc || []).filter(function (d) { return enlaceSeguro(d[1]); });
+      html += bloque('Documentos del fabricante (' + docs.length + ')', docs.length ? '<ul class="fi-docs">' + docs.map(function (d) {
+        var tipo = /\.pdf$/i.test(d[1]) ? 'PDF' : /\.(jpe?g|png|webp)$/i.test(d[1]) ? 'Imagen' : 'Enlace';
+        return '<li><a href="' + esc(d[1]) + '" target="_blank" rel="noopener nofollow">' + esc(d[0]) + '</a> <small>' + tipo + (d[1].indexOf('documentos/') === 0 ? '' : ' · sitio del fabricante') + '</small></li>';
+      }).join('') + '</ul>' : '');
+      var fuentes = (f.f || []).map(function (x) {
+        var u = enlaceSeguro(x[1]);
+        return u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener nofollow">' + esc(x[0]) + '</a>' : esc(x[0]);
+      });
+      html += '<div class="fi-notas">' + (f.n ? '<p>' + esc(f.n) + '</p>' : '') +
+        '<p>La foto es ilustrativa: se entrega la referencia, la medida y la marca indicadas en el nombre. Los datos técnicos pueden variar entre lotes del fabricante; confírmelos al cotizar.</p>' +
+        (fuentes.length ? '<p>Fuente' + (fuentes.length > 1 ? 's' : '') + ': ' + fuentes.join(' · ') + '.</p>' : '') + '</div>';
+      cont.innerHTML = html;
+      cont.hidden = false;
+    }
+
+    /* Opciones de la misma familia (calibre, color, medida…), como en una tienda: cada opción lleva a ese artículo */
+    function pintarVariantes(it) {
+      var cont = $('#ficha-var'), fam = familias()[it.fam] || [];
+      var clases = fam.length > 1 && fam.length <= 60 ? clasesFamilia(fam) : [];
+      if (!clases.length) { cont.hidden = true; cont.innerHTML = ''; return; }
+      cont.innerHTML = clases.map(function (c) {
+        var porValor = {};
+        fam.forEach(function (o) { var v = o.atr[c] || ''; (porValor[v] = porValor[v] || []).push(o); });
+        var valores = Object.keys(porValor).sort(function (a, b) { return compararValor(c, a, b); });
+        var parecido = function (o) { return clases.filter(function (x) { return x !== c && (o.atr[x] || '') === (it.atr[x] || ''); }).length; };
+        var actual = it.atr[c] || '';
+        return '<div class="var-fila" role="group" aria-label="' + esc(c) + '"><p class="var-t">' + esc(c) + ': <b>' + esc(etiquetaValor(c, actual, it.ver[c])) + '</b></p><div class="var-ops">' +
+          valores.map(function (v) {
+            var mejor = porValor[v].slice().sort(function (a, b) { return parecido(b) - parecido(a) || a.p.agotado - b.p.agotado || a.n - b.n; })[0];
+            var otras = clases.filter(function (x) { return x !== c && (mejor.atr[x] || '') !== (it.atr[x] || ''); }).map(function (x) { return etiquetaValor(x, mejor.atr[x], mejor.ver[x]); });
+            var texto = esc(etiquetaValor(c, v, mejor.ver[c])), detalle = otras.concat(mejor.p.precio !== null ? [D.precio(mejor.p.precio)] : []);
+            var precio = detalle.length ? '<small>' + esc(detalle.join(' · ')) + '</small>' : '';
+            if (v === actual) return '<span class="var-op activo" aria-current="true">' + texto + precio + '</span>';
+            return '<a class="var-op prod-ver' + (mejor.p.agotado ? ' es-agotado' : '') + '" href="productos.html?p=' + encodeURIComponent(mejor.p.id) + '" data-id="' + esc(mejor.p.id) + '"' +
+              ' aria-label="' + esc(c + ' ' + etiquetaValor(c, v, mejor.ver[c]) + ': ' + mejor.p.nombre + (mejor.p.agotado ? ' (agotado)' : '')) + '">' + texto + precio + '</a>';
+          }).join('') + '</div></div>';
+      }).join('');
+      cont.hidden = false;
+    }
+
+    /* Título, descripción y enlace propios del producto mientras su ficha está abierta (pestaña, compartir, buscadores) */
+    var metaAntes = null;
+    if (!$('link[rel="canonical"]')) {   /* productos.html no lo trae escrito (ver el comentario en su <head>) */
+      var canon = document.createElement('link');
+      canon.rel = 'canonical';
+      canon.href = location.origin + location.pathname.replace(/[^/]*$/, '') + 'productos.html';
+      document.head.appendChild(canon);
+    }
+    function meta(sel, attr, valor) { var el = $(sel); if (el && valor !== undefined) el.setAttribute(attr, valor); return el ? el.getAttribute(attr) : null; }
+    function metaProducto(p) {
+      if (!metaAntes) metaAntes = { t: document.title, d: meta('meta[name="description"]', 'content'), c: meta('link[rel="canonical"]', 'href'), ot: meta('meta[property="og:title"]', 'content'), od: meta('meta[property="og:description"]', 'content'), ou: meta('meta[property="og:url"]', 'content'), oi: meta('meta[property="og:image"]', 'content') };
+      var url = urlProducto(p), img = D.urlFotoSync(p.foto, 'grande');
+      var desc = p.nombre + (p.marca ? ', marca ' + p.marca : '') + (p.referencia ? '. Ref. ' + p.referencia : '') +
+        (p.precio !== null ? '. ' + D.precio(p.precio) + (p.unidad ? ' por ' + p.unidad.toLowerCase() : '') : '') + '. Cotícelo por WhatsApp con ' + String(E.nombre || '').replace(/\.$/, '') + '.';
+      document.title = p.nombre + ' | M&A Eléctricos e Ingeniería';
+      meta('meta[name="description"]', 'content', desc);
+      meta('link[rel="canonical"]', 'href', url);
+      meta('meta[property="og:title"]', 'content', p.nombre);
+      meta('meta[property="og:description"]', 'content', desc);
+      meta('meta[property="og:url"]', 'content', url);
+      if (img && img.indexOf('data:') !== 0) meta('meta[property="og:image"]', 'content', new URL(img, location.href).href);
+    }
+    function metaRestaurar() {
+      if (!metaAntes) return;
+      document.title = metaAntes.t;
+      meta('meta[name="description"]', 'content', metaAntes.d);
+      meta('link[rel="canonical"]', 'href', metaAntes.c);
+      meta('meta[property="og:title"]', 'content', metaAntes.ot);
+      meta('meta[property="og:description"]', 'content', metaAntes.od);
+      meta('meta[property="og:url"]', 'content', metaAntes.ou);
+      meta('meta[property="og:image"]', 'content', metaAntes.oi);
+      metaAntes = null;
+    }
+
+    /* Lupa: en computador, al pasar el cursor por la foto se amplía la zona señalada */
+    var cajaFoto = $('.ficha-img', ficha), fotoFicha = $('#ficha-img');
+    if (window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      cajaFoto.addEventListener('mousemove', function (e) {
+        if (!fotoFicha.src || fotoFicha.src.indexOf('data:') === 0) { cajaFoto.classList.remove('lupa'); return; }
+        var r = fotoFicha.getBoundingClientRect();
+        if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) { cajaFoto.classList.remove('lupa'); return; }
+        fotoFicha.style.transformOrigin = ((e.clientX - r.left) / r.width * 100).toFixed(1) + '% ' + ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%';
+        cajaFoto.classList.add('lupa');
+      });
+      cajaFoto.addEventListener('mouseleave', function () { cajaFoto.classList.remove('lupa'); });
     }
     function abrirFicha(p, empujar) {
       llenarFicha(p);
+      metaProducto(p);
+      cajaFoto.classList.remove('lupa');
       if (empujar) history.pushState({ ficha: p.id }, '', '?p=' + encodeURIComponent(p.id) + location.hash);
       if (!ficha.open) ficha.showModal();
       $('.ficha-cont', ficha).scrollTop = 0;
@@ -623,13 +931,14 @@
     }
     ficha.addEventListener('close', function () {
       datosEstructurados(null);
+      metaRestaurar();
       if (!new URLSearchParams(location.search).get('p')) return;
       if (history.state && history.state.ficha) history.back();
       else history.replaceState(null, '', fichaUrlSinP());
     });
     ficha.addEventListener('click', function (e) {
       if (e.target === ficha) { ficha.close(); return; }
-      var otro = e.target.closest('#ficha-rel a.prod-ver');
+      var otro = e.target.closest('#ficha-rel a.prod-ver, #ficha-var a.prod-ver');
       if (otro && !(e.ctrlKey || e.metaKey || e.shiftKey || e.button)) {
         var po = porId(otro.getAttribute('data-id'));
         if (po) { e.preventDefault(); abrirFicha(po, true); }

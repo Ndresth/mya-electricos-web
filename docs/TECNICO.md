@@ -25,8 +25,8 @@ Botones «Cotizar» ──► wa.me/573018704924 con nombre, marca, referencia, 
 | Archivo | Contenido |
 |---|---|
 | `index.html` | Inicio: categorías, carrusel, «Cotice en tres pasos», tarjetas, destacados, líneas, marcas, servicios, nosotros, proveedores, preguntas frecuentes, contacto. |
-| `productos.html` | Catálogo: categorías, búsqueda, filtros, orden, «Ver más» y ficha del producto. Rutas: `#linea`, `#linea/<n.º subcategoría>`, `?q=búsqueda`, `?p=<id>` (ficha). |
-| `privacidad.html`, `terminos.html` | Política de tratamiento de datos (Ley 1581 de 2012) y términos. **Borradores para revisar con un abogado.** |
+| `productos.html` | Catálogo: categorías, búsqueda, filtros, orden, «Ver más» y ficha del producto. Rutas: `#linea`, `#linea/<n.º subcategoría>`, `?q=búsqueda`, `?p=<id>` (ficha). No trae enlace canónico escrito: lo pone `app.js` (ver «Buscadores»). |
+| `privacidad.html`, `terminos.html` | Política de tratamiento de datos (Ley 1581 de 2012) y términos (garantía y retracto según la Ley 1480 de 2011, formulario de PQR que arma un mensaje de WhatsApp). **Borradores para revisar con un abogado.** |
 | `404.html` | Página de error con `<base href="/mya-electricos-web/">` para cargar bien en rutas anidadas. |
 | `admin.html` | Panel (`noindex`). |
 | `parciales/` | Cabecera, pie y etiquetas comunes de `<head>`. **Se editan aquí** y se copian con `python3 herramientas/sincronizar.py`. |
@@ -34,7 +34,8 @@ Botones «Cotizar» ──► wa.me/573018704924 con nombre, marca, referencia, 
 | `js/catalogo-productos.js` | Catálogo inicial: 1.531 artículos con precio en 13 categorías, destacados y fecha de la lista (`MYA.fechaCatalogo`). **Generado** por `herramientas/importar-tienda.py`; no se edita a mano. 146 KB (33 KB comprimido). |
 | `js/firebase-config.js` | Configuración web de Firebase (`myaelectricos`) y el ID de Google Analytics (`MYA_GA4`). Con `MYA_FIREBASE = null` todo pasa a modo demostración. |
 | `js/datos.js` | Capa de datos: lectura, guardado por partes con control de versión, fotos con caché (IndexedDB), respaldo, sesión. |
-| `js/app.js` | Sitio público: menús, carruseles, buscador con sugerencias, catálogo, ficha, eventos de analítica. |
+| `js/apodos.js` | Nombres populares para el buscador (`MYA.apodos`: 94 reglas con 260 nombres, p. ej. «taco» para los breakers). **Generado** por `herramientas/importar-fichas.py`. 7 KB. |
+| `js/app.js` | Sitio público: menús, carruseles, buscador con sugerencias, catálogo, ficha (opciones de la familia, ficha técnica, lupa), formulario de PQR, eventos de analítica. |
 | `js/analitica.js` | Aviso de cookies y Google Analytics 4 (solo con permiso). |
 | `js/admin.js`, `js/fotos.js`, `js/excel.js` | Panel, preparación de fotos y Excel. |
 | `js/vendor/exceljs.min.js` | ExcelJS 4.4.0 (MIT). Solo se descarga cuando se usan los botones de Excel. |
@@ -42,7 +43,9 @@ Botones «Cotizar» ──► wa.me/573018704924 con nombre, marca, referencia, 
 | `fuentes/open-sans-latin.woff2` | Open Sans variable (licencia OFL), servida desde el propio sitio. |
 | `img/prod/*.webp` | Fotos de productos: 175 del brochure y 533 de la tienda anterior (600 px). `img/prod/m/` tiene las miniaturas de 360 px que usan las tarjetas. Las claves `ref-…` y `generico-…` son fotos de referencia del tipo de producto (la ficha dice «Imagen de referencia»). `img/logo.webp` y `img/logo-blanco.webp` para el sitio; `img/logo.png` para Open Graph y datos estructurados. |
 | `img/og-imagen.jpg`, `img/iconos/`, `manifest.webmanifest`, `favicon.svg`, `img/marca.svg` | Vista previa al compartir, iconos y manifiesto. |
-| `robots.txt`, `sitemap.xml` | Buscadores. `robots.txt` solo surte efecto en la raíz de un dominio propio. |
+| `fichas/<referencia>.json` | Ficha técnica de cada producto (1.531; mediana 1,1 KB, máximo 4,8 KB; 2,2 MB en total). **Generadas** por `herramientas/importar-fichas.py`. |
+| `documentos/` | 42 fichas y catálogos de fabricantes (PDF e imágenes, 11,2 MB) que enlazan las fichas técnicas. El importador revisa que sean PDF o imágenes reales y que los PDF no tengan JavaScript ni acciones automáticas. |
+| `robots.txt`, `sitemap.xml` | Buscadores. `sitemap.xml` (generado por `importar-fichas.py`) lista 4 páginas y los 1.531 productos. `robots.txt` solo surte efecto en la raíz de un dominio propio. |
 | `herramientas/` | `sincronizar.py` (cabecera y pie), `importar-tienda.py` (catálogo inicial y fotos desde la tienda anterior; ver `docs/CATALOGO-PRECIOS.md`), `cambiar-dominio.py`, `qr.py`, `tarjeta-qr.html`, `manual-pdf.py` (genera `docs/Manual-panel-MA.pdf` desde `MANUAL-ADMIN.md`; requiere `pip install markdown` y Chrome). |
 | `tests/` | Pruebas de extremo a extremo y de accesibilidad, y `servidor.js` (imita GitHub Pages, con gzip). |
 | `docs/` | Documentación, manual, material de lanzamiento (`docs/material/`). |
@@ -182,6 +185,8 @@ Con 24 productos por página y fotos guardadas en el navegador, el catálogo no 
 ## Buscadores
 
 - URL canónica, Open Graph y `twitter:card` en las páginas públicas.
+- **Ficha abierta**: `metaProducto()` pone título, descripción, canónica y Open Graph del producto; al cerrar se restauran. `productos.html` no trae la canónica escrita y `app.js` la agrega, porque Google pide no cambiar una canónica que ya viene en el HTML.
+- **Vista previa en WhatsApp**: WhatsApp no ejecuta JavaScript, así que un enlace de producto muestra la vista previa del catálogo. Para tener una por producto habría que generar una página estática por producto en cada cambio de precio.
 - Datos estructurados: `Organization` en el inicio y `Product` (con precio, marca, referencia y disponibilidad) que se agrega al abrir una ficha.
 - **Google Search Console**: Agregar propiedad → «Prefijo de URL» con la dirección del sitio → verificación «Etiqueta HTML»: pegar la etiqueta `<meta name="google-site-verification" …>` en `parciales/cabeza.html`, ejecutar `sincronizar.py`, publicar y pulsar «Verificar». Luego enviar `sitemap.xml` en «Sitemaps». Con dominio propio es mejor la verificación por DNS.
 
@@ -203,7 +208,9 @@ GitHub Pages desde `master`, carpeta raíz. Cada `git push` publica en 1–2 min
 | Cambiar el número de WhatsApp | `js/catalogo.js` (`whatsapp` con 57 adelante y `whatsappVisible`); texto visible en `parciales/cabecera.html` y `parciales/pie.html` (luego `sincronizar.py`); `index.html` (diapositiva, preguntas y contacto tienen el número de respaldo), páginas legales, datos estructurados del inicio, `herramientas/tarjeta-qr.html` e `img/og-imagen.jpg`. |
 | Datos de la empresa (NIT, horario, redes, razón social) | `js/catalogo.js` → `empresa`. Se muestran solos cuando tienen valor. |
 | Servicios de ingeniería concretos | `js/catalogo.js` → `servicios: ['Diseños eléctricos', …]`. |
-| Aviso de precios / IVA | `js/catalogo.js` → `empresa.avisoPrecio` (aparece en catálogo, ficha, términos y preguntas frecuentes). Hoy dice «sujetos a confirmación»; cuando el contador confirme si la lista incluye IVA, cambiar el texto ahí. |
+| Aviso de precios / IVA | `js/catalogo.js` → `empresa.avisoPrecio` (aparece en catálogo, ficha, términos y preguntas frecuentes) y `empresa.ivaIncluido` (datos estructurados). Desde el 26 dic 2026 dice «con IVA incluido». |
+| Fichas técnicas, documentos, nombres populares y sitemap | `python3 -I herramientas/importar-fichas.py <carpeta de tienda-mya>` (lee `fichas.js`, `textos.js` y `sinonimos.js` como datos, sin ejecutarlos). Quita las filas de certificados vencidos. La ficha se busca por la **referencia**: si en el panel se cambia la referencia, la ficha deja de mostrarse; si se reutiliza una referencia para otro producto, mostraría la ficha del anterior. |
+| Opciones de la ficha (calibre, color…) | Se calculan solas a partir de los nombres (`variante()` y `ATRIBUTOS` en `app.js`): productos con el mismo nombre salvo calibre, color, potencia, capacidad, tensión, corriente o medida forman una familia. |
 | Volver a importar la lista de la tienda anterior | `python3 herramientas/importar-tienda.py <carpeta de tienda-mya>`. Solo cambia el catálogo inicial: lo que ya esté guardado en Firestore no se toca. Antes de publicar, revisar las fotos nuevas y agregar a `EXCLUIR_FOTOS` las que traigan marcas de agua, logos de otras tiendas u otra marca. El importador no borra fotos viejas sin uso: podrían estar en el catálogo guardado en Firestore. Ver `docs/CATALOGO-PRECIOS.md`. |
 | Productos, categorías, destacados | En el panel (no en código). |
 | Tarjetas fijas del inicio (Cables, Luminarias…) | `index.html`, sección «Líneas destacadas». |
@@ -217,7 +224,7 @@ GitHub Pages desde `master`, carpeta raíz. Cada `git push` publica en 1–2 min
 npm install                 # instala playwright y axe-core (solo para pruebas)
 npx playwright install chromium
 node tests/servidor.js &    # imita GitHub Pages en http://localhost:8766/mya-electricos-web/
-node tests/e2e.js           # 76 comprobaciones: sitio, panel, Excel, respaldo, conflicto, migración, Firebase real
+node tests/e2e.js           # 92 comprobaciones: sitio, buscador, ficha técnica, opciones, PQR, panel, Excel, respaldo, conflicto, migración, Firebase real
 node tests/accesibilidad.js # axe-core, WCAG 2.2 AA, escritorio y celular
 ```
 
@@ -227,17 +234,20 @@ Revisión de fotos del 26 dic 2026 (sitio publicado, escritorio y celular): las 
 
 Actualización del 26 dic 2026 (versión del 25-dic de la tienda anterior, en el servidor local que imita GitHub Pages): 76/76 pruebas correctas; axe sin problemas en las 12 revisiones; recorrido completo del catálogo en escritorio y celular: 1.531 tarjetas, 1.517 fotos cargadas, 14 «Foto no disponible», 0 rotas y 0 errores.
 
-Dos detalles de rendimiento que no conviene deshacer:
+IVA, NIT y ficha técnica, 26 dic 2026 (servidor local que imita GitHub Pages): 92/92 pruebas correctas; axe sin problemas en las 16 revisiones (8 páginas × escritorio y celular, con los desplegables de la ficha abiertos); Lighthouse celular: inicio 99/100/100/100, catálogo 99/100/100/100, ficha de producto 90–91/100/100/100 con CLS 0 (antes 78 y CLS 0,27). Comparación con la tienda anterior en las mismas condiciones: su inicio 68 (7,7 MB) y su ficha 73 (3,5 MB), contra 369 KB y 380 KB aquí.
+
+Tres detalles de rendimiento que no conviene deshacer:
 
 - **`.resultados:not(.listo)`** (styles.css): el catálogo reserva el alto y oculta sus controles hasta que `app.js` lo pinta. Sin eso, el navegador a veces pinta el HTML vacío y luego todo salta (CLS 0,21).
 - **`.snap .pista`**: el ajuste por tarjetas de los carruseles (`scroll-snap`) se activa después del evento `load`. Si está desde el inicio, Chrome a veces deja de medir el LCP y Lighthouse marca «NO_LCP» (rendimiento 0).
+- **Ficha sin saltos**: la foto de la ficha tiene alto fijo (`.ficha-img img`, 380 px; 240 px en celular) y la ficha técnica y los relacionados aparecen juntos cuando llega `fichas/<ref>.json`. Los nombres populares y las familias de opciones se calculan la primera vez que se busca o se abre una ficha (`prepararApodos()`, `familias()`), no al cargar cada página.
 
 Productos sin foto (`SIN_FOTO` en app.js y admin.js): recuadro con una cámara y «Foto no disponible» (en el panel, solo la cámara). No volver a un ícono genérico de «imagen»: los visitantes lo confunden con una foto que no cargó. En el orden del catálogo, `resultados()` pone dentro de cada subcategoría primero los productos con foto; los órdenes por nombre y por precio no se tocan.
 
 ## Limitaciones conocidas
 
 - El catálogo se genera con JavaScript; Google lo indexa, pero más lento que HTML estático.
-- La vista previa al compartir es la misma para todo el sitio (las fichas no se generan en un servidor).
+- La vista previa al compartir en WhatsApp es la misma para todo el sitio (las fichas no se generan en un servidor). Google sí ve título y descripción por producto.
 - Una sola cuenta de administración, sin doble factor (no disponible en el plan gratuito).
 - Sin respaldo automático: se descarga desde el panel.
 - Las páginas legales son una base razonable, no asesoría legal.

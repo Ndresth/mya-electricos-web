@@ -37,7 +37,7 @@ El sitio ya muestra los 1.531 productos con precio de la lista del 20 de diciemb
 
 ### Cambiar un precio
 1. Busque el producto por nombre, marca o referencia.
-2. Escriba el precio de lista en pesos, solo el número, sin puntos ni signo $ (ejemplo: `45900`). Debajo verá cómo quedará en el sitio: **$ 45.900**.
+2. Escriba el precio de lista en pesos **con IVA incluido**, solo el número, sin puntos ni signo $ (ejemplo: `45900`). Debajo verá cómo quedará en el sitio: **$ 45.900**.
 3. Haga clic fuera de la casilla. Listo.
 
 Para que el producto salga como «Precio por cotización», borre el número.
@@ -72,6 +72,10 @@ Siempre que el precio dependa de la unidad (cables, cintas, tubería), llene **U
 ### Agregar un producto
 Pulse **+ Nuevo producto**, llene los datos, elija la foto y pulse **Guardar**.
 Para crear varios parecidos (por ejemplo breakers de 20, 30 y 40 A) cree uno y use **Duplicar** en los demás: solo cambia el nombre y el precio.
+
+**Opciones en la ficha.** La ficha muestra los demás calibres, colores, potencias o medidas del mismo producto. Se arman solas con los nombres: para que un producto nuevo salga como opción, escriba el nombre igual que los de su familia y cambie solo el dato que varía (por ejemplo «Alambre THHN/THWN #8 azul Procables»).
+
+**Ficha técnica.** Las características, usos y documentos del fabricante de cada producto se buscan por la **referencia**. No le ponga a un producto nuevo la referencia de otro distinto: mostraría la ficha técnica del otro. Los productos nuevos salen sin ficha técnica; para agregarla, avise al encargado técnico.
 
 ### Fotos
 Al elegir una foto, el panel quita el fondo blanco sobrante, centra el producto en un cuadrado blanco y la ajusta de tamaño. Para que se vea bien:
@@ -151,7 +155,7 @@ Muestra cuántos productos tienen precio, cuántos están agotados u ocultos, cu
 ## 8. Buenas prácticas
 
 - **Nombres claros**: tipo de producto + característica + marca. Ejemplo: «Breaker de riel 1x20A Schneider».
-- **IVA**: el sitio dice «Precios de lista en pesos colombianos, sujetos a confirmación al cotizar» hasta que el contador confirme si la lista incluye IVA. Cuando lo confirme, avise al encargado técnico para cambiar ese texto. Todos los precios deben seguir el mismo criterio.
+- **IVA**: el sitio dice «Precios de lista en pesos colombianos con IVA incluido, sujetos a confirmación al cotizar». Escriba siempre el precio final con IVA.
 - **Un solo computador a la vez** para cambios grandes (Excel, categorías).
 - **Respaldo semanal** y antes de usar Excel o restaurar.
 - **No comparta la contraseña** por chats grupales. Si alguien que la conocía deja la empresa, cámbiela con «¿Olvidó su contraseña?».

@@ -18,10 +18,10 @@ Fecha de lanzamiento oficial y entrega: **viernes 29 de enero de 2027**.
 | Vista previa al compartir, iconos, sitemap, robots, datos estructurados | ✅ Listo |
 | Analítica con consentimiento | ✅ Lista (falta marcar el evento clave en GA4) |
 | Accesibilidad (WCAG 2.2 AA, axe) y rendimiento (Lighthouse 98–99) | ✅ Verificado |
-| Pruebas automáticas (76 comprobaciones) | ✅ En `tests/` |
-| Precios cargados | ✅ **1.531 productos con precio** (lista de la tienda anterior). Falta guardarlos en línea desde el panel (un botón) y confirmar el IVA |
+| Pruebas automáticas (92 comprobaciones) | ✅ En `tests/` |
+| Precios cargados | ✅ **1.531 productos con precio** (lista de la tienda anterior). Con IVA incluido (26 dic). Falta guardarlos en línea desde el panel (un botón) |
 | Fotos | 🟡 529 productos con foto del producto o la marca, 988 con foto genérica de referencia, 14 sin foto |
-| Datos de la empresa (NIT, horario, redes, servicios) | ❌ No entregados |
+| Datos de la empresa (NIT, horario, redes, servicios) | 🟡 Razón social y NIT publicados (26 dic); faltan horario, redes y servicios |
 | Dominio propio | ❌ Sin decidir |
 
 ## 2. Lo que se hizo, semana por semana
@@ -71,7 +71,7 @@ Fecha de lanzamiento oficial y entrega: **viernes 29 de enero de 2027**.
 ### S10 · Catálogo con precios _(20 dic)_
 - [x] 1.531 artículos con precio, 13 categorías, 66 subcategorías, marcas, referencias y unidad, importados de la tienda anterior (`herramientas/importar-tienda.py`, detalle en `docs/CATALOGO-PRECIOS.md`).
 - [x] 533 fotos copiadas con miniaturas; 3 excluidas por marca de agua o logo de otra tienda.
-- [x] Aviso «Precios de lista … sujetos a confirmación al cotizar» mientras se confirma el IVA.
+- [x] Aviso «Precios de lista … con IVA incluido, sujetos a confirmación al cotizar» (IVA aprobado el 26 dic).
 - [x] Panel: aviso y botón para guardar el catálogo completo en línea; filtros «Sin foto» y «Con foto genérica».
 - [x] Rendimiento: copia del catálogo reutilizada 5 min (1 lectura por visita), sin saltos de diseño en el catálogo (CLS 0) y LCP medible en el inicio.
 
@@ -108,7 +108,7 @@ Fecha de lanzamiento oficial y entrega: **viernes 29 de enero de 2027**.
 | Riesgo | Señal | Plan |
 |---|---|---|
 | Precios desactualizados | El proveedor cambia la lista | Excel del panel: descargar, cambiar precios y subir (muestra los cambios antes de guardar). |
-| IVA sin confirmar | Sin respuesta del contador el 8 ene | Se lanza con «sujetos a confirmación al cotizar»; el valor final se confirma por WhatsApp. |
+| IVA | Resuelto el 26 dic: precios con IVA incluido | — |
 | No llegan fotos | Nada el 15 ene | Se lanza con las actuales (396 de producto o marca, 873 de referencia); los filtros «Sin foto» y «Con foto genérica» muestran cuáles faltan. |
 | Fotos de internet con derechos de terceros | Reclamo de un banco de imágenes o una marca | Se quitaron las 3 con marca de agua o logo de tienda; reemplazar las genéricas por fotos propias con el tiempo. |
 | Salida de red de Firestore (10 GiB al mes) | Firebase → Firestore → Uso cerca del límite | Subir el tiempo de la copia del navegador (`maxEdad`) o publicar el catálogo como archivo estático. |

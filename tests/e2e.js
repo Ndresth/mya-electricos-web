@@ -91,6 +91,42 @@ const SIN_ANALITICA = () => { Object.defineProperty(window, 'MYA_GA4', { get: ()
   await p.selectOption('#orden', 'def'); await espera(100);
   await p.fill('#q', 'cinta aislante'); await espera(200);
   ok((await p.textContent('#cat-titulo')).includes('cinta aislante') && await p.locator('.prod').count() >= 3, 'catálogo: búsqueda por varias palabras');
+  ok((await p.textContent('.aviso-precio')).includes('IVA incluido'), 'catálogo: el aviso de precios dice «IVA incluido»');
+  ok((await p.textContent('#pie-empresa')).includes('901.751.650-8') && (await p.textContent('.pie')).includes('Eléctricos e Ingeniería M&A S.A.S.'), 'pie: NIT y razón social');
+  /* buscador: nombres populares, plurales y resultados parecidos */
+  const buscarEn = async (q) => { await p.goto(U + 'productos.html?q=' + encodeURIComponent(q)); await p.waitForSelector('.prod h3, #sin-resultados:not([hidden])'); return { cuenta: await p.textContent('#cuenta'), primero: await p.textContent('#prods .prod h3').catch(() => '') }; };
+  let rb = await buscarEn('taco');
+  ok(/de \d+ productos/.test(rb.cuenta) && Number(rb.cuenta.match(/de ([\d.]+)/)[1].replace('.', '')) >= 80 && rb.primero.startsWith('Breaker'), 'buscador: «taco» encuentra los breakers (' + rb.cuenta + ')');
+  rb = await buscarEn('rabo de rata');
+  ok(rb.cuenta.includes('de 12 productos') && rb.primero.startsWith('Fusible expulsión'), 'buscador: «rabo de rata» encuentra los 12 fusibles de expulsión');
+  rb = await buscarEn('breakers');
+  ok(rb.primero.startsWith('Breaker'), 'buscador: el plural «breakers» pone primero los breakers');
+  rb = await buscarEn('luces de emergencia');
+  ok(rb.cuenta.includes('más parecidos') && /emergencia/i.test(rb.primero), 'buscador: sin coincidencia exacta muestra los más parecidos (' + rb.primero + ')');
+  /* ficha: opciones de la misma familia, ficha técnica y título propio */
+  await p.goto(U + 'productos.html?p=p00808'); await p.waitForSelector('#ficha[open]');
+  ok(await p.title() === 'Alambre THHN/THWN #12 azul Procables | M&A Eléctricos e Ingeniería' && (await p.getAttribute('link[rel=canonical]', 'href')).endsWith('productos.html?p=p00808'), 'ficha: título y enlace canónico propios del producto');
+  ok(await p.evaluate(() => getComputedStyle(document.getElementById('ficha-img')).height === '380px'), 'ficha: la foto ocupa un recuadro fijo (sin saltos al cargar)');
+  ok(await p.locator('#ficha-var .var-fila').count() === 2 && (await p.textContent('#ficha-var')).includes('Calibre') && (await p.textContent('#ficha-var')).includes('Color'), 'ficha: opciones de calibre y color de la misma familia');
+  await p.waitForSelector('#ficha-info:not([hidden]) .fi-tecnica');
+  const infoFicha = await p.textContent('#ficha-info');
+  ok(infoFicha.includes('Ficha técnica') && infoFicha.includes('12 AWG') && infoFicha.includes('Fuentes') && await p.locator('#ficha-info .fi-docs a').count() >= 1, 'ficha: ficha técnica con fuentes y documento del fabricante');
+  ok(!(await p.isHidden('#ficha-rel')) && JSON.parse(await p.textContent('#ld-producto')).description.startsWith('Alambre de cobre'), 'ficha: relacionados y descripción en los datos estructurados');
+  await p.click('#ficha-var a.var-op >> nth=0'); await espera(300);
+  ok(p.url().includes('?p=p00841') && (await p.textContent('#ficha-nombre')).includes('#14'), 'ficha: elegir otra opción abre ese artículo sin recargar');
+  await p.goBack(); await espera(300);
+  ok((await p.textContent('#ficha-nombre')).includes('#12'), 'ficha: «atrás» vuelve a la opción anterior');
+  await p.keyboard.press('Escape'); await espera(200);
+  ok(await p.title() !== 'Alambre THHN/THWN #12 azul Procables | M&A Eléctricos e Ingeniería' && (await p.getAttribute('link[rel=canonical]', 'href')).endsWith('productos.html'), 'ficha: al cerrar vuelven el título y el enlace del catálogo');
+  /* PQR en términos: arma el mensaje de WhatsApp */
+  await p.addInitScript(() => { window.open = (u) => { window.__abierto = u; return null; }; });
+  await p.goto(U + 'terminos.html'); await p.waitForSelector('#form-pqr');
+  await p.click('#form-pqr button[type=submit]');
+  ok(await p.isVisible('#pqr-error'), 'pqr: exige nombre y mensaje');
+  await p.fill('#pqr-nombre', 'Cliente de prueba'); await p.selectOption('#pqr-tipo', 'Reclamo'); await p.fill('#pqr-mensaje', 'Mensaje de prueba');
+  await p.click('#form-pqr button[type=submit]');
+  const abiertoPqr = decodeURIComponent(await p.evaluate(() => window.__abierto || ''));
+  ok(abiertoPqr.startsWith('https://wa.me/573018704924') && abiertoPqr.includes('PQR · Reclamo') && abiertoPqr.includes('Cliente de prueba'), 'pqr: abre WhatsApp con el tipo, el nombre y el mensaje');
   await c.close();
 
   /* celular */
