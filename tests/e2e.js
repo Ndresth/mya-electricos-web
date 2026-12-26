@@ -44,7 +44,7 @@ const SIN_ANALITICA = () => { Object.defineProperty(window, 'MYA_GA4', { get: ()
   let p = await c.newPage(); vigilar(p, 'inicio');
   await p.goto(U); await p.waitForSelector('#lineas-grid .linea');
   ok(await p.locator('h1').count() === 1, 'inicio: tiene un único h1');
-  ok(await p.locator('#lineas-grid .linea').count() === 12, 'inicio: 11 líneas + tarjeta «¿No encuentra…?»');
+  ok(await p.locator('#lineas-grid .linea').count() === 14, 'inicio: 13 líneas + tarjeta «¿No encuentra…?»');
   ok(await p.locator('#destacados .dest').count() === 12, 'inicio: 12 destacados con producto real');
   ok((await p.textContent('#destacados')).includes('$ 2.800'), 'inicio: los destacados muestran el precio de lista');
   ok(await p.locator('#marcas-linea .ml').count() === 4, 'inicio: 4 tarjetas de marcas por línea');
@@ -73,14 +73,14 @@ const SIN_ANALITICA = () => { Object.defineProperty(window, 'MYA_GA4', { get: ()
   ok((await p.textContent('#cuenta')).includes('de 1.531 productos'), 'catálogo: 1.531 productos con separador de miles');
   ok((await p.textContent('.aviso-precio')).includes('sujetos a confirmación') && (await p.textContent('#actualizado')).includes('20 de diciembre de 2026'), 'catálogo: aviso de precios de lista y fecha de la lista');
   await p.goto(U + 'productos.html#cables'); await espera(300);
-  ok((await p.textContent('#cuenta')).includes('de 222 productos'), 'catálogo: la categoría Cables tiene 222 productos');
+  ok((await p.textContent('#cuenta')).includes('de 221 productos'), 'catálogo: la categoría Cables tiene 221 productos');
   ok(await p.locator('.refs').count() === 0, 'catálogo: sin recuadro de referencias vacío');
   ok((await p.textContent('#prods')).includes('por metro'), 'catálogo: los cables por metro lo indican');
-  await p.goto(U + 'productos.html#iluminacion/0'); await espera(300);
+  await p.goto(U + 'productos.html#conexion-tierra/1'); await espera(300);
   while (await p.isVisible('#ver-mas')) { await p.click('#ver-mas'); await espera(100); }
   const conFoto = await p.$$eval('#prods .prod .img img', ims => ims.map(i => !i.getAttribute('src').startsWith('data:')));
   const primeraSin = conFoto.indexOf(false);
-  ok((await p.textContent('#cat-titulo')) === 'Bombillos' && primeraSin > 0 && conFoto.slice(primeraSin).every(f => !f),
+  ok((await p.textContent('#cat-titulo')) === 'Cintas aislantes y termoencogibles' && primeraSin > 0 && conFoto.slice(primeraSin).every(f => !f),
     'catálogo: en la subcategoría, los productos sin foto van al final (' + (conFoto.length - primeraSin) + ' de ' + conFoto.length + ')');
   ok(decodeURIComponent(await p.getAttribute('#prods .prod:last-child .img img', 'src')).includes('Foto no disponible'), 'catálogo: los productos sin foto dicen «Foto no disponible»');
   await p.selectOption('#orden', 'az'); await espera(200);
@@ -153,7 +153,7 @@ const SIN_ANALITICA = () => { Object.defineProperty(window, 'MYA_GA4', { get: ()
   ok((await filaRiel.locator('.c-fmt').textContent()) === '$ 18.500', 'panel: muestra el precio con formato mientras se escribe');
   await filaRiel.locator('input[data-campo=precio]').blur(); await espera(300);
   ok(/guardad/.test(await adm.textContent('#guardado')), 'panel: guarda el precio');
-  ok(!(await adm.isVisible('#incompleto')) && await adm.evaluate(() => { const d = JSON.parse(localStorage.getItem('mya-demo-v2')); return d.lineas.length === 11 && d.productos.length === 1531 && d.destacados.length === 12; }),
+  ok(!(await adm.isVisible('#incompleto')) && await adm.evaluate(() => { const d = JSON.parse(localStorage.getItem('mya-demo-v2')); return d.lineas.length === 13 && d.productos.length === 1531 && d.destacados.length === 12; }),
     'panel: el primer guardado escribe el catálogo completo y quita el aviso');
 
   /* nuevo producto con foto (margen blanco que se recorta) */
@@ -253,7 +253,7 @@ const SIN_ANALITICA = () => { Object.defineProperty(window, 'MYA_GA4', { get: ()
   const [resp] = await Promise.all([adm.waitForEvent('download'), adm.click('#respaldo')]);
   const archivoResp = path.join(SALIDA, 'respaldo.json'); await resp.saveAs(archivoResp);
   const r = JSON.parse(fs.readFileSync(archivoResp, 'utf8'));
-  ok(r.version === 3 && r.productos.length === 1534 && r.lineas.length === 11 && Object.keys(r.fotos).length === 1, 'respaldo: incluye productos, categorías, destacados y la foto subida');
+  ok(r.version === 3 && r.productos.length === 1534 && r.lineas.length === 13 && Object.keys(r.fotos).length === 1, 'respaldo: incluye productos, categorías, destacados y la foto subida');
   await adm.click('#tab-productos'); await adm.fill('#a-buscar', 'reflector 150w'); await espera(100);
   await adm.locator('#filas .adm-fila').first().locator('[data-acc=borrar]').click(); await espera(300);
   await adm.click('#tab-herramientas');

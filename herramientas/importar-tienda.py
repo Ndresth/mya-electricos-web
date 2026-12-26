@@ -8,7 +8,7 @@ Uso:
 
 Qué hace:
   1. Lee data.js (window.CATALOGO = [...]) como JSON, sin ejecutarlo, y valida cada artículo.
-  2. Escribe js/catalogo-productos.js: las 11 categorías con sus subcategorías y artículos
+  2. Escribe js/catalogo-productos.js: las 13 categorías con sus subcategorías y artículos
      [código, nombre, marca, precio, unidad, foto], los destacados del inicio y la fecha de la lista.
   3. Copia las fotos (assets/p/<clave>-600.webp) a img/prod/<clave>.webp y crea las miniaturas
      de 360 px en img/prod/m/ (también para las fotos del brochure que ya estaban en img/prod/).
@@ -50,15 +50,20 @@ LINEAS = [
     ('tomas-interruptores', 'Tomas e interruptores',
      'Tomas, multitomas, clavijas, interruptores, conmutadores, timbres y tomas de datos.', 'ref-toma-doble'),
     ('conexion-tierra', 'Conexión y puesta a tierra',
-     'Terminales, conectores, borneras, cintas aislantes, puesta a tierra, aisladores y herrajes.', 'ref-varilla-tierra'),
+     'Terminales, conectores, borneras, empalmes, cintas aislantes, termoencogibles, puesta a tierra y aisladores.',
+     'ref-varilla-tierra'),
+    ('herrajeria', 'Herrajería',
+     'Crucetas, abrazaderas, collarines, pernería para postes y herrajes para red aérea y retenidas.', 'ref-collarin'),
     ('control-arranque', 'Control y arranque',
      'Contactores, arrancadores, guardamotores, relés, temporizadores, sensores y fotoceldas.', 'lumek-84c329e4'),
+    ('capacitores', 'Capacitores',
+     'Capacitores de arranque y de marcha, y condensadores.', 'ref-capacitor-marcha'),
     ('transformadores', 'Transformadores y medición',
-     'Transformadores, medidores de energía y condensadores.', 'ref-capacitor-marcha'),
+     'Transformadores y medidores de energía.', 'magnetron-497c0838'),
     ('solar-respaldo', 'Energía solar y respaldo',
      'Paneles y cable solar, UPS, estabilizadores, baterías y fuentes.', 'ref-bombillo-solar'),
     ('ferreteria', 'Ferretería y fijaciones',
-     'Chazos, anclajes, pernos, tornillos, herramientas, brocas y discos.', 'ref-perno'),
+     'Chazos, anclajes, pernos, tornillos, herramientas, brocas, discos, soldaduras y químicos.', 'generico-d2621f0a'),
     ('ventilacion', 'Ventilación',
      'Extractores, ventiladores y abanicos.', 'generico-99549ce6'),
 ]
@@ -71,13 +76,22 @@ UNIDADES_METRO = {'m', 'mt', 'mts', 'metro', 'metros'}
 CLAVE_FOTO = re.compile(r'^[a-z0-9][a-z0-9-]{0,70}$')
 
 # Fotos de la tienda anterior que NO se publican: traen marca de agua de un banco de
-# imágenes o el logo de otra tienda (riesgo de reclamo por derechos). Esos artículos
-# quedan sin foto hasta que el cliente suba una propia desde el panel.
+# imágenes, el logo o el local de otra tienda (riesgo de reclamo por derechos), o muestran
+# otra marca como si fuera la foto del producto. Esos artículos quedan sin foto hasta que
+# el cliente suba una propia desde el panel.
 # Revisión del 20-dic-2026: filtro de cimas (top-hat) a las 536 fotos + OCR + logos en bordes.
+# Revisión del 26-dic-2026 (actualización del 25-dic): las 352 fotos nuevas o cambiadas, con el
+# mismo método + fotos idénticas usadas con marcas distintas + revisión visual de las 60 retocadas
+# con IA en la tienda anterior.
 EXCLUIR_FOTOS = {
     'ref-cinta-aislante-negro': 'marca de agua de pngtree (banco de imágenes)',
     'generico-66f8081a': 'logo y web de la tienda OMCORP',
     'generico-f8f66cbc': 'logo de la tienda digitronik',
+    'generico-c55dc6da': 'foto del local de otra tienda, con su aviso',
+    'chint-8c0bbea6': 'breaker de marca EBCHQ, no Chint',
+    'chint-f37d045d': 'breaker de marca EBCHQ, no Chint',
+    'eaton-9376f4ae': 'breaker de marca EBCHQ, no Eaton',
+    'luminex-966cbed5': 'tablero de marca Tercol, no Luminex',
 }
 
 

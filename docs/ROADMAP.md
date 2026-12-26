@@ -20,7 +20,7 @@ Fecha de lanzamiento oficial y entrega: **viernes 29 de enero de 2027**.
 | Accesibilidad (WCAG 2.2 AA, axe) y rendimiento (Lighthouse 98–99) | ✅ Verificado |
 | Pruebas automáticas (76 comprobaciones) | ✅ En `tests/` |
 | Precios cargados | ✅ **1.531 productos con precio** (lista de la tienda anterior). Falta guardarlos en línea desde el panel (un botón) y confirmar el IVA |
-| Fotos | 🟡 396 productos con foto del producto o la marca, 873 con foto genérica de referencia, 262 sin foto |
+| Fotos | 🟡 529 productos con foto del producto o la marca, 988 con foto genérica de referencia, 14 sin foto |
 | Datos de la empresa (NIT, horario, redes, servicios) | ❌ No entregados |
 | Dominio propio | ❌ Sin decidir |
 
@@ -69,7 +69,7 @@ Fecha de lanzamiento oficial y entrega: **viernes 29 de enero de 2027**.
 - [x] Script para conectar el dominio propio (`herramientas/cambiar-dominio.py`).
 
 ### S10 · Catálogo con precios _(20 dic)_
-- [x] 1.531 artículos con precio, 11 categorías, 63 subcategorías, marcas, referencias y unidad, importados de la tienda anterior (`herramientas/importar-tienda.py`, detalle en `docs/CATALOGO-PRECIOS.md`).
+- [x] 1.531 artículos con precio, 13 categorías, 66 subcategorías, marcas, referencias y unidad, importados de la tienda anterior (`herramientas/importar-tienda.py`, detalle en `docs/CATALOGO-PRECIOS.md`).
 - [x] 533 fotos copiadas con miniaturas; 3 excluidas por marca de agua o logo de otra tienda.
 - [x] Aviso «Precios de lista … sujetos a confirmación al cotizar» mientras se confirma el IVA.
 - [x] Panel: aviso y botón para guardar el catálogo completo en línea; filtros «Sin foto» y «Con foto genérica».
@@ -83,7 +83,7 @@ Fecha de lanzamiento oficial y entrega: **viernes 29 de enero de 2027**.
 | 2 | **Guardar el catálogo con precios en línea**: entrar al panel y pulsar «Guardar catálogo en línea» (una vez) | Quien tenga la cuenta del panel | 23 dic |
 | 3 | Confirmar con el contador si la lista L1 incluye IVA (y cambiar el aviso de precios) | Empresa | 8 ene |
 | 4 | Revisar los datos señalados en `docs/CATALOGO-PRECIOS.md`: 66 cables sin unidad, 12 artículos en otra categoría, marcas mal escritas, un precio de transformador | Empresa | 8 ene |
-| 5 | Fotos de los productos principales (mínimo 40), empezando por los 262 sin foto y las 9 fotos de referencia con otra marca | Empresa | 15 ene |
+| 5 | Fotos de los productos principales (mínimo 40), empezando por los 14 sin foto y las 13 fotos de referencia con otra marca | Empresa | 15 ene |
 | 6 | NIT, razón social exacta, domicilio, horario, redes sociales | Empresa | 8 ene |
 | 7 | Lista de servicios de ingeniería que ofrecen | Empresa | 8 ene |
 | 8 | Decidir y comprar el dominio a nombre de la empresa | Empresa | 8 ene |

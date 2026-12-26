@@ -31,7 +31,7 @@ Botones «Cotizar» ──► wa.me/573018704924 con nombre, marca, referencia, 
 | `admin.html` | Panel (`noindex`). |
 | `parciales/` | Cabecera, pie y etiquetas comunes de `<head>`. **Se editan aquí** y se copian con `python3 herramientas/sincronizar.py`. |
 | `js/catalogo.js` | Configuración de la empresa (WhatsApp, aviso de precios, NIT, horario, redes…), servicios, marcas por línea y logos. |
-| `js/catalogo-productos.js` | Catálogo inicial: 1.531 artículos con precio en 11 categorías, destacados y fecha de la lista (`MYA.fechaCatalogo`). **Generado** por `herramientas/importar-tienda.py`; no se edita a mano. 141 KB (33 KB comprimido). |
+| `js/catalogo-productos.js` | Catálogo inicial: 1.531 artículos con precio en 13 categorías, destacados y fecha de la lista (`MYA.fechaCatalogo`). **Generado** por `herramientas/importar-tienda.py`; no se edita a mano. 146 KB (33 KB comprimido). |
 | `js/firebase-config.js` | Configuración web de Firebase (`myaelectricos`) y el ID de Google Analytics (`MYA_GA4`). Con `MYA_FIREBASE = null` todo pasa a modo demostración. |
 | `js/datos.js` | Capa de datos: lectura, guardado por partes con control de versión, fotos con caché (IndexedDB), respaldo, sesión. |
 | `js/app.js` | Sitio público: menús, carruseles, buscador con sugerencias, catálogo, ficha, eventos de analítica. |
@@ -204,7 +204,7 @@ GitHub Pages desde `master`, carpeta raíz. Cada `git push` publica en 1–2 min
 | Datos de la empresa (NIT, horario, redes, razón social) | `js/catalogo.js` → `empresa`. Se muestran solos cuando tienen valor. |
 | Servicios de ingeniería concretos | `js/catalogo.js` → `servicios: ['Diseños eléctricos', …]`. |
 | Aviso de precios / IVA | `js/catalogo.js` → `empresa.avisoPrecio` (aparece en catálogo, ficha, términos y preguntas frecuentes). Hoy dice «sujetos a confirmación»; cuando el contador confirme si la lista incluye IVA, cambiar el texto ahí. |
-| Volver a importar la lista de la tienda anterior | `python3 herramientas/importar-tienda.py <carpeta de tienda-mya>`. Solo cambia el catálogo inicial: lo que ya esté guardado en Firestore no se toca. Ver `docs/CATALOGO-PRECIOS.md`. |
+| Volver a importar la lista de la tienda anterior | `python3 herramientas/importar-tienda.py <carpeta de tienda-mya>`. Solo cambia el catálogo inicial: lo que ya esté guardado en Firestore no se toca. Antes de publicar, revisar las fotos nuevas y agregar a `EXCLUIR_FOTOS` las que traigan marcas de agua, logos de otras tiendas u otra marca. El importador no borra fotos viejas sin uso: podrían estar en el catálogo guardado en Firestore. Ver `docs/CATALOGO-PRECIOS.md`. |
 | Productos, categorías, destacados | En el panel (no en código). |
 | Tarjetas fijas del inicio (Cables, Luminarias…) | `index.html`, sección «Líneas destacadas». |
 | Logos de marcas | `img/marcas/*.png` y la lista `marcasLogos` de `js/catalogo.js`. |
@@ -224,6 +224,8 @@ node tests/accesibilidad.js # axe-core, WCAG 2.2 AA, escritorio y celular
 Resultados del 20 dic 2026 (catálogo de 1.531 productos): 73/73 pruebas correctas; axe sin problemas en las 6 páginas (escritorio y celular); Lighthouse (celular, con gzip como GitHub Pages) inicio 98–99/100/100/100 y productos 99/100/100/100 (rendimiento, accesibilidad, buenas prácticas, SEO), CLS 0.
 
 Revisión de fotos del 26 dic 2026 (sitio publicado, escritorio y celular): las 1.066 direcciones de fotos y miniaturas responden 200; de las 1.531 tarjetas, 1.269 muestran su foto, 262 «Foto no disponible» y 0 quedan rotas. 76/76 pruebas correctas.
+
+Actualización del 26 dic 2026 (versión del 25-dic de la tienda anterior, en el servidor local que imita GitHub Pages): 76/76 pruebas correctas; axe sin problemas en las 12 revisiones; recorrido completo del catálogo en escritorio y celular: 1.531 tarjetas, 1.517 fotos cargadas, 14 «Foto no disponible», 0 rotas y 0 errores.
 
 Dos detalles de rendimiento que no conviene deshacer:
 

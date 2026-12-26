@@ -18,7 +18,7 @@ Por favor indiquen **una sola persona** que entregue la información y apruebe l
 7. **Pagos y envíos** (para las preguntas frecuentes): formas de pago que aceptan y si hacen envíos, a qué ciudades y en cuánto tiempo.
 
 ## Antes del viernes 15 de enero
-8. **Fotos de producto**, por lo menos de los 40 que más venden. Hoy 262 productos no tienen foto y 873 tienen una foto genérica de referencia (en el panel: filtros «Sin foto» y «Con foto genérica»):
+8. **Fotos de producto**, por lo menos de los 40 que más venden. Hoy 14 productos no tienen foto y 988 tienen una foto genérica de referencia (en el panel: filtros «Sin foto» y «Con foto genérica»):
    - con buena luz, sobre fondo blanco o claro, sin otros objetos alrededor;
    - el producto completo, centrado, sin cortar;
    - tomadas con celular está bien; envíenlas por correo o Drive (no por WhatsApp, porque las comprime);

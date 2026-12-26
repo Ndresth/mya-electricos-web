@@ -2,6 +2,15 @@
 
 Formato: fecha, qué cambió para el visitante o para la empresa.
 
+## 2026-12-26 (actualización de la tienda anterior)
+**Sitio**
+- Catálogo actualizado con la versión del 25-dic de la tienda anterior. Los precios no cambiaron.
+- 248 productos que no tenían foto ya la tienen: 1.517 de 1.531 con foto, quedan 14 sin foto. 40 fotos se cambiaron por versiones mejores.
+- 661 nombres corregidos (tildes, marcas, errores de digitación) y 13 marcas corregidas.
+- Dos categorías nuevas: **Herrajería** (67 productos: crucetas, pernería para postes, red aérea y retenidas) y **Capacitores** (13). Quedan 13 categorías y 66 subcategorías. 123 productos cambiaron de categoría; entre ellos los que estaban mal ubicados (la ventana en Cables, los conectores tipo campana en Iluminación, los apliques en Bombillos).
+- No se publicaron 5 fotos de la actualización: un breaker marca EBCHQ puesto como Chint y Eaton (3 fotos), un tablero Tercol puesto como Luminex y una foto del local de otra tienda. Detalle en `docs/CATALOGO-PRECIOS.md`.
+- Se borraron 39 fotos de la importación anterior que ya no usa ningún producto.
+
 ## 2026-12-26 (productos sin foto)
 **Sitio**
 - Los 262 productos sin foto muestran un recuadro con una cámara y «Foto no disponible». El ícono gris anterior parecía una foto que no cargaba. Revisión del catálogo publicado: 1.269 fotos cargan, 0 rotas.
